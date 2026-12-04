@@ -1,0 +1,220 @@
+* = sparse (n < 30). Cells are p (n). Hit chance = hit on the chosen target / shots with a target.
+
+VALIDITY (fixed lines)
+V1 PASS value 0.9991 (need >= 0.95) n=25796  gun player_hurt (penetrated null/0) matched to a weapon_fire by the same attacker within 2 ticks
+V2 PASS value 0.9596 (need >= 0.85) n=25772  matched hits where the target rule (LOS) picked the player hurt
+V3a PASS value 0.9927 (need >= 0.85) n=12826  LOS true on gun hits (penetrated null/0, not through smoke); see-through set learned on odd matches, scored on even matches
+V3b PASS value 0.9955 (need >= 0.8) n=5120  LOS false on random same-tick enemy pairs > 2500 units apart (80 per match, seeded), final see-through set
+V3c REPORT value 0.1354 (need >= -) n=5120  LOS true on random same-tick enemy pairs 500-1500 apart (80 per match); if it jumps toward 1 the see-through set is useless
+V4 PASS value 0.0165 (need <= 0.05) n=8175  killing shots vs non-killing hits: largest gap in share of targets with speed < 1 unit/s and share airborne (targets read at t-1)
+V3a held-out (learn odd, score even) by crossings needed: 1: 0.9951 n=12826 see-through cells 240 V3c(even) 0.1414; 2: 0.9927 n=12826 see-through cells 170 V3c(even) 0.1328; 3: 0.9913 n=12826 see-through cells 141 V3c(even) 0.1270; used 2; plain grid 0.8284; final set in-sample 0.9986
+V3b plain grid 0.9984; V3c plain grid 0.0859 -> final set 0.1354
+V4 check: killing shots (n=8175) vs other hits (n=16556): speed<1 0.080 vs 0.071; airborne 0.040 vs 0.056
+V2 value with the simple rule (no sight check): 0.9529
+Tables that depend on V1: T1-T6 (hit = matched hurt). V2: T1-T5, T10 (target rule). V3: all LOS-based items (target rule, sight duration T1-T5 except via simple rule, T7, T8, T9).
+
+Gun shots kept 142389; dropped weapon_fire: grenades 26161, shotguns 27, knives/other 9414
+
+=== MAIN RULE (target with grid line of sight) ===
+T1 hit chance, class x distance bin
+rifle  0-250:0.441 n=2708  250-500:0.361 n=8700  500-1000:0.292 n=26736  1000-1500:0.229 n=18206  1500-2500:0.141 n=7535  2500-99999:0.049 n=305 
+pistol 0-250:0.419 n=817  250-500:0.335 n=2989  500-1000:0.251 n=6951  1000-1500:0.204 n=4520  1500-2500:0.165 n=1720  2500-99999:0.090 n=67 
+sniper 0-250:0.566 n=53  250-500:0.591 n=193  500-1000:0.554 n=813  1000-1500:0.500 n=1027  1500-2500:0.408 n=839  2500-99999:0.301 n=386 
+smg    0-250:0.463 n=451  250-500:0.375 n=1415  500-1000:0.227 n=2490  1000-1500:0.196 n=884  1500-2500:0.083 n=144  2500-99999:  -   n=0* 
+T2 hit chance by shooter speed; share of all shots in band; median speed 0.25 s before / at shot
+rifle  0-40:0.305 n=41457  40-130:0.221 n=20008  130+:0.108 n=2725  | share 0-40:0.650 n=109060  40-130:0.307 n=109060  130+:0.043 n=109060  | median 48->23 n=109060
+pistol 0-40:0.289 n=5553  40-130:0.254 n=7367  130+:0.198 n=4144  | share 0-40:0.317 n=21704  40-130:0.413 n=21704  130+:0.270 n=21704  | median 100->74 n=21704
+sniper 0-40:0.486 n=3119  40-130:0.262 n=183  130+:0.000 n=9*  | share 0-40:0.936 n=3948  40-130:0.060 n=3948  130+:0.005 n=3948  | median 34->3 n=3948
+smg    0-40:0.317 n=1517  40-130:0.290 n=2449  130+:0.211 n=1418  | share 0-40:0.282 n=7677  40-130:0.435 n=7677  130+:0.284 n=7677  | median 107->79 n=7677
+T3 target cross speed x class x distance pool
+rifle  0-500     0-40:0.429 n=5257  40-130:0.371 n=4507  130+:0.248 n=1644 
+rifle  500-1500  0-40:0.303 n=20371  40-130:0.265 n=16873  130+:0.172 n=7698 
+rifle  1500+     0-40:0.163 n=3299  40-130:0.145 n=2777  130+:0.077 n=1764 
+pistol 0-500     0-40:0.370 n=1366  40-130:0.367 n=1693  130+:0.286 n=747 
+pistol 500-1500  0-40:0.242 n=4310  40-130:0.248 n=4657  130+:0.186 n=2504 
+pistol 1500+     0-40:0.178 n=703  40-130:0.163 n=638  130+:0.137 n=446 
+sniper 0-500     0-40:0.591 n=88  40-130:0.633 n=90  130+:0.515 n=68 
+sniper 500-1500  0-40:0.559 n=683  40-130:0.544 n=636  130+:0.451 n=521 
+sniper 1500+     0-40:0.440 n=427  40-130:0.384 n=307  130+:0.310 n=491 
+smg    0-500     0-40:0.438 n=959  40-130:0.383 n=661  130+:0.272 n=246 
+smg    500-1500  0-40:0.238 n=1539  40-130:0.223 n=1319  130+:0.153 n=516 
+smg    1500+     0-40:0.172 n=58  40-130:0.050 n=40  130+:0.000 n=46 
+T4 burst index; shooter crouched; target crouched; target in air
+rifle  burst            1:0.246 n=14633  2-3:0.316 n=20613  4-6:0.306 n=16107  7+:0.182 n=12837 
+rifle  shooter_crouched no:0.263 n=43163  yes:0.287 n=21027 
+rifle  target_crouched  no:0.267 n=51527  yes:0.285 n=12663 
+rifle  target_in_air    no:0.273 n=60699  yes:0.232 n=3491 
+pistol burst            1:0.252 n=9208  2-3:0.257 n=4895  4-6:0.253 n=2080  7+:0.215 n=881 
+pistol shooter_crouched no:0.244 n=14353  yes:0.294 n=2711 
+pistol target_crouched  no:0.261 n=14188  yes:0.208 n=2876 
+pistol target_in_air    no:0.249 n=16185  yes:0.303 n=879 
+sniper burst            1:0.473 n=3311  2-3:  -   n=0*  4-6:  -   n=0*  7+:  -   n=0* 
+sniper shooter_crouched no:0.464 n=2893  yes:0.531 n=418 
+sniper target_crouched  no:0.472 n=2823  yes:0.475 n=488 
+sniper target_in_air    no:0.485 n=2972  yes:0.369 n=339 
+smg    burst            1:0.277 n=889  2-3:0.312 n=1501  4-6:0.335 n=1317  7+:0.200 n=1677 
+smg    shooter_crouched no:0.272 n=4768  yes:0.318 n=616 
+smg    target_crouched  no:0.285 n=4312  yes:0.246 n=1072 
+smg    target_in_air    no:0.279 n=5135  yes:0.233 n=249 
+T5 logistic (train matches 0-31, test 32-63)
+rifle n_train=30215 n_test=33975 acc 0.734 vs base 0.732; logloss 0.5401 vs base 0.5813
+   intercept=5.004(se 0.164) log_dist=-0.754(se 0.024) shooter_speed/250=-2.710(se 0.098) target_cross/250=-1.230(se 0.062) shooter_crouched=0.344(se 0.030) target_crouched=-0.106(se 0.035) burst_idx_cap10=-0.100(se 0.005) scoped=1.189(se 1.501)
+pistol n_train=8380 n_test=8684 acc 0.743 vs base 0.743; logloss 0.5485 vs base 0.5705
+   intercept=3.663(se 0.310) log_dist=-0.634(se 0.045) shooter_speed/250=-0.909(se 0.100) target_cross/250=-0.510(se 0.105) shooter_crouched=0.178(se 0.070) target_crouched=-0.361(se 0.075) burst_idx_cap10=-0.049(se 0.014) scoped=0.000(se 1000.000)
+sniper n_train=1595 n_test=1716 acc 0.578 vs base 0.536; logloss 0.6692 vs base 0.6912
+   intercept=2.352(se 707.107) log_dist=-0.617(se 0.095) shooter_speed/250=-4.498(se 0.871) target_cross/250=-0.690(se 0.170) shooter_crouched=0.377(se 0.154) target_crouched=0.007(se 0.157) burst_idx_cap10=2.352(se 707.107) scoped=-2.696(se 1.027)
+smg n_train=2392 n_test=2992 acc 0.726 vs base 0.721; logloss 0.5541 vs base 0.5925
+   intercept=6.128(se 0.592) log_dist=-0.952(se 0.090) shooter_speed/250=-1.287(se 0.180) target_cross/250=-0.963(se 0.227) shooter_crouched=0.069(se 0.152) target_crouched=-0.215(se 0.129) burst_idx_cap10=-0.064(se 0.016) scoped=0.000(se 1000.000)
+Effects (diff = A minus B, adj = distance-pool standardised; even/odd halves) top 15 by |adj| with both n >= 100
+rifle|shooter_130+_vs_0-40                       A 0.108 n=2725  B 0.305 n=41457  diff -0.197 adj -0.235 even -0.205 (n 1265/20275) odd -0.190 (n 1460/21182)
+sniper|shooter_40-130_vs_0-40                    A 0.262 n=183  B 0.486 n=3119  diff -0.224 adj -0.230 even -0.201 (n 99/1557) odd -0.251 (n 84/1562)
+rifle|shooter_air_vs_ground                      A 0.121 n=398  B 0.272 n=63792  diff -0.151 adj -0.197 even -0.155 (n 177/31062) odd -0.148 (n 221/32730)
+all|shooter_air_vs_ground                        A 0.152 n=873  B 0.276 n=89076  diff -0.124 adj -0.179 even -0.126 (n 432/44198) odd -0.122 (n 441/44878)
+all|shooter_130+_vs_0-40                         A 0.170 n=8296  B 0.315 n=51646  diff -0.145 adj -0.179 even -0.147 (n 4135/25577) odd -0.142 (n 4161/26069)
+pistol|shooter_air_vs_ground                     A 0.124 n=250  B 0.254 n=16814  diff -0.130 adj -0.168 even -0.108 (n 151/8910) odd -0.160 (n 99/7904)
+rifle|target_cross_130+_vs_0-40                  A 0.168 n=11106  B 0.310 n=28927  diff -0.142 adj -0.134 even -0.147 (n 5468/14103) odd -0.137 (n 5638/14824)
+smg|shooter_130+_vs_0-40                         A 0.211 n=1418  B 0.317 n=1517  diff -0.106 adj -0.127 even -0.103 (n 649/779) odd -0.104 (n 769/738)
+smg|shooter_air_vs_ground                        A 0.243 n=210  B 0.278 n=5174  diff -0.035 adj -0.124 even -0.054 (n 95/2572) odd -0.019 (n 115/2602)
+smg|sight_<0.5s_vs_>=1.5s                        A 0.161 n=380  B 0.279 n=2513  diff -0.119 adj -0.123 even -0.101 (n 156/1196) odd -0.130 (n 224/1317)
+rifle|target_firing_vs_not                       A 0.352 n=26507  B 0.214 n=37683  diff 0.138 adj 0.121 even 0.139 (n 12818/18421) odd 0.138 (n 13689/19262)
+smg|target_cross_130+_vs_0-40                    A 0.181 n=808  B 0.311 n=2556  diff -0.131 adj -0.116 even -0.118 (n 415/1240) odd -0.145 (n 393/1316)
+sniper|target_cross_130+_vs_0-40                 A 0.391 n=1080  B 0.519 n=1198  diff -0.128 adj -0.115 even -0.152 (n 533/592) odd -0.106 (n 547/606)
+pistol|shooter_130+_vs_0-40                      A 0.198 n=4144  B 0.289 n=5553  diff -0.091 adj -0.114 even -0.092 (n 2214/2966) odd -0.090 (n 1930/2587)
+all|target_cross_130+_vs_0-40                    A 0.190 n=16691  B 0.309 n=39060  diff -0.118 adj -0.111 even -0.122 (n 8423/19346) odd -0.114 (n 8268/19714)
+T10 no target share of gun shots; of those, share that still hurt someone
+rifle  no_target 0.411 n=109060   hurt_someone 0.003 n=44870 
+pistol no_target 0.214 n=21704   hurt_someone 0.006 n=4640 
+sniper no_target 0.161 n=3948   hurt_someone 0.013 n=637 
+smg    no_target 0.299 n=7677   hurt_someone 0.002 n=2293 
+median ticks between shots inside a burst: rifle 6.0 (n=88588) pistol 11.0 (n=10640) sniper nan (n=0) smg 5.0 (n=6603)
+
+T6 damage per hit (all matched gun hurts): head share; mean damage head/other; armored | unarmored
+rifle  0-250     n=1384 head 0.246 n=1384  | armored n=1274 head_dmg 100.796(n=314) other 23.113(n=960) | unarmored n=110 head_dmg 132.111(n=27) other 28.831(n=83)
+rifle  250-500   n=3254 head 0.238 n=3254  | armored n=2956 head_dmg 102.784(n=714) other 24.187(n=2242) | unarmored n=298 head_dmg 131.613(n=62) other 32.614(n=236)
+rifle  500-1000  n=8040 head 0.193 n=8040  | armored n=7161 head_dmg 98.749(n=1393) other 23.883(n=5768) | unarmored n=879 head_dmg 120.333(n=156) other 30.795(n=723)
+rifle  1000-1500 n=4310 head 0.179 n=4310  | armored n=3734 head_dmg 92.469(n=642) other 23.006(n=3092) | unarmored n=576 head_dmg 115.383(n=128) other 30.141(n=448)
+rifle  1500-2500 n=1106 head 0.173 n=1106  | armored n=939 head_dmg 91.484(n=155) other 22.147(n=784) | unarmored n=167 head_dmg 108.444(n=36) other 27.344(n=131)
+rifle  2500-99999n=15* head 0.200 n=15*  | armored n=13* head_dmg 18.000(n=2) other 13.000(n=11) | unarmored n=2* head_dmg 112.000(n=1) other 34.000(n=1)
+pistol 0-250     n=401 head 0.419 n=401  | armored n=341 head_dmg 103.343(n=143) other 20.899(n=198) | unarmored n=60 head_dmg 104.280(n=25) other 26.314(n=35)
+pistol 250-500   n=1033 head 0.348 n=1033  | armored n=911 head_dmg 104.579(n=311) other 19.888(n=600) | unarmored n=122 head_dmg 118.776(n=49) other 27.863(n=73)
+pistol 500-1000  n=1803 head 0.332 n=1803  | armored n=1537 head_dmg 94.367(n=504) other 18.033(n=1033) | unarmored n=266 head_dmg 102.128(n=94) other 25.320(n=172)
+pistol 1000-1500 n=965 head 0.354 n=965  | armored n=828 head_dmg 86.864(n=287) other 15.407(n=541) | unarmored n=137 head_dmg 98.218(n=55) other 24.939(n=82)
+pistol 1500-2500 n=297 head 0.310 n=297  | armored n=240 head_dmg 82.629(n=70) other 14.453(n=170) | unarmored n=57 head_dmg 85.909(n=22) other 21.571(n=35)
+pistol 2500-99999n=6* head 0.333 n=6*  | armored n=0* head_dmg   -  (n=0) other   -  (n=0) | unarmored n=6* head_dmg 82.500(n=2) other 14.750(n=4)
+sniper 0-250     n=36 head 0.139 n=36  | armored n=35 head_dmg 380.400(n=5) other 102.500(n=30) | unarmored n=1* head_dmg   -  (n=0) other 114.000(n=1)
+sniper 250-500   n=118 head 0.102 n=118  | armored n=117 head_dmg 422.500(n=12) other 107.781(n=105) | unarmored n=1* head_dmg   -  (n=0) other 142.000(n=1)
+sniper 500-1000  n=459 head 0.131 n=459  | armored n=443 head_dmg 356.780(n=59) other 107.508(n=384) | unarmored n=16* head_dmg 451.000(n=1) other 106.933(n=15)
+sniper 1000-1500 n=530 head 0.123 n=530  | armored n=490 head_dmg 369.068(n=59) other 101.271(n=431) | unarmored n=40 head_dmg 380.667(n=6) other 107.206(n=34)
+sniper 1500-2500 n=351 head 0.157 n=351  | armored n=309 head_dmg 327.241(n=54) other 96.255(n=255) | unarmored n=42 head_dmg 442.000(n=1) other 97.683(n=41)
+sniper 2500-99999n=120 head 0.142 n=120  | armored n=105 head_dmg 248.214(n=14) other 74.637(n=91) | unarmored n=15* head_dmg 359.667(n=3) other 105.333(n=12)
+smg    0-250     n=218 head 0.312 n=218  | armored n=167 head_dmg 64.296(n=54) other 14.735(n=113) | unarmored n=51 head_dmg 103.786(n=14) other 25.243(n=37)
+smg    250-500   n=552 head 0.217 n=552  | armored n=433 head_dmg 60.206(n=107) other 13.985(n=326) | unarmored n=119 head_dmg 97.077(n=13) other 24.481(n=106)
+smg    500-1000  n=582 head 0.211 n=582  | armored n=407 head_dmg 58.685(n=89) other 12.827(n=318) | unarmored n=175 head_dmg 82.588(n=34) other 21.333(n=141)
+smg    1000-1500 n=177 head 0.232 n=177  | armored n=119 head_dmg 46.000(n=29) other 11.167(n=90) | unarmored n=58 head_dmg 70.667(n=12) other 19.348(n=46)
+smg    1500-2500 n=15* head 0.200 n=15*  | armored n=15* head_dmg 38.667(n=3) other 9.750(n=12) | unarmored n=0* head_dmg   -  (n=0) other   -  (n=0)
+smg    2500-99999n=0* head   -   n=0*  | armored n=0* head_dmg   -  (n=0) other   -  (n=0) | unarmored n=0* head_dmg   -  (n=0) other   -  (n=0)
+
+T7 peeker vs holder. fights 11454, LOS at first hit 10948, sighting began within 6 s 9545, ambiguous 767
+peeker = fighter with the higher mean speed (+-8 ticks around sight onset) by >= 10 units/s; fights with no sight break in the prior 6 s or a speed gap < 10 are left out. wins = peeker kills the holder (first death in the fight).
+rifle  0-500     first hit by peeker 0.478 n=1106   peeker wins 0.416 n=1106 
+rifle  500-1500  first hit by peeker 0.470 n=3616   peeker wins 0.360 n=3616 
+rifle  1500+     first hit by peeker 0.470 n=419   peeker wins 0.289 n=419 
+pistol 0-500     first hit by peeker 0.521 n=476   peeker wins 0.450 n=476 
+pistol 500-1500  first hit by peeker 0.518 n=1156   peeker wins 0.305 n=1156 
+pistol 1500+     first hit by peeker 0.510 n=153   peeker wins 0.170 n=153 
+sniper 0-500     first hit by peeker 0.321 n=84   peeker wins 0.298 n=84 
+sniper 500-1500  first hit by peeker 0.269 n=746   peeker wins 0.233 n=746 
+sniper 1500+     first hit by peeker 0.257 n=404   peeker wins 0.215 n=404 
+smg    0-500     first hit by peeker 0.520 n=171   peeker wins 0.444 n=171 
+smg    500-1500  first hit by peeker 0.609 n=202   peeker wins 0.386 n=202 
+smg    1500+     first hit by peeker 1.000 n=2*   peeker wins 0.000 n=2* 
+all    0-500     first hit by peeker 0.486 n=1872   peeker wins 0.416 n=1872 
+all    500-1500  first hit by peeker 0.463 n=5918   peeker wins 0.328 n=5918 
+all    1500+     first hit by peeker 0.391 n=988   peeker wins 0.239 n=988 
+
+T8 response to being hit (1 s after first hit). OBSERVATIONAL: players pick the response knowing health, position and what the enemy does, so these shares are not the effect of the response. (c) = fired and broke sight in the 1 s (order not distinguished). e = victim died in the window before firing or breaking sight.
+excluded (no grid LOS at first hit): 506
+a_fire_keep_los   n=4567 share 0.417 n=10948  survives 0.442 n=4567  kills attacker 0.289 n=4567 
+b_break_no_fire   n=515 share 0.047 n=10948  survives 0.918 n=515  kills attacker 0.025 n=515 
+c_fire_and_break  n=369 share 0.034 n=10948  survives 0.791 n=369  kills attacker 0.062 n=369 
+d_neither         n=866 share 0.079 n=10948  survives 0.800 n=866  kills attacker 0.069 n=866 
+e_died_first      n=4631 share 0.423 n=10948  survives 0.000 n=4631  kills attacker 0.000 n=4631 
+by cover distance (victim to nearest no-sight cell)
+0-64    n=1656 survives 0.385 n=1656  kills attacker 0.107 n=1656  fires back 0.397 n=1656 
+64-160  n=4863 survives 0.330 n=4863  kills attacker 0.129 n=4863  fires back 0.453 n=4863 
+160-320 n=2947 survives 0.289 n=2947  kills attacker 0.135 n=2947  fires back 0.472 n=2947 
+320+    n=1482 survives 0.258 n=1482  kills attacker 0.144 n=1482  fires back 0.463 n=1482 
+
+T9 why nobody died (n=1960). first applicable in the 3 s after the last hit, in the listed order; sight break needs a grid-LOS false sample (every 4 ticks).
+attacker_flashed                0.051 n=1960  median victim hp left 66.000 median s to sight break   -  
+attacker_reloading_or_clip_empty0.044 n=1960  median victim hp left 57.000 median s to sight break   -  
+attacker_switched_target        0.020 n=1960  median victim hp left 64.000 median s to sight break   -  
+in_sight_kept_shooting          0.084 n=1960  median victim hp left 59.000 median s to sight break   -  
+in_sight_no_further_shot        0.029 n=1960  median victim hp left 64.000 median s to sight break   -  
+los_broken_attacker_moved_more  0.280 n=1960  median victim hp left 67.000 median s to sight break 0.562
+los_broken_victim_moved_more    0.491 n=1960  median victim hp left 62.000 median s to sight break 0.438
+round_ended                     0.001 n=1960  median victim hp left 52.000 median s to sight break   -  
+
+=== K: why movement matters (measurement; * = n < 200) ===
+K1a recoil: hit chance / head share of hits by burst index (all aimed shots | shooter speed < 40 at 500-1500)
+rifle  all            1:0.246 n=14633  h0.305 n=3603  2:0.310 n=11751  h0.235 n=3637  3:0.325 n=8862  h0.179 n=2877  4:0.330 n=6895  h0.144 n=2275  5:0.294 n=5267  h0.140 n=1551  6-7:0.260 n=6881  h0.161 n=1786  8-10:0.187 n=5072  h0.155 n=949  11+:0.145 n=4829  h0.107 n=700 
+rifle  still_500_1500 1:0.305 n=4612  h0.329 n=1406  2:0.339 n=5772  h0.219 n=1955  3:0.347 n=4789  h0.161 n=1660  4:0.343 n=3876  h0.132 n=1331  5:0.297 n=2980  h0.119 n=886  6-7:0.281 n=3760  h0.140 n=1055  8-10:0.206 n=2473  h0.157 n=510  11+:0.168 n=2044  h0.087 n=343 
+pistol all            1:0.252 n=9208  h0.397 n=2325  2:0.259 n=3128  h0.342 n=809  3:0.253 n=1767  h0.266 n=447  4:0.258 n=1026  h0.317 n=265  5:0.251 n=617  h0.284 n=155*  6-7:0.235 n=724  h0.194 n=170*  8-10:0.237 n=405  h0.177 n=96*  11+:0.159 n=189*  h0.233 n=30* 
+pistol still_500_1500 1:0.292 n=2419  h0.419 n=707  2:0.294 n=551  h0.309 n=162*  3:0.288 n=326  h0.266 n=94*  4:0.279 n=201  h0.304 n=56*  5:0.314 n=121*  h0.184 n=38*  6-7:0.224 n=152*  h0.118 n=34*  8-10:0.192 n=73*  h0.214 n=14*  11+:0.167 n=36*  h0.167 n=6* 
+sniper all            1:0.473 n=3311  h0.133 n=1565  2:  -   n=0*  h  -   n=0*  3:  -   n=0*  h  -   n=0*  4:  -   n=0*  h  -   n=0*  5:  -   n=0*  h  -   n=0*  6-7:  -   n=0*  h  -   n=0*  8-10:  -   n=0*  h  -   n=0*  11+:  -   n=0*  h  -   n=0* 
+sniper still_500_1500 1:0.536 n=1744  h0.119 n=935  2:  -   n=0*  h  -   n=0*  3:  -   n=0*  h  -   n=0*  4:  -   n=0*  h  -   n=0*  5:  -   n=0*  h  -   n=0*  6-7:  -   n=0*  h  -   n=0*  8-10:  -   n=0*  h  -   n=0*  11+:  -   n=0*  h  -   n=0* 
+smg    all            1:0.277 n=889  h0.280 n=246  2:0.312 n=827  h0.256 n=258  3:0.313 n=674  h0.209 n=211  4:0.327 n=529  h0.225 n=173*  5:0.333 n=439  h0.226 n=146*  6-7:0.310 n=616  h0.236 n=191*  8-10:0.239 n=578  h0.188 n=138*  11+:0.154 n=832  h0.188 n=128* 
+smg    still_500_1500 1:0.328 n=128*  h0.238 n=42*  2:0.306 n=173*  h0.264 n=53*  3:0.373 n=110*  h0.268 n=41*  4:0.346 n=81*  h0.179 n=28*  5:0.211 n=76*  h0.125 n=16*  6-7:0.280 n=132*  h0.351 n=37*  8-10:0.198 n=126*  h0.240 n=25*  11+:0.114 n=185*  h0.048 n=21* 
+K1b first aimed shot after a burst of >= 3, by seconds since previous shot (speed < 40; 0.15-0.25 is empty by the burst rule, a gap < 0.25 s stays in the burst)
+rifle  0.15-0.25:  -   n=0*  0.25-0.4:0.274 n=354  0.4-0.7:0.234 n=410  0.7-1.5:0.266 n=369  1.5+:0.329 n=2887 
+pistol 0.15-0.25:  -   n=0*  0.25-0.4:0.301 n=103*  0.4-0.7:0.208 n=48*  0.7-1.5:0.333 n=51*  1.5+:0.348 n=420 
+sniper 0.15-0.25:  -   n=0*  0.25-0.4:  -   n=0*  0.4-0.7:  -   n=0*  0.7-1.5:  -   n=0*  1.5+:0.468 n=376 
+smg    0.15-0.25:  -   n=0*  0.25-0.4:0.346 n=26*  0.4-0.7:0.182 n=11*  0.7-1.5:0.083 n=12*  1.5+:0.355 n=62* 
+K2 kinematics, state rows every 0.0156 s (every tick (64 Hz), no gaps inside a round; episodes cannot span a missing row)
+stop 200->40: n=111472 q1 0.094 med 0.125 q3 0.469 s
+start 20->200: n=98979 q1 0.297 med 0.391 q3 0.641 s
+crouch release -> 130: n=51175 q1 0.234 med 0.375 q3 1.109 s releases 81925 (release = duck_amount crosses 0.5 downward with speed < 130; reaching 130 within 3 s with no missing row; the rest are censored)
+top speed p95 by class held (standing | crouched)
+rifle  standing 215.000 n=22084487 | crouched 76.000 n=2903563
+pistol standing 239.000 n=9559294 | crouched 109.000 n=705722
+sniper standing 203.000 n=5448497 | crouched 117.000 n=792131
+smg    standing 239.000 n=1482284 | crouched 167.000 n=114678
+other  standing 250.000 n=36443231 | crouched 250.000 n=825119
+K3 share of aimed shots fired crouched, class x distance x burst group
+rifle  0-500     1:0.092 n=2501  2-4:0.231 n=5120  5+:0.336 n=3787 
+rifle  500-1500  1:0.125 n=10217  2-4:0.331 n=19423  5+:0.473 n=15302 
+rifle  1500+     1:0.200 n=1915  2-4:0.383 n=2965  5+:0.634 n=2960 
+pistol 0-500     1:0.102 n=1444  2-4:0.107 n=1698  5+:0.157 n=664 
+pistol 500-1500  1:0.140 n=6415  2-4:0.183 n=3863  5+:0.215 n=1193 
+pistol 1500+     1:0.203 n=1349  2-4:0.286 n=360  5+:0.474 n=78* 
+sniper 0-500     1:0.167 n=246  2-4:  -   n=0*  5+:  -   n=0* 
+sniper 500-1500  1:0.132 n=1840  2-4:  -   n=0*  5+:  -   n=0* 
+sniper 1500+     1:0.110 n=1225  2-4:  -   n=0*  5+:  -   n=0* 
+smg    0-500     1:0.098 n=285  2-4:0.068 n=718  5+:0.132 n=863 
+smg    500-1500  1:0.086 n=570  2-4:0.098 n=1238  5+:0.151 n=1566 
+smg    1500+     1:0.147 n=34*  2-4:0.149 n=74*  5+:0.083 n=36* 
+K4 T5b: T5 plus target_reversed, target_accel (same split; rows without a 0.25 s target history dropped)
+rifle n_train=30215 n_test=33975 reversed=3918 logloss T5b 0.5400 | T5 features same rows 0.5401 | T5 as stored 0.540 | base 0.5813
+   intercept=4.999(se 0.166) log_dist=-0.754(se 0.024) shooter_speed/250=-2.710(se 0.098) target_cross/250=-1.230(se 0.062) shooter_crouched=0.344(se 0.030) target_crouched=-0.105(se 0.035) burst_idx_cap10=-0.100(se 0.005) scoped=1.187(se 1.502) target_reversed=0.002(se 0.065) target_accel=0.009(se 0.058)
+pistol n_train=8380 n_test=8684 reversed=1907 logloss T5b 0.5479 | T5 features same rows 0.5485 | T5 as stored 0.548 | base 0.5705
+   intercept=3.806(se 0.314) log_dist=-0.640(se 0.045) shooter_speed/250=-0.904(se 0.100) target_cross/250=-0.509(se 0.105) shooter_crouched=0.173(se 0.070) target_crouched=-0.406(se 0.077) burst_idx_cap10=-0.050(se 0.014) scoped=0.000(se 1000.000) target_reversed=0.183(se 0.099) target_accel=-0.361(se 0.109)
+K5 rifle 500-1500, repeated bursts on one target in one sighting. OBSERVATIONAL: players choose to move or stay knowing the fight, so moved-vs-stayed is not the effect of moving. Gaps need unbroken sight (sampled 1/8 s), a live target and no reload; a gap is the time from the last shot of one burst to the first shot of the next (>= 0.25 s by the burst rule).
+a) gaps n=1767 median burst 2.0 shots, gap 0.438 s, peak speed 147; moved 0.587 n=1767  crouched throughout 0.042 n=1767 
+b) moved  n=1038 next first shot hit 0.199 n=1038  hits taken/s 0.140 (139 hits in 994 s)
+b) stayed n=729 next first shot hit 0.209 n=729  hits taken/s 0.637 (189 hits in 297 s)
+c) 0.25-0.5 moved  n=368 next first shot hit 0.198 n=368  hits taken/s 0.315 (42 hits in 133 s)
+c) 0.25-0.5 stayed n=604 next first shot hit 0.219 n=604  hits taken/s 0.790 (154 hits in 195 s)
+c) 0.5-1    moved  n=338 next first shot hit 0.180 n=338  hits taken/s 0.199 (46 hits in 231 s)
+c) 0.5-1    stayed n=106* next first shot hit 0.170 n=106*  hits taken/s 0.477 (33 hits in 69 s)
+c) 1+       moved  n=332 next first shot hit 0.220 n=332  hits taken/s 0.081 (51 hits in 630 s)
+c) 1+       stayed n=19* next first shot hit 0.105 n=19*  hits taken/s 0.061 (2 hits in 33 s)
+
+CONFOUNDS
+- Target = enemy within 10 deg of yaw (2D bearing, pitch ignored) with grid LOS; hit chance is conditional on aim already near an enemy in sight, so wild misses sit in no-target (T10).
+- Grid is built from where players stood: thin or unvisited cells read as no-LOS unless learned as see-through (crossed by hit segments); endpoints must be walkable. V3 measures this.
+- Shooter speed, target speed, distance, weapon and crouch are correlated; raw diffs are confounded, adj_diff is standardised over 3 distance pools only.
+- Target speed across the line uses velocity, not intent; a counter-strafing target is slowed by input before velocity drops.
+- Hit = player_hurt on the chosen target by the shooter on the same tick (+-2). Wall-bangs count; a hit on someone else in the cone is a miss.
+- Selection: fights/shots are those in pro rounds on one map; shooters choose when to fire; no tracking of crosshair placement beyond 10 deg.
+- T7 peeker rule is by speed at sight onset; sight onsets use a 4-tick sample and a grid that can flicker.
+run seconds 201

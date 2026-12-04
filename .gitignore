@@ -17,6 +17,8 @@ data/derived/*
 !data/derived/dust2_grid.json
 !data/derived/combat.json
 !data/derived/loadouts.json
+!data/derived/shooting.json
+!data/derived/shots.json
 viewer/
 *.nav
 *.vpk
