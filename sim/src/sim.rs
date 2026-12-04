@@ -60,7 +60,7 @@ pub struct Sim {
     pub fs: [u32; 2], terr: Vec<(u32, u32, bool)>,
     pub real: Option<std::sync::Arc<crate::realworld::RealWorld>>, pub rpath: Vec<Vec<(f32, f32)>>,
     pub round: u32, pub squad_t: usize, pub score: [u8; 2], pub streak: [u32; 2], pub last_income: [i32; 2],
-    pub kills: [u32; 2], pub kev: Vec<(u32, usize, usize)>, survived: [bool; 10], fresh: bool, pub match_over: bool,
+    pub kills: [u32; 2], pub kev: Vec<(u32, usize, usize)>, pub kinfo: Vec<(f32, usize, bool)>, pub dst: Vec<(usize, bool, bool)>, dix: [[usize; 5]; 5], survived: [bool; 10], fresh: bool, pub match_over: bool, pub full_buy: bool,
 }
 
 fn dist(a: (f32, f32), b: (f32, f32)) -> f32 { ((a.0 - b.0).powi(2) + (a.1 - b.1).powi(2)).sqrt() }
@@ -77,7 +77,7 @@ impl Sim {
         let pather = Pather::new(&map);
         let mut s = Sim { tune: Tune::default(), map, cb, pather, rng: Rng::new(seed), p: vec![blank; 10], tick: 0, smokes: vec![], nades: vec![], bomb: Bomb::Carried(0),
             done: false, winner: None, mem: [[(0., 0., 0); 5]; 2], holder: [[0; 5]; 5], duel: [[[0.; 2]; 5]; 5], t_site: 0, ct_agg: false, fs: [0; 2], terr: vec![(u32::MAX, 0, false); 25],
-            real: None, rpath: vec![Vec::new(); 10], round: 0, squad_t: 0, score: [0; 2], streak: [0; 2], last_income: [0; 2], kills: [0; 2], kev: vec![], survived: [false; 10], fresh: true, match_over: false };
+            real: None, rpath: vec![Vec::new(); 10], round: 0, squad_t: 0, score: [0; 2], streak: [0; 2], last_income: [0; 2], kills: [0; 2], kev: vec![], kinfo: vec![], dst: vec![], dix: [[0; 5]; 5], survived: [false; 10], fresh: true, match_over: false, full_buy: false };
         s.start_round();
         s
     }
@@ -123,9 +123,11 @@ impl Sim {
         self.tick = 0; self.done = false; self.winner = None; self.smokes.clear(); self.nades.clear();
         self.bomb = Bomb::Carried(0); self.mem = [[(0., 0., 0); 5]; 2]; self.holder = [[0; 5]; 5]; self.t_site = (self.rng.next() % 2) as u8; self.ct_agg = self.rng.f() < self.tune.agg_p;
         for t in self.terr.iter_mut() { *t = (u32::MAX, 0, false); }
-        self.kills = [0; 2]; self.kev.clear();
+        self.kills = [0; 2]; self.kev.clear(); self.kinfo.clear(); self.dst.clear();
         if self.real.is_some() { self.place_spawns(); }
+        if self.full_buy { self.buy_full(0); self.buy_full(1); }
     }
+    pub fn buy_full(&mut self, side: usize) { for i in side*5..side*5+5 { self.p[i].money = 16000; self.buy(i, Item::Rifle); self.buy(i, Item::Armor); if side == 1 { self.buy(i, Item::Kit); } } }
     /// Auto-buy: full buy if affordable, else armor/utility on partial, else save.
     fn buy_rule(&mut self, i: usize) {
         let side = i / 5; let cb = self.cb.clone();
@@ -357,6 +359,7 @@ impl Sim {
                 if self.holder[i][j] == 0 {
                     let h = if si && !sj { 1 } else if sj && !si { 2 } else if self.rng.f() < 0.5 { 1 } else { 2 };
                     self.holder[i][j] = h;
+                    self.dix[i][j] = self.dst.len(); self.dst.push((self.cb.bins.partition_point(|&b| b <= d).saturating_sub(1), self.cb.is_fb(self.p[i].weapon, d) || self.cb.is_fb(self.p[jj].weapon, d), false));
                     for sd in 0..2 {
                         let (sh, tg) = if sd == 0 { (i, jj) } else { (jj, i) };
                         let (z1, z2, u) = (self.rng.norm(), self.rng.norm(), self.rng.f());
@@ -380,7 +383,7 @@ impl Sim {
                 if ta <= 0.0 || tb <= 0.0 {
                     let w = if ta <= 0.0 && tb <= 0.0 { if ta < tb { 0 } else if tb < ta { 1 } else { h - 1 } } else if ta <= 0.0 { 0 } else { 1 };
                     let (sh, tg) = if w == 0 { (i, jj) } else { (jj, i) };
-                    if self.p[tg].hp > 0 && dmg[tg] == 0 { self.fs[1] += 1; if w + 1 == h { self.fs[0] += 1; } }
+                    if self.p[tg].hp > 0 && dmg[tg] == 0 { self.fs[1] += 1; if let Some(e) = self.dst.get_mut(self.dix[i][j]) { e.2 = true; } if w + 1 == h { self.fs[0] += 1; } }
                     dmg[tg] = 1000; by[tg] = sh;
                 }
             }
@@ -400,7 +403,7 @@ impl Sim {
         let (x, y) = (self.p[j].x, self.p[j].y);
         let p = &mut self.p[j]; p.alive = false; p.hp = 0; p.act = Act::Idle; p.path.clear();
         if self.bomb == Bomb::Carried(j) { self.bomb = Bomb::Dropped(x, y); }
-        self.kills[by / 5] += 1; self.kev.push((self.tick as u32, by, j));
+        self.kills[by / 5] += 1; self.kev.push((self.tick as u32, by, j)); let d = ((self.p[by].x - x).powi(2) + (self.p[by].y - y).powi(2)).sqrt(); self.kinfo.push((d, self.p[by].weapon, self.cb.is_fb(self.p[by].weapon, d)));
         self.p[by].money = (self.p[by].money + 300).min(16000);
     }
 

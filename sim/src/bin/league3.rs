@@ -69,8 +69,7 @@ pub fn parse_var(line: &str) -> Result<Var, String> {
 pub fn parse_vars(txt: &str) -> Result<Vec<Var>, String> { txt.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with('#')).map(parse_var).collect() }
 
 fn setup(s: &mut Sim, v: &Var) {
-    fn buy_full(s: &mut Sim, side: usize) { for i in side * 5..side * 5 + 5 { s.p[i].money = 16000; s.buy(i, Item::Rifle); s.buy(i, Item::Armor); if side == 1 { s.buy(i, Item::Kit); } } }
-    match v.econ { Econ::Full => { buy_full(s, 0); buy_full(s, 1) } Econ::Pistol => {} Econ::EcoT => buy_full(s, 1), Econ::EcoCt => buy_full(s, 0) }
+    match v.econ { Econ::Full => { s.buy_full(0); s.buy_full(1) } Econ::Pistol => {} Econ::EcoT => s.buy_full(1), Econ::EcoCt => s.buy_full(0) }
     let (nt, nct) = match v.start { Start::Full => (5, 5), Start::Site { nt, nct, .. } | Start::Adv { nt, nct } => (nt, nct) };
     for k in nt..5 { s.p[k].alive = false; s.p[k].hp = 0; }
     for k in nct..5 { s.p[5 + k].alive = false; s.p[5 + k].hp = 0; }

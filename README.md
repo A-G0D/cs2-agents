@@ -10,7 +10,7 @@ The clip is a local replay of the game's built-in bots, filmed and cut by the sc
 
 | Stage | What exists | State |
 |---|---|---|
-| Simulator | 5v5 bomb rounds on a Dust2 grid, 16 ticks per second | Fit to pro round statistics; play after the bomb plant does not match the pros (see Results) |
+| Simulator | 5v5 bomb rounds on a Dust2 grid, 16 ticks per second | Parameters fit to the pro matches; T round win and play after the bomb plant do not match the pros (see Results) |
 | Round plans | Double oracle over 6-number plans, solved to a Nash mix | Beats teams sampled from pro statistics as T, not as CT |
 | Safe exploitation | Adapts across a 24-round half inside a fixed loss budget | Gains against scripted teams on both sides; loses under 2 points of round win to an adversary |
 | Intent model | 13 intents and 26 map places from 150 features, one 12-number vector per player | Trained; weights in `weights/` |
@@ -25,13 +25,13 @@ The simulator needs stable Rust. Reading the weights needs Python 3 with numpy.
 ```sh
 git clone https://github.com/A-G0D/cs2-agents
 cd cs2-agents/sim
-cargo test --release                                                  # 54 tests
+cargo test --release                                                  # 56 tests
 cargo run --release --bin probench -- --threads 2 --halves 20         # about a minute
 cargo run --release --bin scorecard -- 40 2                           # rounds, threads
 cargo run --release --bin oracle -- --minutes 1 --total 2 --threads 2
 ```
 
-`probench` prints the table in `results/probench_result.txt`; that file used `--halves 200`. `scorecard` compares simulator rounds with the pro statistics and rewrites `results/scorecard_result.txt`. `oracle` searches for round plans and writes the Nash mix to `oracle_policy.txt` in the current folder; the other programs read the shipped `weights/oracle_policy.txt`. The remaining programs are in `sim/src/bin/`.
+`probench` prints the table in `results/probench_result.txt`; that file used `--halves 200`. `scorecard` compares simulator rounds with the pro statistics and rewrites `results/scorecard_result.txt`; with `--econ full` added, every player starts with a rifle and armour and the report goes to `results/scorecard_full_result.txt`. `oracle` searches for round plans and writes the Nash mix to `oracle_policy.txt` in the current folder; the other programs read the shipped `weights/oracle_policy.txt`. The remaining programs are in `sim/src/bin/`.
 
 To load the intent model:
 
@@ -88,17 +88,20 @@ Every number below was measured inside the simulator or on held-out matches, and
 | CT round win against pro-fitted T (`probench_result.txt`) | 38.7% Nash, 43.6% with safe exploitation | 44.1% pro-fitted CT | Above reference: not met |
 | Safe exploitation as T, round win in points over playing Nash (`exploit_result.txt`, 200 halves each) | +10.0, +6.6, +5.8, +1.0 against four scripted CTs; -0.3 against Nash; -1.7 against an adversary | 0 = Nash | Gain with a loss under 2: met |
 | Safe exploitation as CT (`exploit_result.txt`) | +10.6, +2.5, +1.2 against three scripted Ts; -0.3 against Nash; -1.9 against an adversary | 0 = Nash | Loss under 2: met. Two of the three gains are inside their error bars |
-| T round win, Nash against Nash (`scorecard_result.txt`, 400 rounds per world) | 0.475 grid, 0.547 map geometry | 0.517 in the [pro matches](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) | Match the pros: inside the 95% interval in both worlds |
-| T win after the plant (`scorecard_result.txt`) | 0.478 grid, 0.667 map geometry | 0.82 pros | Match the pros: not met |
-| Rounds ending in an explosion (`scorecard_result.txt`) | 0.003 grid, 0.085 map geometry | 0.17 pros | Match the pros: not met |
+| T round win, Nash against Nash (`scorecard_result.txt` from a pistol start, `scorecard_full_result.txt` from a full buy; 400 rounds per world) | Pistol start: 0.670 grid, 0.632 map geometry. Full buy: 0.565 grid, 0.615 map geometry | 0.517 in the [pro matches](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) | Match the pros: not met. 0.517 is inside the 95% interval of the full-buy grid run only |
+| T win after the plant (same two files) | Pistol start: 0.617 grid, 0.745 map geometry. Full buy: 0.500 grid, 0.678 map geometry | 0.82 pros | Match the pros: not met |
+| Rounds ending in an explosion (same two files) | Pistol start: 0.010 grid, 0.135 map geometry. Full buy: 0.005 grid, 0.068 map geometry | 0.17 pros | Match the pros: not met on the grid. 0.17 is inside the 95% interval of the pistol-start map-geometry run |
+| Kills per round, T / CT (same two files) | Pistol start: 4.24 / 3.12 grid, 4.06 / 3.26 map geometry. Full buy: 4.05 / 3.62 grid, 4.10 / 3.48 map geometry | 3.14 / 3.48 pros | Match the pros: not met for T |
 | Intent top-1 on 16 held-out matches (`intent_tests.txt`) | 0.489 | 0.278 majority class | Above the majority class: met |
 | Calibration error of the intent model (`intent_tests.txt`) | 0.0019 | 0.05 pass line | Met |
 | Player picked out of 10 from generated routes (`idtransfer_result.txt`) | 0.183 | 0.100 chance, 0.213 from real routes | Above chance: met |
 | Position error 5 s ahead, motion matching (`motionmatch_result.txt`) | 201.8 units | 286.2 standing still | Own-player library better than a teammate's: not met (0.3 units apart) |
-| Model-driven bots against Nash plans (`scorecard_result.txt`) | 0.417 round win on the grid, 0.380 on map geometry | 0.5 = even | Not met |
+| Model-driven bots against Nash plans (same two files) | Round win from a pistol start: 0.390 grid, 0.328 map geometry. Full buy: 0.345 grid, 0.285 map geometry | 0.5 = even | Not met |
 | League, generation 1 (`league3_result.txt`) | Exploitability 0.525, benchmark 0.471 | none | none set |
 
 `scorecard` plays in two worlds. The grid world is built from where pro players stood and ships in `data/derived/`. The map-geometry world reads navigation and collision files from a Counter-Strike install; those are not in the repo, so a clean clone reproduces the grid numbers only.
+
+`scorecard` reads the duel table fitted to the pro matches (`data/derived/combat.json`), as `oracle`, `probench` and `exploit` do. Correction, 2026-12-04: this README used to report T round win as 0.475 on the grid and 0.547 on map geometry and called that a match with the pros. Those runs read a four-weapon placeholder table (`sim/stubs/combat.json`) in which every weapon killed at the same speed at every distance. The figures are withdrawn; the scorecard rows above are reruns on the fitted table.
 
 `idtransfer_result.txt` keeps an earlier run whose identifier was trained on the same rounds the generators were fit on. It is labelled as leaky and its numbers are not used here.
 
@@ -115,10 +118,11 @@ Every number below was measured inside the simulator or on held-out matches, and
 
 - One map. The grid, places and targets are all Dust2.
 - The simulator is 2D with one height per cell. It has no economy carried between rounds, no half-time and no grenade line-ups.
-- Rounds in `oracle`, `probench`, `exploit` and `scorecard` all start from a new match: each player has $800, which buys a pistol and armour. The pro statistics they are compared with cover every round, and pros hold a rifle or sniper in 0.73 of T and 0.72 of CT player-rounds (`data/derived/loadouts.json`). `league3` has full-buy scenarios.
+- Rounds in `oracle`, `probench` and `exploit` start from a new match: each player has $800, which buys a pistol and armour. `scorecard` does the same unless run with `--econ full`. The pro statistics they are compared with cover every round, and pros hold a rifle or sniper in 0.73 of T and 0.72 of CT player-rounds (`data/derived/loadouts.json`). The Nash mix was solved on pistol starts. `league3` has full-buy scenarios.
+- Fights in the simulator kill more than pro fights do. T players get 4.05 to 4.24 kills a round against 3.14 for the pros. A round ends with both sides alive in 0.007 to 0.025 of grid rounds, against 0.21 for the pros. Between 0.15 and 0.27 of kills come from 1,500 to 2,500 units away, against 0.07. The duel table has no Glock data at that range, so a Glock duel there uses the fallback kill time, a median of 0.6 s. The `fights` block of each scorecard file has the full comparison.
 - The agents have not played in the real game. The demo clip shows the game's own bots.
 - `cs2bridge/` has never been run against a server.
-- Bots driven by the intent model lose to the Nash plans (0.417 round win on the grid), and their mix of intents is 0.231 total variation away from the pros'.
+- Bots driven by the intent model lose to the Nash plans (0.390 round win on the grid from a pistol start), and their mix of intents is 0.231 total variation away from the pros' from a pistol start and 0.131 from a full buy.
 - Per-player movement is not captured: a player's own motion library predicts them no better than a teammate's.
 - The league ran for one generation. Its imitation term reads a per-player parameter table that is not in the repo, so `league3 --imit` falls back to synthetic rows.
 - The raw matches are not in the repo. `scripts/fetch.sh de_dust2 64` downloads them; the scripts that rebuild the derived files have not been run from a clean clone.
