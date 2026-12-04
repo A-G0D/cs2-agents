@@ -50,4 +50,19 @@ assert w == sorted(w) and w[-1] * 665 / o["b_first_kill"]["n_with_kill"] > 0.25
 assert [h[f"h1_share_no_kill_in_{i}s_before"]["v"] for i in (3, 5, 10)] == sorted(h[f"h1_share_no_kill_in_{i}s_before"]["v"] for i in (3, 5, 10))[::-1]
 assert h["plant_start_event"] == "bomb_beginplant" and h["h5_share_plant_starts_unfinished"]["n"] > 0
 assert (ROOT / "data/derived/postplant_targets.json").stat().st_size < 200_000
+import subprocess
+old = json.loads(subprocess.run(["git", "show", "HEAD:data/derived/postplant_targets.json"], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+assert "h_plant_moment" in old and all(o[k] == old[k] for k in old), [k for k in old if o[k] != old[k]]  # sections a-h, meta, ci_table unchanged
+f = o["i_fights"]; walk(f, "i")
+for s_ in leaves(f): assert 0 <= s_["lo"] <= s_["v"] <= s_["hi"] <= 1
+for kd_ in f["kill_distance"].values():
+    assert abs(sum(v["v"] for v in kd_["bin_share"].values()) - 1) < 1e-9 and all(v["n"] == kd_["n"] for v in kd_["bin_share"].values())
+assert f["engagements"]["all_damage"]["n"] >= f["engagements"]["all_damage"]["n_kills_killer_hurt_victim"] > 0
+for blk in [f["engagements_by_distance"]["all"]] + list(f["engagements_by_distance"]["by_first_hit_class"].values()):
+    for b in blk.values():
+        if b["n"]: assert 0 <= b["share_either_dies_within_3s_of_last_hurt"]["v"] <= 1 and b["share_either_dies_within_3s_of_last_hurt"]["n"] == b["n"]
+assert sum(b["n"] for b in f["engagements_by_distance"]["all"].values()) <= f["engagements"]["gun_damage_only"]["n"]
+dt = f["deaths_over_time"]; tot = sum(v["v"] for k_ in ("T_deaths", "CT_deaths") for v in dt[k_].values())
+assert abs(tot - f["per_round"]["mean_deaths_total"]["v"]) < .05, tot
+assert f["per_round"]["mean_kills_by_T"]["v"] + f["per_round"]["mean_kills_by_CT"]["v"] <= tot + .05
 print("ok", n, tw / n, nt / n)

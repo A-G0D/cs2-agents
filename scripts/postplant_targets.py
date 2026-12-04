@@ -105,6 +105,69 @@ def smoke(d):  # one match through every parser; key fields must be non-empty
     assert any(x["tdist"][5] for x in p), "T positions empty"
     print("smoke ok", d.name, len(rs), len(p), file=sys.stderr)
 
+FEC = ["tick", "round_idx", "event", "player_id", "attacker_id", "weapon_id", "dmg_health", "distance_units", "winner", "reason"]
+GREN = {43, 44, 45, 46, 47, 48}  # CS2 item ids: flash, he, smoke, molotov, decoy, incendiary (taken from the item table, not checked by name in the data)
+DB = json.load(open(ROOT / "data/derived/combat.json"))["dist_bins"]
+DBL = [f"{a:g}-{b:g}" for a, b in zip(DB, DB[1:])]
+
+def fights(d):  # per valid round: hurts/deaths/kills between known-team players, clock from freeze end
+    ev = pq.read_table(d / "events.parquet", columns=FEC).to_pylist()
+    fe, by = {}, {}
+    for e in ev:
+        by.setdefault(e["round_idx"], []).append(e)
+        if e["event"] == "round_freeze_end": fe[e["round_idx"]] = min(fe.get(e["round_idx"], e["tick"]), e["tick"])
+    st = pq.read_table(d / "states.parquet", columns=["tick", "round_idx", "player_id", "team_num"])
+    st = st.filter(pc.is_in(st["tick"], pa.array([t + i for t in fe.values() for i in range(4)], st.schema.field("tick").type))).to_pylist()
+    team = {(s["round_idx"], s["player_id"]): s["team_num"] for s in st if s["team_num"] in (2, 3)}
+    out = []
+    for r, f in fe.items():
+        es = by[r]; end = [e for e in es if e["event"] == "round_end"]
+        if not end or end[0]["reason"] is None or end[0]["winner"] is None: continue
+        et = end[0]["tick"]; pl = [e["tick"] for e in es if e["event"] == "bomb_planted"]
+        tm = lambda p: team.get((r, p)); x = dict(f=f, et=et, pt=pl[0] if pl else None, hurts=[], deaths=[], kills=[], hurt_all=0, hurt_gren=0, hurt_noatk=0)
+        for e in es:
+            if not f <= e["tick"] <= et: continue
+            a, v = e["attacker_id"], e["player_id"]
+            if e["event"] == "player_hurt":
+                x["hurt_all"] += 1; x["hurt_gren"] += e["weapon_id"] in GREN; x["hurt_noatk"] += a is None
+                if a is not None and tm(a) and tm(v) and tm(a) != tm(v): x["hurts"].append((e["tick"], a, v, e["dmg_health"] or 0, e["weapon_id"] in GREN, e["distance_units"], e["weapon_id"]))
+            elif e["event"] == "player_death" and tm(v):
+                x["deaths"].append((e["tick"], v, a, tm(v)))
+                if a is not None and tm(a) and tm(a) != tm(v) and e["distance_units"] is not None: x["kills"].append((e["tick"], a, v, e["distance_units"], tm(a)))
+        out.append(x)
+    return out
+
+def engs(R, gun):  # engagements: hurts between one opposing pair, gaps <= 3 s
+    out = []
+    for x in R:
+        g = {}
+        for t, a, v, dm, gr, ds, wi in sorted(x["hurts"], key=lambda h: h[0]):
+            if not (gun and gr): g.setdefault(frozenset((a, v)), []).append((t, a, v, dm, ds, wi))
+        for pair, hs in g.items():
+            cs = [[hs[0]]]
+            for h in hs[1:]:
+                if h[0] - cs[-1][-1][0] <= 3 * TICK: cs[-1].append(h)
+                else: cs.append([h])
+            for c in cs:
+                dd = [e for e in x["deaths"] if c[0][0] <= e[0] <= c[-1][0] + 3 * TICK and e[1] in pair]
+                out.append(dict(dead=bool(dd), kb=any(e[2] in pair for e in dd), hp=sum(h[3] for h in c), both=len({h[1] for h in c}) == 2, dist=c[0][4], wid=c[0][5], secs=(c[-1][0] - c[0][0]) / TICK))
+    return out
+def eng_sum(E):
+    nd = [e for e in E if not e["dead"]]
+    return dict(n=len(E), share_either_dies_within_3s_of_last_hurt=share(e["dead"] for e in E), share_one_killed_by_other=share(e["kb"] for e in E),
+                no_death=dict(n=len(nd), hp_lost_mean=mean_ci([e["hp"] for e in nd]), hp_lost_quartiles=quart([[e["hp"]] for e in nd]), share_both_took_damage=share(e["both"] for e in nd)))
+WCLS = {k: c for c, ids in dict(pistol=(1, 2, 3, 4, 30, 32, 36, 61, 63), smg=(17, 19, 23, 24, 26, 33, 34), rifle=(7, 8, 10, 13, 16, 39, 60), sniper=(9, 11, 38, 40)).items() for k in ids}  # lists from scripts/intent.py
+def by_dist(E):
+    r = {}
+    for l, a, b in zip(DBL, DB, DB[1:]):
+        g = [e for e in E if e["dist"] is not None and a <= e["dist"] < b]; nd = [e for e in g if not e["dead"]]
+        if g: r[l] = dict(n=len(g), share_either_dies_within_3s_of_last_hurt=share(e["dead"] for e in g),
+            mean_hp_lost_per_player_no_death=mean_ci([e["hp"] / 2 for e in nd]) if nd else None, n_no_death=len(nd), median_length_s=quart([[e["secs"]] for e in g])["q50"])
+    return r
+def kd(groups):
+    flat = [v for g in groups for v in g]
+    return dict(n=len(flat), n_rounds=len([g for g in groups if g]), bin_share={l: wilson(sum(a <= v < b for v in flat), len(flat)) for l, a, b in zip(DBL, DB, DB[1:])}, quartiles=quart(groups))
+
 def clipd(x): return max(-3, min(3, x["ta"] - x["ca"]))
 def split(rows, key):
     g = {}
@@ -187,6 +250,37 @@ def main():
         h4_alive_t_within_500_at_plant_mean=mean_ci(t5),
         h4_alive_t_within_500_at_plant_share_by_count=sw(0),
         h6_plant_seconds_by_site={k: dict(share_of_plants=share(x["site"] == k for x in pp), seconds=quart([[x["ptime"]] for x in g])) for k, g in split(pp, lambda x: x["site"]).items()})
+    # i: fights
+    FR = [x for d in ms for x in fights(d)]; N = len(FR); K = [k for x in FR for k in x["kills"]]
+    kh = sum(any(h[1] == k[1] and h[2] == k[2] for h in x["hurts"]) for x in FR for k in x["kills"])
+    Ea, Eg = engs(FR, False), engs(FR, True)
+    pk = [x for x in FR if x["pt"]]; ev_ = lambda x, lo, hi: [k[3] for k in x["kills"] if lo <= k[0] - x["pt"] < hi]
+    dbd = [any(h[1] == k[1] and h[2] == k[2] and h[0] < k[0] - 3 * TICK for h in x["hurts"]) for x in FR for k in x["kills"]]
+    dt = {}
+    for side, nm in ((2, "T_deaths"), (3, "CT_deaths")):
+        dt[nm] = {f"{s}-{s + 10}s": mean_ci([sum(1 for e in x["deaths"] if e[3] == side and x["f"] + s * TICK <= e[0] < x["f"] + (s + 10) * TICK) for x in FR]) for s in range(0, 120, 10)}
+        dt[nm]["after_120s"] = mean_ci([sum(1 for e in x["deaths"] if e[3] == side and e[0] >= x["f"] + 120 * TICK) for x in FR])
+    for side, nm in ((2, "alive_T"), (3, "alive_CT")):
+        dt[nm] = {f"{s}s": mean_ci([5 - sum(1 for e in x["deaths"] if e[3] == side and e[0] <= x["f"] + s * TICK) for x in FR if x["et"] > x["f"] + s * TICK]) for s in (20, 40, 60, 80, 100)}
+    sv = lambda x, side: 5 - sum(1 for e in x["deaths"] if e[3] == side)
+    o["i_fights"] = dict(
+        meta=dict(rounds=N, tick_rate=TICK, clock="seconds from round_freeze_end to round_end; deaths_over_time counts victims by side, a round that has ended contributes 0",
+            hp_lost="sum of dmg_health as logged (not capped at the victim's remaining hp, so overkill counts)",
+            grenade_separable=True, grenade_rule="player_hurt weapon_id in 43..48 (flash, he, smoke, molotov, decoy, incendiary); knife counts as gun damage",
+            hurt_events=sum(x["hurt_all"] for x in FR), hurt_events_grenade=sum(x["hurt_gren"] for x in FR), hurt_events_no_attacker=sum(x["hurt_noatk"] for x in FR),
+            kills="player_death with an attacker on the opposing team and a logged distance; deaths without one (world, team kill) are in deaths_over_time only",
+            kill_distance_splits="before/after-plant splits use planted rounds only; 'later' is more than 5 s after the plant"),
+        engagements=dict(all_damage=dict(eng_sum(Ea), n_kills_killer_hurt_victim=kh), gun_damage_only=eng_sum(Eg)),
+        kill_distance=dict(all=kd([[k[3] for k in x["kills"]] for x in FR]), before_plant=kd([ev_(x, -10 ** 9, 0) for x in pk]),
+            plant_to_5s=kd([ev_(x, 0, 5 * TICK) for x in pk]), later_after_plant=kd([ev_(x, 5 * TICK, 10 ** 9) for x in pk])),
+        engagements_by_distance=dict(note="empty bins omitted; gun damage only (grenade hurts dropped); distance at the first hurt event; hp per player = total hp lost / 2; class = weapon of the first hit, other = knife/heavy/none",
+            all=by_dist(Eg), by_first_hit_class={c: by_dist([e for e in Eg if WCLS.get(e["wid"], "other") == c]) for c in ("pistol", "smg", "rifle", "sniper", "other")}),
+        deaths_over_time=dt,
+        per_round=dict(mean_kills_by_T=mean_ci([sum(k[4] == 2 for k in x["kills"]) for x in FR]), mean_kills_by_CT=mean_ci([sum(k[4] == 3 for k in x["kills"]) for x in FR]),
+            mean_deaths_total=mean_ci([len(x["deaths"]) for x in FR]),
+            share_rounds_end_with_both_sides_alive=share(sv(x, 2) > 0 and sv(x, 3) > 0 for x in FR),
+            mean_survivors_T=mean_ci([sv(x, 2) for x in FR]), mean_survivors_CT=mean_ci([sv(x, 3) for x in FR])),
+        damage_before_death=dict(share_kills_victim_hurt_by_killer_over_3s_earlier=share(dbd)))
     # item 3 table
     leaves = []
     def walk(n, path):
