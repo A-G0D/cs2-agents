@@ -25,7 +25,7 @@ The simulator needs stable Rust. Reading the weights needs Python 3 with numpy.
 ```sh
 git clone https://github.com/A-G0D/cs2-agents
 cd cs2-agents/sim
-cargo test --release                                                  # 52 tests
+cargo test --release                                                  # 54 tests
 cargo run --release --bin probench -- --threads 2 --halves 20         # about a minute
 cargo run --release --bin scorecard -- 40 2                           # rounds, threads
 cargo run --release --bin oracle -- --minutes 1 --total 2 --threads 2
@@ -95,7 +95,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 | Calibration error of the intent model (`intent_tests.txt`) | 0.0019 | 0.05 pass line | Met |
 | Player picked out of 10 from generated routes (`idtransfer_result.txt`) | 0.183 | 0.100 chance, 0.213 from real routes | Above chance: met |
 | Position error 5 s ahead, motion matching (`motionmatch_result.txt`) | 201.8 units | 286.2 standing still | Own-player library better than a teammate's: not met (0.3 units apart) |
-| Model-driven bots against Nash plans (`scorecard_result.txt`) | 0.237 round win on the grid, 0.140 on map geometry | 0.5 = even | Not met |
+| Model-driven bots against Nash plans (`scorecard_result.txt`) | 0.417 round win on the grid, 0.380 on map geometry | 0.5 = even | Not met |
 | League, generation 1 (`league3_result.txt`) | Exploitability 0.525, benchmark 0.471 | none | none set |
 
 `scorecard` plays in two worlds. The grid world is built from where pro players stood and ships in `data/derived/`. The map-geometry world reads navigation and collision files from a Counter-Strike install; those are not in the repo, so a clean clone reproduces the grid numbers only.
@@ -117,7 +117,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 - The simulator is 2D with one height per cell. It has no economy carried between rounds, no half-time and no grenade line-ups.
 - The agents have not played in the real game. The demo clip shows the game's own bots.
 - `cs2bridge/` has never been run against a server.
-- Bots driven by the intent model lose to the Nash plans (0.237 round win on the grid), and their mix of intents is 0.361 total variation away from the pros'.
+- Bots driven by the intent model lose to the Nash plans (0.417 round win on the grid), and their mix of intents is 0.231 total variation away from the pros'.
 - Per-player movement is not captured: a player's own motion library predicts them no better than a teammate's.
 - The league ran for one generation. Its imitation term reads a per-player parameter table that is not in the repo, so `league3 --imit` falls back to synthetic rows.
 - The raw matches are not in the repo. `scripts/fetch.sh de_dust2 64` downloads them; the scripts that rebuild the derived files have not been run from a clean clone.

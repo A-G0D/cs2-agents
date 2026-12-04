@@ -65,7 +65,8 @@ pub fn exec(s: &Sim, pm: &PlaceMap, i: usize, it: usize, place: usize) -> Action
         "hold" | "retreat" => if near(tgt) { face(enemy) } else { go(s, tgt, it == 0) },
         "lurk" => if near(tgt) { face(enemy) } else { go(s, tgt, true) },
         "trade" => match (0..10).filter(|&j| j != i && j / 5 == i / 5 && s.p[j].alive).min_by(|&a, &b| d2((s.p[a].x, s.p[a].y), (p.x, p.y)).partial_cmp(&d2((s.p[b].x, s.p[b].y), (p.x, p.y))).unwrap()) {
-            Some(j) => if d2((s.p[j].x, s.p[j].y), (p.x, p.y)) < 200.0 * 200.0 { face(enemy) } else { go(s, s.cell_xy(j).unwrap_or(me), false) }, None => face(enemy) },
+            // real trade (scripts/intent.py:156) = within 600 of a mate who advances; near a mate keep moving to the target place, not huddle
+            Some(j) => if d2((s.p[j].x, s.p[j].y), (p.x, p.y)) < 600.0 * 600.0 { if near(tgt) { face(enemy) } else { go(s, tgt, false) } } else { go(s, s.cell_xy(j).unwrap_or(me), false) }, None => face(enemy) },
         "plant" => { if matches!(s.bomb, Bomb::Carried(b) if b == i) { if m.site[me] != 0 { Action::Plant } else { go(s, site_goal(s), false) } } else if near(tgt) { face(enemy) } else { go(s, tgt, false) } }
         "retake" => match s.bomb {
             Bomb::Planted { x, y, .. } if i >= 5 => if d2((x, y), (p.x, p.y)) <= 64.0 * 64.0 { Action::Defuse } else { go(s, m.idx_of(x, y).unwrap_or(tgt), false) },
@@ -78,6 +79,10 @@ pub fn exec(s: &Sim, pm: &PlaceMap, i: usize, it: usize, place: usize) -> Action
     }
 }
 
+/// CS item id (the ids `wclass` expects) of the sim weapon slot `w`, which indexes combat.json `weapons`, not game item ids.
+pub fn weapon_item_id(s: &Sim, w: usize) -> usize {
+    match s.cb.names.get(w).map(|n| n.as_str()) { Some("ak47") => 7, Some("m4a4") | Some("m4a1") => 16, Some("m4a1_s") | Some("m4a1_silencer") => 60, Some("glock") => 4, Some("usp") | Some("usp_s") | Some("usp_silencer") => 61, Some("hkp2000") => 32, Some("awp") => 9, _ => 0 }
+}
 fn wclass(w: usize) -> usize { match w { 1 | 2 | 3 | 4 | 30 | 32 | 36 | 61 | 63 => 0, 17 | 19 | 23 | 24 | 26 | 33 | 34 => 1, 7 | 8 | 10 | 13 | 16 | 39 | 60 => 2, 9 | 11 | 38 | 40 => 3, 14 | 25 | 27 | 28 | 29 | 35 => 4, 42 | 59 | 500 => 5, 43..=48 => 6, 49 => 7, _ => 8 } }
 pub const NF: usize = 150;
 pub const NPL: usize = 26;
@@ -141,7 +146,7 @@ impl Feat {
         for i in 0..10 {
             let p = &s.p[i]; let hp = p.hp as f32;
             let mut pl = self.mpl(s, pm, i); if pl == NPL - 1 { if let Some(l) = self.snaps.last() { pl = l[i].pl; } }
-            sn[i] = Snap { x: if p.alive { p.x } else { f32::NAN }, y: if p.alive { p.y } else { f32::NAN }, al: p.alive, hp, money: p.money as f32, wc: wclass(p.weapon), hb: s.bomb == Bomb::Carried(i), pl };
+            sn[i] = Snap { x: if p.alive { p.x } else { f32::NAN }, y: if p.alive { p.y } else { f32::NAN }, al: p.alive, hp, money: p.money as f32, wc: wclass(weapon_item_id(s, p.weapon)), hb: s.bomb == Bomb::Carried(i), pl };
             if hp < self.hp[i] - 0.5 || (self.al[i] && !p.alive) { if !self.first[i] { self.first[i] = true; self.pend[i] = Some(1); } }
             if self.al[i] && !p.alive { let sd = i / 5; for j in sd * 5..sd * 5 + 5 { if s.p[j].alive { self.pend[j] = Some(2); } } }
             self.hp[i] = hp; self.al[i] = p.alive;
@@ -234,12 +239,26 @@ mod tests {
         let (m, _, pm) = env(); let b = pm.id("BombsiteB"); assert!(b > 0);
         assert_eq!(pm.place_of(pm.cen[b]), b); let sg = m.site_goal[1]; assert_eq!(pm.name(pm.place_of(sg)), "BombsiteB");
     }
+    #[test] fn trade_near_mate_still_reaches_target_place() {
+        let (m, c, pm) = env(); let mut s = Sim::new(m, c, 1); s.rng = Rng::new(3); s.match_over = true; s.next_round();
+        s.p[1].hp = 1_000_000; let mut a = [Action::None; 10]; let b = pm.id("BombsiteB"); let mut ok = false;
+        for _ in 0..2400 { if s.done { break; } if s.tick % 8 == 0 { for k in 0..5 { a[k] = exec(&s, &pm, k, 5, b); } } s.step(&a, 1);
+            if s.cell_xy(1).map(|c| pm.place_of(c)) == Some(b) { ok = true; break; } }
+        assert!(ok, "trade intent huddled and never reached BombsiteB");
+    }
     #[test] fn advance_b_reaches_site() {
         let (m, c, pm) = env(); let mut s = Sim::new(m, c, 1); s.rng = Rng::new(3); s.match_over = true; s.next_round();
         s.p[1].hp = 1_000_000; let mut a = [Action::None; 10]; let b = pm.id("BombsiteB"); let mut ok = false;
         for _ in 0..2400 { if s.done { break; } if s.tick % 8 == 0 { a[1] = exec(&s, &pm, 1, 2, b); } else { a[1] = Action::None; } s.step(&a, 1);
             if s.cell_xy(1).map(|c| pm.place_of(c)) == Some(b) { ok = true; break; } }
         assert!(ok, "never reached BombsiteB");
+    }
+    #[test] fn weapon_class_maps_sim_slots_to_item_ids() {
+        let (m, c, pm) = env(); let mut s = Sim::new(m, c, 1); s.rng = Rng::new(3); s.match_over = true; s.next_round();
+        let (tr, ctr, tp) = (s.cb.t_rifle, s.cb.ct_rifle, s.cb.t_pistol);
+        assert_eq!(wclass(weapon_item_id(&s, tr)), 2); assert_eq!(wclass(weapon_item_id(&s, ctr)), 2); assert_eq!(wclass(weapon_item_id(&s, tp)), 0);
+        s.p[0].weapon = tr; let mut f = Feat::new(&pm, &Real::load("stubs/intent_model.txt").unwrap().places); f.update(&s, &pm);
+        assert_eq!(f.obs(&s, &pm, 0, 0)[19 + 2], 1.0);
     }
     #[test] fn real_model_and_features() {
         let r = Real::load("stubs/intent_model.txt").unwrap(); assert_eq!(r.nf, NF); assert_eq!(r.places.len(), NPL);
