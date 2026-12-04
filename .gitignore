@@ -16,6 +16,7 @@ data/derived/*
 !data/derived/intent_features.txt
 !data/derived/dust2_grid.json
 !data/derived/combat.json
+!data/derived/loadouts.json
 viewer/
 *.nav
 *.vpk
