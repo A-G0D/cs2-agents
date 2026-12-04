@@ -33,5 +33,21 @@ def walk(x, path):
 for k in [k for k in o if k[0] in "abcdefg"]:
     assert o[k], k; walk(o[k], k)
 walk(o["ci_table"], "ci_table")
+h = o["h_plant_moment"]; walk({k: v for k, v in h.items() if k != "plant_start_event"}, "h"); assert "plant_start_event" in h
+assert h["h1_n_plants_all"] == 665 == n
+def leaves(x):
+    if isinstance(x, dict):
+        if "k" in x and "lo" in x: yield x
+        else:
+            for v in x.values(): yield from leaves(v)
+for s_ in leaves(h): assert 0 <= s_["lo"] <= s_["v"] <= s_["hi"] <= 1
+for k_ in h:
+    if k_.startswith(("h2_share", "h3_share")): assert h[k_]["n"] == 665, k_
+for qq in (h["h1_last_kill_to_plant_seconds"], h["h3_nearest_alive_ct_dist_at_plant"], o["b_first_kill"]["seconds"]) + tuple(v["seconds"] for v in h["h6_plant_seconds_by_site"].values()):
+    assert qq["q25"]["v"] <= qq["q50"]["v"] <= qq["q75"]["v"]
+w = [h[f"h2_share_first_kill_within_{i}s_of_all_planted_rounds"]["v"] for i in (1, 2, 3, 5)]
+assert w == sorted(w) and w[-1] * 665 / o["b_first_kill"]["n_with_kill"] > 0.25
+assert [h[f"h1_share_no_kill_in_{i}s_before"]["v"] for i in (3, 5, 10)] == sorted(h[f"h1_share_no_kill_in_{i}s_before"]["v"] for i in (3, 5, 10))[::-1]
+assert h["plant_start_event"] == "bomb_beginplant" and h["h5_share_plant_starts_unfinished"]["n"] > 0
 assert (ROOT / "data/derived/postplant_targets.json").stat().st_size < 200_000
 print("ok", n, tw / n, nt / n)

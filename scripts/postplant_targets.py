@@ -46,9 +46,10 @@ def match(d):
         if not end or end[0]["reason"] is None or end[0]["winner"] is None: continue
         pl = [e for e in es if e["event"] == "bomb_planted"]
         rounds[r] = dict(f=f, end=end[0], pl=pl[0] if pl else None, deaths=sorted((e for e in es if e["event"] == "player_death"), key=lambda e: e["tick"]),
-                         defuse=[e for e in es if e["event"] == "bomb_defused"])
+                         defuse=[e for e in es if e["event"] == "bomb_defused"],
+                         bp=sorted(e["tick"] for e in es if e["event"] == "bomb_beginplant"))
         want.update(range(f, f + 4))
-        if pl: want.update(range(pl[0]["tick"], end[0]["tick"] + 1, STEP))
+        if pl: want.update(range(pl[0]["tick"], end[0]["tick"] + 1, STEP)); want.update(range(pl[0]["tick"] - 3, pl[0]["tick"] + 4))
         want.update(e["tick"] for e in rounds[r]["defuse"][:1])
     st = pq.read_table(d / "states.parquet", columns=STC)
     st = st.filter(pc.is_in(st["tick"], pa.array(sorted(want), st.schema.field("tick").type))).to_pylist()
@@ -63,12 +64,13 @@ def match(d):
         end, pl, f = R["end"], R["pl"], R["f"]
         tm = lambda p: team.get((r, p))
         row = dict(m=d.name, r=r, tw=end["winner"] == "T", reason=end["reason"], planted=pl is not None)
+        bp = R["bp"]; row["bp_done"] = [any(b <= pl["tick"] and (i + 1 == len(bp) or pl["tick"] < bp[i + 1]) for _ in [0]) if pl else False for i, b in enumerate(bp)]
         if pl:
             pt = pl["tick"]; bx, by_ = pl["player_x"], pl["player_y"]
             dsb = [e for e in R["deaths"] if e["tick"] < pt]
             ta = 5 - sum(tm(e["player_id"]) == 2 for e in dsb); ca = 5 - sum(tm(e["player_id"]) == 3 for e in dsb)
             ca_end = 5 - sum(tm(e["player_id"]) == 3 for e in R["deaths"] if e["tick"] <= end["tick"])
-            row.update(pt=pt, ptime=(pt - f) / TICK, ta=ta, ca=ca, ca_end=ca_end, bx=bx, by=by_, site=pl["site"],
+            row.update(pt=pt, ptime=(pt - f) / TICK, plant_dur=next(((pt - b) / TICK for b in reversed(bp) if b <= pt), None), ta=ta, ca=ca, ca_end=ca_end, bx=bx, by=by_, site=pl["site"],
                        pre_deaths=[(e["tick"], tm(e["player_id"])) for e in dsb], f=f, endt=end["tick"])
             post = [e for e in R["deaths"] if pt < e["tick"] <= end["tick"]]
             row["fk"] = ((post[0]["tick"] - pt) / TICK, tm(post[0]["player_id"])) if post else None
@@ -79,6 +81,12 @@ def match(d):
                     if t400 is None and min(ds) < 400: t400 = (t - pt) / TICK
                     if t500 is None and min(ds) < 500: t500 = (t - pt) / TICK
             row.update(t400=t400, t500=t500)
+            at = next((snap[(r, pt + dd)] for dd in (0, -1, 1, -2, 2, -3, 3) if snap.get((r, pt + dd))), [])  # states at the plant tick itself (same source as section d)
+            cd = [math.hypot(s["pos_x"] - bx, s["pos_y"] - by_) for s in at if s["team_num"] == 3 and s["player_alive"]]
+            row["pl_ct_min"] = min(cd) if cd else None
+            row["pl_t500"] = sum(math.hypot(s["pos_x"] - bx, s["pos_y"] - by_) < 500 for s in at if s["team_num"] == 2 and s["player_alive"])
+            row["pl_tick_has_states"] = bool(at)
+            row["last_kill_gap"] = (pt - max(e["tick"] for e in dsb)) / TICK if dsb else None
             row["tdist"] = {k: [math.hypot(s["pos_x"] - bx, s["pos_y"] - by_) for s in snap.get((r, pt + k * TICK), []) if s["team_num"] == 2 and s["player_alive"]] for k in (5, 10, 20)}
             if R["defuse"]:
                 dfe = R["defuse"][0]; kit = dfe["has_defuser"]
@@ -153,6 +161,32 @@ def main():
     g["deaths_before_plant_CT"] = mean_ci([sum(1 for _, t in x["pre_deaths"] if t == 3) for x in pp])
     g["seconds_freeze_end_to_plant"] = quart([[x["ptime"]] for x in pp])
     o["g_preplant"] = g
+    # h: the plant moment
+    nA = len(pp); pre = [x["last_kill_gap"] for x in pp if x["last_kill_gap"] is not None]
+    fkt = [x["fk"][0] if x["fk"] else None for x in pp]
+    cm = [x["pl_ct_min"] for x in pp if x["pl_ct_min"] is not None]
+    t5 = [x["pl_t500"] for x in pp if x["pl_tick_has_states"]]
+    sw = lambda n: {str(i): share(x["pl_t500"] == i for x in pp if x["pl_tick_has_states"]) for i in range(1, 6)}
+    o["h_plant_moment"] = dict(
+        plant_start_event="bomb_beginplant",
+        h5_share_plant_starts_unfinished=share(not d for x in rows for d in x["bp_done"]),
+        h5_plant_duration_seconds=quart([[x["plant_dur"]] for x in pp if x["plant_dur"] is not None]),
+        h1_last_kill_to_plant_seconds=quart([[v] for v in pre]),
+        h1_n_plants_all=nA,
+        h1_share_no_kill_in_3s_before=share((x["last_kill_gap"] is None or x["last_kill_gap"] > 3) for x in pp),
+        h1_share_no_kill_in_5s_before=share((x["last_kill_gap"] is None or x["last_kill_gap"] > 5) for x in pp),
+        h1_share_no_kill_in_10s_before=share((x["last_kill_gap"] is None or x["last_kill_gap"] > 10) for x in pp),
+        h2_share_first_kill_within_1s_of_all_planted_rounds=share(v is not None and v <= 1 for v in fkt),
+        h2_share_first_kill_within_2s_of_all_planted_rounds=share(v is not None and v <= 2 for v in fkt),
+        h2_share_first_kill_within_3s_of_all_planted_rounds=share(v is not None and v <= 3 for v in fkt),
+        h2_share_first_kill_within_5s_of_all_planted_rounds=share(v is not None and v <= 5 for v in fkt),
+        h3_nearest_alive_ct_dist_at_plant=quart([[v] for v in cm]),
+        h3_share_ct_within_500_of_all_planted_rounds=share(x["pl_ct_min"] is not None and x["pl_ct_min"] < 500 for x in pp),
+        h3_share_ct_within_800_of_all_planted_rounds=share(x["pl_ct_min"] is not None and x["pl_ct_min"] < 800 for x in pp),
+        h3_share_ct_within_1200_of_all_planted_rounds=share(x["pl_ct_min"] is not None and x["pl_ct_min"] < 1200 for x in pp),
+        h4_alive_t_within_500_at_plant_mean=mean_ci(t5),
+        h4_alive_t_within_500_at_plant_share_by_count=sw(0),
+        h6_plant_seconds_by_site={k: dict(share_of_plants=share(x["site"] == k for x in pp), seconds=quart([[x["ptime"]] for x in g])) for k, g in split(pp, lambda x: x["site"]).items()})
     # item 3 table
     leaves = []
     def walk(n, path):
