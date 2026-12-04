@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Cut the filmed clips into the demo video: wire standoff -> wire fades to colour -> fights and quiet moments (hiding, planting, running) -> repo card.
+"""Cut the filmed clips into the demo video: wire standoff -> wire fades to colour -> fights and quiet moments (hiding, planting, running).
 Usage: edit2.py [out.mp4] [--sheet sheet.jpg]   (numpy + PIL frames piped to ffmpeg; game sound from the filmed passes, music under it)"""
 import os, sys, glob, json, subprocess, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from card import card
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "film"); W, H, FPS, PRE = 1280, 720, 32, 8
 RADAR = (6, 43, 193, 230)  # radar box in the HUD pass (x0, y0, x1, y1)
@@ -65,8 +64,7 @@ def scene(clip, j0, n): return (n, j0, lambda j: frame("m", clip, j), "n", clip)
 # (frames, first clip frame, fn(clip frame), film pass of the sound, clip). Fights run about 1.1 to 1.5 s; between them, moments with no kill.
 SEG = [(24, 24, lambda j: wire(frame("b", "w1", j), frame("e", "w1", j), frame("r", "w1", j)), "b", "w1"), (48, 40, w2, "b", "w2s1"),
        fight("b", "w2s1", 21562, 88, 36), scene("j1", 24, 48), k(5, 16, 36), k(8, 4, 48), scene("h5", 30, 48), fight("b", "s4", 34340, 2, 36), scene("p2", 30, 48),
-       k(9, 16, 36), scene("h3", 28, 48), k(12, 6, 48), scene("n2", 14, 48), k(4, 14, 36), scene("h4", 56, 48), fight("b", "s2", 75800, 24, 36),
-       (108, 0, lambda j: card(frame("b", "s2", 60 + j), smooth(j / 10)), None, None)]
+       k(9, 16, 36), scene("h3", 28, 48), k(12, 6, 48), scene("n2", 14, 48), k(4, 14, 36), scene("h4", 56, 48), fight("b", "s2", 75800, 24, 36)]
 GAIN = {"d": 10, "n": 10}   # passes d and n were filmed at game volume 0.1 (it plays in the room while filming); pass b at 1.0
 def wav(p, c): return [f for f in glob.glob("%s/cs2a_%s%s_*" % (F, p, c)) if f.lower().endswith(".wav")][0]
 def seg_db(p, c, j0, fr):
@@ -75,9 +73,9 @@ def seg_db(p, c, j0, fr):
     x = np.frombuffer(w.readframes(int(fr / FPS * sr)), dtype=np.int16).astype(np.float32)
     return 20 * np.log10(GAIN.get(p, 1) * np.sqrt((x ** 2).mean()) / 32768 + 1e-9) if len(x) else -180.0
 def music_gain(t0, t1, T, loud=0.9, bed=0.22):
-    """ffmpeg volume expression: fade in, full through the opener (ends t0), a low bed under the game sound, silent by the card (t1)."""
+    """ffmpeg volume expression: fade in, full through the opener (ends t0), a low bed under the game sound, faded out by the end (t1)."""
     return "%g*(%g+%g*(1-clip((t-%.3f)/0.75,0,1)))*clip(t/0.4,0,1)*clip((%.3f-t)/0.4,0,1)" % (loud, bed, 1 - bed, t0 - 0.25, t1)
-def times(): n = sum(x[0] for x in SEG); return sum(x[0] for x in SEG[:2]) / FPS, (n - SEG[-1][0]) / FPS, n / FPS   # opener end, card start, total (s)
+def times(): n = sum(x[0] for x in SEG); return sum(x[0] for x in SEG[:2]) / FPS, n / FPS, n / FPS   # opener end, music end, total (s)
 def main():
     out = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("--") else os.path.join(os.path.dirname(os.path.abspath(__file__)), "out", "demo.mp4")
     sheet = sys.argv[sys.argv.index("--sheet") + 1] if "--sheet" in sys.argv else None
@@ -90,10 +88,10 @@ def main():
             if db < -50: sys.exit("silent segment %s%s" % (p, c))
     for fr, j0, fn, p, c in SEG:
         if c: cmd += ["-ss", "%.3f" % ((j0 + PRE) / FPS), "-t", "%.3f" % (fr / FPS), "-i", wav(p, c)]; k += 1; filt.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=%d,afade=t=in:d=0.02,afade=t=out:st=%.3f:d=0.03[a%d]" % (k, GAIN.get(p, 1), fr / FPS - 0.03, k))
-    filt.append("".join("[a%d]" % i for i in range(1, k + 1)) + "concat=n=%d:v=0:a=1,apad=pad_dur=%.3f,loudnorm=I=-16:TP=-1.5,aresample=44100[g]" % (k, SEG[-1][0] / FPS))
+    filt.append("".join("[a%d]" % i for i in range(1, k + 1)) + "concat=n=%d:v=0:a=1,apad=pad_dur=3.5,loudnorm=I=-16:TP=-1.5,aresample=44100[g]" % k)
     cmd += ["-ss", "%.3f" % MUSIC_AT, "-t", "%.3f" % T, "-i", MUSIC]
     filt.append("[%d:a]aformat=sample_rates=44100:channel_layouts=stereo,volume='%s':eval=frame[m];[g][m]amix=inputs=2:normalize=0,volume=1.41,alimiter=limit=0.9[a]" % (k + 1, music_gain(t0, t1, T)))
-    cmd += ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", "-c:a", "aac", "-b:a", "192k", "-shortest", out]
+    cmd += ["-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-threads", "2", "-c:a", "aac", "-b:a", "192k", "-t", "%.3f" % T, out]   # loudnorm drops 0.1 s of sound 2.9 s before its input ends: apad moves that past the end and -t trims it
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     for fr, j0, fn, pp, c in SEG:
         for j in range(fr):

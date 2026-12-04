@@ -76,7 +76,7 @@ place  = h @ z["W3"] + z["b3"] + z["Ut"] @ theta      # 26 logits, names in z["p
 
 ### The clip
 
-`clips/demoevents.py` reads the kill events out of a replay file. `clips/film.py` plays that replay in the game and records each chosen moment, with sound: the kills from the shooter's view, and six moments without a kill (a jump, hiding, crouching, lighting a molotov) from a third-person camera. `clips/edit2.py` builds the wireframe opening, alternates fights of about a second with those scenes, lays music under the game sound, and ends on a silent repository card drawn by `clips/card.py`. The GIF above has no sound. It needs macOS, the legacy CS:GO build, ffmpeg, numpy and Pillow.
+`clips/demoevents.py` reads the kill events out of a replay file. `clips/film.py` plays that replay in the game and records each chosen moment, with sound: the kills from the shooter's view, and six moments without a kill (a jump, hiding, crouching, lighting a molotov) from a third-person camera. `clips/edit2.py` builds the wireframe opening, alternates fights of about a second with those scenes, and lays music under the game sound. The GIF above has no sound. It needs macOS, the legacy CS:GO build, ffmpeg, numpy and Pillow.
 
 ## Results
 
