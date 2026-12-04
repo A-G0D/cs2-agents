@@ -12,6 +12,7 @@ data/*
 data/derived/*
 # small dataset summaries the simulator reads (no player rows)
 !data/derived/pro_targets.json
+!data/derived/postplant_targets.json
 !data/derived/intent_features.txt
 !data/derived/dust2_grid.json
 !data/derived/combat.json

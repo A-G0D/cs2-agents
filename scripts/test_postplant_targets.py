@@ -1,0 +1,37 @@
+# usage: python3 scripts/test_postplant_targets.py  (exit 0 = pass)
+import pathlib, json, os
+import pyarrow as pa, pyarrow.parquet as pq, pyarrow.compute as pc
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+D = pathlib.Path(os.environ.get("CS1K") or ROOT / "data/cs1k/de_dust2")  # CS1K=<dir> overrides the match folder
+n = tw = nt = 0
+for d in sorted(D.iterdir()):
+    ev = pq.read_table(d / "events.parquet", columns=["tick", "round_idx", "event", "player_id", "winner", "reason"]).to_pylist()
+    fe = {}
+    for e in ev:
+        if e["event"] == "round_freeze_end": fe[e["round_idx"]] = min(fe.get(e["round_idx"], e["tick"]), e["tick"])
+    st = pq.read_table(d / "states.parquet", columns=["tick", "round_idx", "player_id", "team_num"])
+    ticks = pa.array([t + i for t in fe.values() for i in range(4)], st.schema.field("tick").type)
+    team = {(s["round_idx"], s["player_id"]): s["team_num"] for s in st.filter(pc.is_in(st["tick"], ticks)).to_pylist() if s["team_num"] in (2, 3)}
+    for r, f in fe.items():
+        es = [e for e in ev if e["round_idx"] == r]
+        end = [e for e in es if e["event"] == "round_end"]; pl = [e for e in es if e["event"] == "bomb_planted"]
+        if not end or not pl or end[0]["reason"] is None or end[0]["winner"] is None: continue
+        n += 1; tw += end[0]["winner"] == "T"
+        dead = sum(team.get((r, e["player_id"])) == 3 for e in es if e["event"] == "player_death" and e["tick"] <= end[0]["tick"])
+        nt += end[0]["reason"] == "bomb_exploded" and 5 - dead > 0
+ref = json.load(open(ROOT / "data/derived/pro_targets.json")); o = json.load(open(ROOT / "data/derived/postplant_targets.json"))
+assert n == ref["postplant_t_win"]["n"] == o["pro_targets_def"]["postplant_n"] == o["meta"]["postplant_rounds"], (n, ref["postplant_t_win"]["n"])
+assert abs(tw / n - ref["postplant_t_win"]["v"]) < .005 and abs(nt / n - ref["ct_no_touch"]["v"]) < .005, (tw / n, nt / n)
+assert abs(o["pro_targets_def"]["postplant_t_win"]["v"] - tw / n) < .005 and abs(o["pro_targets_def"]["ct_no_touch"]["v"] - nt / n) < .005
+def walk(x, path):
+    assert x is not None and x != "" and x != [] and x != {}, "empty " + path
+    if isinstance(x, dict):
+        if "n" in x: assert x["n"] > 0, "n=0 " + path
+        for k, v in x.items(): walk(v, path + "/" + k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x): walk(v, f"{path}[{i}]")
+for k in [k for k in o if k[0] in "abcdefg"]:
+    assert o[k], k; walk(o[k], k)
+walk(o["ci_table"], "ci_table")
+assert (ROOT / "data/derived/postplant_targets.json").stat().st_size < 200_000
+print("ok", n, tw / n, nt / n)
