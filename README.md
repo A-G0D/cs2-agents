@@ -76,7 +76,7 @@ place  = h @ z["W3"] + z["b3"] + z["Ut"] @ theta      # 26 logits, names in z["p
 
 ### The clip
 
-`clips/demoevents.py` reads the kill events out of a replay file. `clips/film.py` plays that replay in the game and records each chosen moment, with sound. `clips/edit2.py` builds the wireframe opening, cuts about a second around each kill, and ends on a repository card drawn by `clips/card.py`. It needs macOS, the legacy CS:GO build, ffmpeg, numpy and Pillow.
+`clips/demoevents.py` reads the kill events out of a replay file. `clips/film.py` plays that replay in the game and records each chosen moment, with sound: the kills from the shooter's view, and six moments without a kill (a jump, hiding, crouching, lighting a molotov) from a third-person camera. `clips/edit2.py` builds the wireframe opening, alternates fights of about a second with those scenes, lays music under the game sound, and ends on a silent repository card drawn by `clips/card.py`. The GIF above has no sound. It needs macOS, the legacy CS:GO build, ffmpeg, numpy and Pillow.
 
 ## Results
 
@@ -128,5 +128,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 Code is MIT (see `LICENSE`).
 
 The weights and the files under `sim/stubs/` and `data/derived/` are derived from [CounterStrike-Dataset](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) by ArnieRamesh, licensed CC BY-NC 4.0, and carry that licence: non-commercial use, with attribution. Players appear only as index numbers. Counter-Strike, its maps and its assets are Valve's property; none are included.
+
+The music in the clip is "Determined Pursuit (epic orchestra loop)" by Emma_MA, released under CC0. A 25-second cut of it is in `clips/assets/music/`.
 
 The agents are for offline and local use. Do not run them on matchmaking or any anti-cheat protected server.
