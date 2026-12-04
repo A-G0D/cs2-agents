@@ -1,5 +1,5 @@
 //! World scorecard: Nash-vs-Nash and model-vs-Nash rounds in grid and real worlds, each metric beside its pro value.
-//! usage: scorecard [rounds] [threads]  -> prints and writes ../results/scorecard_result.txt
+//! usage: scorecard [rounds] [threads] [--econ full]  -> prints and writes ../results/scorecard_result.txt (scorecard_full_result.txt with --econ full)
 use sim::{combat::Combat, intent::*, map::Map, plans::*, realworld, safeexp::*, sim::*};
 use std::rc::Rc;
 use std::sync::{Arc, OnceLock};
@@ -7,6 +7,8 @@ const VERSION: &str = "scorecard-v1";
 // Pro values: post-plant T win 0.82 and explode rate 0.17 are the pro-demo figures used in league2_result.txt / data/derived/sim_vs_real.txt (not re-verified here).
 // Other pro columns (T win, alive at plant, first contact, intent mix) are read from stubs/pro_ref.txt (`key value` lines) if present, else n/a.
 fn real() -> &'static Real { static R: OnceLock<Real> = OnceLock::new(); R.get_or_init(|| Real::load(&format!("{}/stubs/intent_model.txt", env!("CARGO_MANIFEST_DIR"))).expect("intent_model")) }
+/// Combat table as oracle.rs picks it: data/derived/combat.json when present, else the stub; (absolute path, repo-relative label).
+fn cpath() -> (String, &'static str) { let m = env!("CARGO_MANIFEST_DIR"); let d = format!("{m}/../data/derived/combat.json"); if std::path::Path::new(&d).exists() { (d, "data/derived/combat.json") } else { (format!("{m}/stubs/combat.json"), "sim/stubs/combat.json") } }
 fn mixes() -> (Vec<(Strat, f64)>, Vec<(Strat, f64)>) {
     let txt = ["oracle_policy.txt".to_string(), format!("{}/../weights/oracle_policy.txt", env!("CARGO_MANIFEST_DIR"))].iter().find_map(|p| std::fs::read_to_string(p).ok()).expect("oracle_policy.txt");
     let f = |head: &str| -> Vec<(Strat, f64)> {
@@ -18,7 +20,7 @@ fn mixes() -> (Vec<(Strat, f64)>, Vec<(Strat, f64)>) {
 fn pick(m: &[(Strat, f64)], u: f64) -> Strat { m[draw(&m.iter().map(|x| x.1).collect::<Vec<_>>(), u)].0.clone() }
 #[derive(Clone)] enum Ag { St(Strat), M }
 #[derive(Default, Clone)]
-struct R { t_win: bool, kind: &'static str, planted: bool, alive_plant: Option<(usize, usize)>, first: Option<u32>, mix: [u32; NI], ex: Vec<(usize, bool)> }
+struct R { end_t: u32, ct_end: usize, te: usize, ks: Vec<(u32, usize, usize, f32, String, bool)>, ds: Vec<(usize, bool, bool)>, t_win: bool, kind: &'static str, planted: bool, alive_plant: Option<(usize, usize)>, first: Option<u32>, mix: [u32; NI], ex: Vec<(usize, bool)> }
 fn play(s: &mut Sim, pm: &PlaceMap, rw: Option<&realworld::RealWorld>, t: &Ag, c: &Ag, seed: u64) -> R {
     s.rng = Rng::new(seed); s.match_over = true; s.next_round();
     let mut st = seed ^ 0xA5A5; let r = real(); let mut f = Feat::new(pm, &r.places);
@@ -49,18 +51,19 @@ fn play(s: &mut Sim, pm: &PlaceMap, rw: Option<&realworld::RealWorld>, t: &Ag, c
         s.step(&a, 1);
         if s.tick > ROUND_TICKS + FUSE_TICKS + 2000 { break; }
     }
+    o.end_t = s.tick; o.ct_end = s.alive_count(CT); o.te = s.alive_count(T); o.ks = s.kev.iter().zip(&s.kinfo).map(|(k, i)| (k.0, k.1, k.2, i.0, s.cb.names[i.1].clone(), i.2)).collect(); o.ds = s.dst.clone();
     o.t_win = s.winner == Some(T); o.kind = s.end_kind(); o.first = s.kev.first().map(|k| k.0 as u32); o
 }
 fn wilson(w: usize, n: usize) -> String { if n == 0 { return "n/a".into(); } let (p, z) = (w as f64 / n as f64, 1.96f64); let d = 1.0 + z * z / n as f64; let c = (p + z * z / (2.0 * n as f64)) / d; let h = z * (p * (1.0 - p) / n as f64 + z * z / (4.0 * (n * n) as f64)).sqrt() / d; format!("{p:.3} [{:.3},{:.3}] n={n}", c - h, c + h) }
 fn pro(k: &str) -> String { std::fs::read_to_string(format!("{}/stubs/pro_ref.txt", env!("CARGO_MANIFEST_DIR"))).ok().and_then(|t| t.lines().find_map(|l| l.strip_prefix(k).map(|v| v.trim().to_string()))).unwrap_or("n/a".into()) }
 /// (nash-vs-nash rounds, model-vs-nash rounds) for one world; model is T on even rounds, CT on odd.
-fn run(real_w: bool, n: usize, threads: usize) -> (Vec<R>, Vec<(bool, bool)>, Vec<R>) {
+fn run(real_w: bool, n: usize, threads: usize, full: bool) -> (Vec<R>, Vec<(bool, bool)>, Vec<R>) {
     let d = format!("{}/stubs", env!("CARGO_MANIFEST_DIR")); let (nt, nc) = mixes();
     let out: Vec<(R, (bool, bool), R)> = std::thread::scope(|sc| {
         let hs: Vec<_> = (0..threads).map(|th| { let (d, nt, nc) = (d.clone(), nt.clone(), nc.clone()); sc.spawn(move || {
-            let map = Rc::new(Map::load(&format!("{d}/dust2_grid_full.json")).unwrap()); let cb = Rc::new(Combat::load(&format!("{d}/combat.json")).unwrap());
+            let map = Rc::new(Map::load(&format!("{d}/dust2_grid_full.json")).unwrap()); let cb = Rc::new(Combat::load(&cpath().0).unwrap());
             let rw: Option<Arc<realworld::RealWorld>> = if real_w { Some(realworld::global()) } else { None };
-            let mut s = match &rw { Some(w) => Sim::new_real(map.clone(), cb, 0, w.clone()), None => Sim::new(map.clone(), cb, 0) };
+            let mut s = match &rw { Some(w) => Sim::new_real(map.clone(), cb, 0, w.clone()), None => Sim::new(map.clone(), cb, 0) }; s.full_buy = full;
             let pm = PlaceMap::load(&format!("{d}/grid_places.txt"), &map);
             (th..n).step_by(threads).map(|k| {
                 let mut st = k as u64 + 77; let sd = MS + k as u64;
@@ -76,11 +79,12 @@ fn run(real_w: bool, n: usize, threads: usize) -> (Vec<R>, Vec<(bool, bool)>, Ve
 fn main() {
     let a: Vec<String> = std::env::args().collect();
     let n: usize = a.get(1).and_then(|v| v.parse().ok()).unwrap_or(40); let th: usize = a.get(2).and_then(|v| v.parse().ok()).unwrap_or(2);
-    let mut out = format!("{VERSION} rounds={n} threads={th}\n");
+    let full = a.iter().any(|x| x == "full") && a.iter().any(|x| x == "--econ");
+    let mut out = format!("{VERSION} rounds={n} threads={th}{}\ncombat table: {} ({} weapons)\n", if full { " econ=full" } else { "" }, cpath().1, Combat::load(&cpath().0).unwrap().names.len());
     for (name, rw) in [("grid", false), ("real", true)] {
         // the map-geometry world needs files from a game install; skip it when they are absent
         if rw && !std::path::Path::new(concat!(env!("CARGO_MANIFEST_DIR"), "/../data/valve/de_dust2.nav")).exists() { out += "\n== real ==\nskipped: data/valve/de_dust2.nav not found\n"; continue; }
-        let (r, mv, mr) = run(rw, n, th);
+        let (r, mv, mr) = run(rw, n, th, full);
         let tw = r.iter().filter(|x| x.t_win).count();
         let pl: Vec<&R> = r.iter().filter(|x| x.planted).collect(); let pw = pl.iter().filter(|x| x.t_win).count();
         let expl = r.iter().filter(|x| x.kind == "explode").count();
@@ -93,6 +97,30 @@ fn main() {
         let tv = std::fs::read_to_string(format!("{}/stubs/pro_intent_mix.txt", env!("CARGO_MANIFEST_DIR"))).ok().map(|t| { let p: Vec<f64> = t.split_whitespace().filter_map(|v| v.parse().ok()).collect(); if p.len() < NI { f64::NAN } else { let z: f64 = p.iter().sum(); 0.5 * (0..NI).map(|i| (mx[i] as f64 / mz - p[i] / z).abs()).sum::<f64>() } });
         out += &format!("intent mix (sim, model bots): {:?}\nintent mix TV vs real: {}\n", mx.iter().map(|&v| (v as f64 / mz * 1000.0).round() / 1000.0).collect::<Vec<_>>(), tv.map_or("n/a (stubs/pro_intent_mix.txt missing)".into(), |v| format!("{v:.3}")));
         out += &format!("executor success per intent: {}\nmodel-bot T win vs Nash (model wins as T or CT): {}\n", (0..NI).map(|i| format!("{i}:{}", wilson(ex[i].0, ex[i].1))).collect::<Vec<_>>().join(" "), wilson(mt, mv.len()));
+        out += &fights(&r);
     }
-    print!("{out}"); let _ = std::fs::write(format!("{}/../results/scorecard_result.txt", env!("CARGO_MANIFEST_DIR")), &out);
+    print!("{out}"); let _ = std::fs::write(format!("{}/../results/scorecard{}_result.txt", env!("CARGO_MANIFEST_DIR"), if full { "_full" } else { "" }), &out);
+}
+
+const BN: [&str; 6] = ["0-250", "250-500", "500-1000", "1000-1500", "1500-2500", "2500+"];
+fn qs(mut v: Vec<f64>) -> String { v.sort_by(|a, b| a.partial_cmp(b).unwrap()); let g = |f: f64| if v.is_empty() { f64::NAN } else { v[((v.len() - 1) as f64 * f) as usize] }; format!("n={} q25/50/75 {:.0}/{:.0}/{:.0}", v.len(), g(0.25), g(0.5), g(0.75)) }
+fn kbin(d: f32) -> usize { [250.0, 500.0, 1000.0, 1500.0, 2500.0].iter().filter(|&&b| d >= b).count() }
+/// Fights (Nash-vs-Nash rounds): kill distance, kills and survivors, duels by distance bin, kills by weapon; pro values from data/derived/postplant_targets.json i_fights (1,262 rounds).
+fn fights(r: &[R]) -> String {
+    let n = r.len().max(1) as f64; let mut o = String::from("fights (sim | pro)\n");
+    let k: Vec<_> = r.iter().flat_map(|x| x.ks.iter()).collect(); let m = k.len().max(1) as f64; let mut c = [0usize; 6]; for e in &k { c[kbin(e.3)] += 1; }
+    o += &format!("  kill dist: {} shares {} | pro median 744, shares 0-250:0.08 250-500:0.20 500-1000:0.42 1000-1500:0.22 1500-2500:0.07 2500+:0.01 # i_fights/kill_distance/all quartiles q50, bin_share\n", qs(k.iter().map(|e| e.3 as f64).collect()), BN.iter().zip(c).map(|(b, c)| format!("{b}:{:.2}", c as f64 / m)).collect::<Vec<_>>().join(" "));
+    let kp = |s: usize| k.iter().filter(|e| e.1 / 5 == s).count() as f64 / n;
+    o += &format!("  kills per round T {:.2} CT {:.2} | pro 3.14 3.48 # i_fights/per_round/mean_kills_by_T, mean_kills_by_CT\n  rounds ending with both sides alive {:.3} | pro 0.21 # i_fights/per_round/share_rounds_end_with_both_sides_alive\n", kp(0), kp(1), r.iter().filter(|x| x.te > 0 && x.ct_end > 0).count() as f64 / n);
+    o += "  alive T/CT at s (rounds still running):";
+    for s in [20u32, 40, 60, 80, 100] { let g: Vec<&R> = r.iter().filter(|x| x.end_t > s * 16).collect(); let m = g.len().max(1) as f64;
+        let a = |q: usize| 5.0 - g.iter().map(|x| x.ks.iter().filter(|e| e.2 / 5 == q && e.0 < s * 16).count()).sum::<usize>() as f64 / m; o += &format!(" {s}s:{:.2}/{:.2} n={}{}", a(0), a(1), g.len(), if s == 80 { " (pro 3.18/3.18 # i_fights/deaths_over_time/alive_T, alive_CT 80s)" } else { "" }); }
+    o += "\n  duels by dist bin: started, share ending in a kill by one of the pair, share with a fallback cell\n";
+    for (b, nm) in BN.iter().enumerate() { let d: Vec<_> = r.iter().flat_map(|x| x.ds.iter()).filter(|e| e.0 == b).collect(); let m = d.len().max(1) as f64;
+        o += &format!("    {nm}: n={} kill {:.3} fallback {:.3}\n", d.len(), d.iter().filter(|e| e.2).count() as f64 / m, d.iter().filter(|e| e.1).count() as f64 / m); }
+    o += "  kills by killer weapon and dist bin: n, fallback share\n";
+    let mut w: std::collections::BTreeMap<(String, usize), (usize, usize)> = Default::default();
+    for e in &k { let v = w.entry((e.4.clone(), kbin(e.3))).or_default(); v.0 += 1; v.1 += e.5 as usize; }
+    for ((nm, b), (c, f)) in &w { o += &format!("    {nm} {}: n={c} fallback {:.3}\n", BN[*b], *f as f64 / *c as f64); }
+    o
 }

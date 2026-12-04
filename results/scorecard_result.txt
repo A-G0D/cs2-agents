@@ -1,23 +1,70 @@
 scorecard-v1 rounds=400 threads=2
+combat table: data/derived/combat.json (15 weapons)
 
 == grid ==
-T win (nash vs nash): 0.475 [0.427,0.524] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
-post-plant T win: 0.478 [0.407,0.550] n=182  pro 0.82
-explode rate: 0.003 [0.000,0.014] n=400  pro 0.17
-alive at plant T/CT: 1.70/1.80  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
-first contact s: 20.4  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
-intent mix (sim, model bots): [0.225, 0.035, 0.033, 0.021, 0.027, 0.347, 0.047, 0.036, 0.003, 0.01, 0.014, 0.022, 0.182]
+T win (nash vs nash): 0.670 [0.622,0.714] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
+post-plant T win: 0.617 [0.543,0.686] n=175  pro 0.82
+explode rate: 0.010 [0.004,0.025] n=400  pro 0.17
+alive at plant T/CT: 1.88/1.89  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
+first contact s: 27.5  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
+intent mix (sim, model bots): [0.223, 0.037, 0.032, 0.02, 0.02, 0.349, 0.046, 0.035, 0.003, 0.009, 0.019, 0.022, 0.184]
 intent mix TV vs real: 0.231
-executor success per intent: 0:0.732 [0.704,0.759] n=1012 1:0.814 [0.756,0.861] n=210 2:0.623 [0.549,0.691] n=175 3:0.654 [0.597,0.707] n=286 4:0.877 [0.804,0.925] n=114 5:0.574 [0.554,0.594] n=2254 6:0.828 [0.778,0.868] n=267 7:0.841 [0.781,0.887] n=182 8:0.769 [0.497,0.918] n=13 9:0.949 [0.831,0.986] n=39 10:0.881 [0.775,0.941] n=59 11:0.762 [0.686,0.825] n=143 12:0.732 [0.705,0.757] n=1088
-model-bot T win vs Nash (model wins as T or CT): 0.417 [0.370,0.466] n=400
+executor success per intent: 0:0.735 [0.707,0.760] n=1070 1:0.798 [0.744,0.844] n=248 2:0.635 [0.563,0.702] n=181 3:0.639 [0.582,0.691] n=296 4:0.833 [0.720,0.907] n=60 5:0.588 [0.568,0.608] n=2389 6:0.849 [0.802,0.886] n=284 7:0.807 [0.741,0.859] n=171 8:1.000 [0.701,1.000] n=9 9:0.905 [0.711,0.973] n=21 10:0.867 [0.772,0.926] n=75 11:0.706 [0.635,0.767] n=180 12:0.761 [0.735,0.785] n=1141
+model-bot T win vs Nash (model wins as T or CT): 0.390 [0.343,0.439] n=400
+fights (sim | pro)
+  kill dist: n=2943 q25/50/75 557/699/945 shares 0-250:0.05 250-500:0.14 500-1000:0.58 1000-1500:0.02 1500-2500:0.21 2500+:0.00 | pro median 744, shares 0-250:0.08 250-500:0.20 500-1000:0.42 1000-1500:0.22 1500-2500:0.07 2500+:0.01 # i_fights/kill_distance/all quartiles q50, bin_share
+  kills per round T 4.24 CT 3.12 | pro 3.14 3.48 # i_fights/per_round/mean_kills_by_T, mean_kills_by_CT
+  rounds ending with both sides alive 0.025 | pro 0.21 # i_fights/per_round/share_rounds_end_with_both_sides_alive
+  alive T/CT at s (rounds still running): 20s:4.56/4.64 n=400 40s:4.55/4.62 n=400 60s:4.22/4.04 n=400 80s:3.13/2.03 n=256 (pro 3.18/3.18 # i_fights/deaths_over_time/alive_T, alive_CT 80s) 100s:0.87/1.53 n=45
+  duels by dist bin: started, share ending in a kill by one of the pair, share with a fallback cell
+    0-250: n=104 kill 0.365 fallback 0.000
+    250-500: n=789 kill 0.513 fallback 0.000
+    500-1000: n=5774 kill 0.262 fallback 0.000
+    1000-1500: n=980 kill 0.359 fallback 0.000
+    1500-2500: n=1463 kill 0.435 fallback 1.000
+    2500+: n=0 kill 0.000 fallback 0.000
+  kills by killer weapon and dist bin: n, fallback share
+    glock 0-250: n=56 fallback 0.000
+    glock 250-500: n=156 fallback 0.000
+    glock 500-1000: n=1028 fallback 0.000
+    glock 1000-1500: n=39 fallback 0.000
+    glock 1500-2500: n=418 fallback 1.000
+    usp_s 0-250: n=93 fallback 0.000
+    usp_s 250-500: n=270 fallback 0.000
+    usp_s 500-1000: n=673 fallback 0.000
+    usp_s 1000-1500: n=23 fallback 0.000
+    usp_s 1500-2500: n=187 fallback 0.000
 
 == real ==
-T win (nash vs nash): 0.547 [0.499,0.596] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
-post-plant T win: 0.667 [0.601,0.727] n=213  pro 0.82
-explode rate: 0.085 [0.061,0.116] n=400  pro 0.17
-alive at plant T/CT: 2.42/2.20  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
-first contact s: 9.0  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
-intent mix (sim, model bots): [0.203, 0.034, 0.044, 0.027, 0.034, 0.327, 0.049, 0.038, 0.005, 0.008, 0.014, 0.023, 0.194]
-intent mix TV vs real: 0.235
-executor success per intent: 0:0.647 [0.614,0.678] n=849 1:0.790 [0.735,0.837] n=243 2:0.697 [0.625,0.760] n=175 3:0.626 [0.563,0.685] n=238 4:0.688 [0.588,0.773] n=93 5:0.595 [0.574,0.615] n=2210 6:0.768 [0.714,0.814] n=271 7:0.831 [0.766,0.881] n=160 8:0.923 [0.667,0.986] n=13 9:0.917 [0.646,0.985] n=12 10:0.878 [0.745,0.947] n=41 11:0.693 [0.612,0.764] n=137 12:0.707 [0.678,0.735] n=994
-model-bot T win vs Nash (model wins as T or CT): 0.380 [0.334,0.428] n=400
+T win (nash vs nash): 0.632 [0.584,0.678] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
+post-plant T win: 0.745 [0.687,0.795] n=247  pro 0.82
+explode rate: 0.135 [0.105,0.172] n=400  pro 0.17
+alive at plant T/CT: 2.61/2.14  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
+first contact s: 9.6  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
+intent mix (sim, model bots): [0.2, 0.032, 0.044, 0.027, 0.033, 0.332, 0.049, 0.038, 0.004, 0.008, 0.015, 0.022, 0.195]
+intent mix TV vs real: 0.238
+executor success per intent: 0:0.647 [0.614,0.679] n=836 1:0.822 [0.765,0.867] n=213 2:0.656 [0.586,0.720] n=189 3:0.614 [0.552,0.672] n=251 4:0.771 [0.682,0.841] n=105 5:0.593 [0.572,0.613] n=2211 6:0.771 [0.718,0.817] n=275 7:0.763 [0.694,0.820] n=173 8:0.889 [0.672,0.969] n=18 9:0.833 [0.641,0.933] n=24 10:0.976 [0.874,0.996] n=41 11:0.679 [0.597,0.750] n=140 12:0.678 [0.648,0.707] n=982
+model-bot T win vs Nash (model wins as T or CT): 0.328 [0.283,0.375] n=400
+fights (sim | pro)
+  kill dist: n=2926 q25/50/75 244/550/1385 shares 0-250:0.26 250-500:0.17 500-1000:0.26 1000-1500:0.16 1500-2500:0.15 2500+:0.00 | pro median 744, shares 0-250:0.08 250-500:0.20 500-1000:0.42 1000-1500:0.22 1500-2500:0.07 2500+:0.01 # i_fights/kill_distance/all quartiles q50, bin_share
+  kills per round T 4.06 CT 3.26 | pro 3.14 3.48 # i_fights/per_round/mean_kills_by_T, mean_kills_by_CT
+  rounds ending with both sides alive 0.150 | pro 0.21 # i_fights/per_round/share_rounds_end_with_both_sides_alive
+  alive T/CT at s (rounds still running): 20s:4.69/4.13 n=400 40s:4.41/3.98 n=398 60s:3.22/2.57 n=300 80s:2.44/1.65 n=126 (pro 3.18/3.18 # i_fights/deaths_over_time/alive_T, alive_CT 80s) 100s:2.24/1.13 n=38
+  duels by dist bin: started, share ending in a kill by one of the pair, share with a fallback cell
+    0-250: n=1178 kill 0.530 fallback 0.000
+    250-500: n=1239 kill 0.358 fallback 0.000
+    500-1000: n=2006 kill 0.355 fallback 0.000
+    1000-1500: n=530 kill 0.585 fallback 0.000
+    1500-2500: n=2134 kill 0.392 fallback 1.000
+    2500+: n=0 kill 0.000 fallback 0.000
+  kills by killer weapon and dist bin: n, fallback share
+    glock 0-250: n=223 fallback 0.000
+    glock 250-500: n=265 fallback 0.000
+    glock 500-1000: n=467 fallback 0.000
+    glock 1000-1500: n=295 fallback 0.000
+    glock 1500-2500: n=373 fallback 1.000
+    usp_s 0-250: n=545 fallback 0.000
+    usp_s 250-500: n=237 fallback 0.000
+    usp_s 500-1000: n=281 fallback 0.000
+    usp_s 1000-1500: n=177 fallback 0.000
+    usp_s 1500-2500: n=63 fallback 0.000

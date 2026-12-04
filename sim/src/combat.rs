@@ -2,15 +2,15 @@ use crate::json;
 
 /// Fire-to-kill model: P(instant) then lognormal(mu, sg) tail.
 #[derive(Clone, Copy)]
-struct Fire { pi: f32, mu: f32, sg: f32 }
+struct Fire { pi: f32, mu: f32, sg: f32, fb: bool }
 const Z90: f32 = 1.2816;
 fn fit(med: f32, p90: f32) -> Fire {
-    let fb = Fire { pi: 0.0, mu: 0.6f32.ln(), sg: (1.5f32 / 0.6).ln() / Z90 };
+    let fb = Fire { pi: 0.0, mu: 0.6f32.ln(), sg: (1.5f32 / 0.6).ln() / Z90, fb: true };
     if !p90.is_finite() || p90 <= 0.0 { return fb; }
-    if med.is_finite() && med <= 0.0 { let tm = (p90 / 2.5).max(0.05); return if p90 <= tm { fb } else { Fire { pi: 0.55, mu: tm.ln(), sg: (p90 / tm).ln() / Z90 } }; }
+    if med.is_finite() && med <= 0.0 { let tm = (p90 / 2.5).max(0.05); return if p90 <= tm { fb } else { Fire { pi: 0.55, mu: tm.ln(), sg: (p90 / tm).ln() / Z90, fb: false } }; }
     if !med.is_finite() { return fb; }
     let m = med.max(0.05);
-    if p90 <= m { fb } else { Fire { pi: 0.0, mu: m.ln(), sg: (p90 / m).ln() / Z90 } }
+    if p90 <= m { fb } else { Fire { pi: 0.0, mu: m.ln(), sg: (p90 / m).ln() / Z90, fb: false } }
 }
 
 pub struct Combat {
@@ -43,10 +43,12 @@ impl Combat {
             names, bins, fire, prices,
         })
     }
+    fn bin(&self, d: f32, w: usize) -> usize { self.bins.partition_point(|&b| b <= d).saturating_sub(1).min(self.fire[w].len() - 1) }
+    /// True when weapon `w` at distance `d` uses the fallback fit (cell missing or degenerate in combat.json).
+    pub fn is_fb(&self, w: usize, d: f32) -> bool { self.fire[w][self.bin(d, w)].fb }
     /// Fire-to-kill seconds for weapon `w` at distance `d`; `z` ~ N(0,1), `u` ~ U[0,1).
     pub fn fire(&self, w: usize, d: f32, z: f32, u: f32) -> f32 {
-        let row = &self.fire[w];
-        let f = row[self.bins.partition_point(|&b| b <= d).saturating_sub(1).min(row.len() - 1)];
+        let f = self.fire[w][self.bin(d, w)];
         if u < f.pi { 0.05 } else { (f.mu + f.sg * z).exp().max(0.05) }
     }
 }
