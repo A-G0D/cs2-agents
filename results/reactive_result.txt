@@ -1,0 +1,84 @@
+H=5 s (320 ticks): windows 20431
+
+  own 295.3 [276.1,312.9]
+  mate 295.4 [278.0,314.6]
+  global 293.6 [275.7,311.7]
+  stay-still 299.6 [279.5,320.0]
+  oracle-first-hop own 255.9 [238.6,272.8]
+  oracle-first-hop mate 257.0 [240.3,274.3]
+  oracle-first-hop global 246.8 [231.4,263.4]
+  oracle-dwell own (old abstraction) 278.9 [261.0,296.8]
+  oracle-all-old 232.6 [218.2,245.1]
+  oracle-all-new 255.1 [237.9,272.1]
+  own unhedged (a=1) 319.1 [302.9,334.7]
+  own hedge a=0.25 295.4 [275.6,314.5]
+  own hedge a=0.75 304.4 [288.4,321.0]
+  | own-mate -0.1 [-3.1,1.7]
+  | own-global 1.7 [-0.5,3.3]
+  | own-stay -4.3 [-7.6,-2.1]
+H=10 s (640 ticks): windows 9854
+
+  own 501.1 [477.6,525.6]
+  mate 502.9 [476.8,528.3]
+  global 499.1 [473.1,526.2]
+  stay-still 509.6 [474.2,542.4]
+  oracle-first-hop own 379.4 [362.2,401.7]
+  oracle-first-hop mate 385.2 [365.9,404.0]
+  oracle-first-hop global 376.1 [357.4,393.8]
+  oracle-dwell own (old abstraction) 454.5 [430.5,479.6]
+  oracle-all-old 338.5 [322.1,354.2]
+  oracle-all-new 370.6 [352.0,392.2]
+  own unhedged (a=1) 577.2 [561.2,596.8]
+  own hedge a=0.25 488.2 [456.0,524.1]
+  own hedge a=0.75 535.0 [515.8,560.1]
+  | own-mate -1.8 [-9.3,6.0]
+  | own-global 2.0 [-4.9,7.4]
+  | own-stay -8.5 [-22.0,7.7]
+
+== top 3 player-distinctive choice params (own - global gap in mean prob, shrunk own fit, in-sample par-0) ==
+gap 0.32: match 478453ecdd pid 5 (CT), n=36: from UnderA with no recent teammate death, goes to ExtendedA with prob 0.66 (own) vs 0.34 (global)
+gap 0.29: match 2b2b1b87de pid 0 (CT), n=12: from BombsiteB with no recent teammate death, goes to BDoors with prob 0.58 (own) vs 0.29 (global)
+gap 0.26: match 478453ecdd pid 5 (CT), n=31: from ExtendedA with no recent teammate death, goes to UnderA with prob 0.74 (own) vs 0.48 (global)
+== top 3 player-distinctive dwell params ==
+gap 1.8 s: match 7d1b9933c5 pid 4 (CT), n=16: holds BombsiteB in the after 50 s for 1.1 s (own) vs 2.9 s (global)
+gap 1.5 s: match 478453ecdd pid 5 (CT), n=12: holds UnderA in the after 50 s for 1.3 s (own) vs 2.7 s (global)
+gap 1.0 s: match 478453ecdd pid 5 (CT), n=15: holds UnderA in the 25-50 s for 1.3 s (own) vs 2.3 s (global)
+
+warning: fields `pk`, `slow`, `rec`, and `rt` are never read
+   --> src/movement.rs:288:97
+    |
+288 | ...uct Follower2 { pub plan: Vec<Wp>, pub k: usize, pub path: Vec<[f64; 2]>, pub pi: usize, pk: usize, slow: u32, rec: u32, rt: [f6...
+    |        --------- fields in this struct                                                      ^^         ^^^^       ^^^       ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sim` (lib) generated 1 warning
+   Compiling sim v0.1.0 (/w/sim)
+warning: unnecessary parentheses around closure body
+   --> src/bin/reactive.rs:226:40
+    |
+226 |         let dw = dwo.unwrap_or_else(|| (u.mu[q * 4 + tb_of(t0 + a)].exp() * HZ)).max(1.0);
+    |                                        ^                                      ^
+    |
+    = note: `#[warn(unused_parens)]` (part of `#[warn(unused)]`) on by default
+help: remove these parentheses
+    |
+226 -         let dw = dwo.unwrap_or_else(|| (u.mu[q * 4 + tb_of(t0 + a)].exp() * HZ)).max(1.0);
+226 +         let dw = dwo.unwrap_or_else(|| u.mu[q * 4 + tb_of(t0 + a)].exp() * HZ).max(1.0);
+    |
+
+warning: field `mi` is never read
+   --> src/bin/reactive.rs:233:13
+    |
+233 | struct MR { mi: usize, tf: [[f64; 4]; 3], cl: [Vec<[f64; 13]>; 2], cand: Vec<(f64, String)>, dwc: Vec<(f64, String)> }
+    |        --   ^^
+    |        |
+    |        field in this struct
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sim` (bin "reactive") generated 2 warnings (run `cargo fix --bin "reactive" -p sim` to apply 1 suggestion)
+    Finished `release` profile [optimized] target(s) in 9.01s
+     Running `target/release/reactive /mv_all/mv_all`
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s

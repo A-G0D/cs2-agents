@@ -1,0 +1,13 @@
+nash value 0.7047
+T mix: 0.578*T(TP { site: 1, n_main: 3, start: 784, wait: 4, fake: 272, spread: 0.45105958788329764 }) + 0.136*T(TP { site: 0, n_main: 4, start: 1024, wait: 4, fake: 480, spread: 0.3834171511299902 }) + 0.286*T(TP { site: 2, n_main: 4, start: 528, wait: 2, fake: 448, spread: 0.04446723130513586 })
+CT mix: 0.012*Scr(CtStackA) + 0.003*C(CP { a_cnt: 0, push: true, push_tick: 528, rot_cnt: 2, rot_delay: 320, retake: 32 }) + 0.145*C(CP { a_cnt: 3, push: true, push_tick: 800, rot_cnt: 2, rot_delay: 208, retake: 0 }) + 0.840*C(CP { a_cnt: 1, push: true, push_tick: 688, rot_cnt: 1, rot_delay: 0, retake: 32 })
+adaptive pre-contact mix = Nash T mix; sup plans [3, 7, 8]
+bucket A : t3=0.909 t7=0.006 t8=0.086
+bucket A+push : t3=0.999 t7=0.000 t8=0.001
+bucket B : t3=0.118 t7=0.879 t8=0.003
+bucket B+push : t3=0.000 t7=0.912 t8=0.087
+bucket even : t3=0.384 t7=0.239 t8=0.377
+bucket even+push : t3=0.997 t7=0.000 t8=0.002
+t3 = T(TP { site: 1, n_main: 3, start: 784, wait: 4, fake: 272, spread: 0.45105958788329764 })
+t7 = T(TP { site: 0, n_main: 4, start: 1024, wait: 4, fake: 480, spread: 0.3834171511299902 })
+t8 = T(TP { site: 2, n_main: 4, start: 528, wait: 2, fake: 448, spread: 0.04446723130513586 })

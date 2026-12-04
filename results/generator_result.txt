@@ -1,0 +1,135 @@
+generator: test matches 16 (with data 16), units 290, params/unit mean 68 median 77
+cond: own/teammate/global; [95% CI over matches, 1000 bootstrap]; diff = own - teammate
+E1 whole-round xy median:  own 634.616 [598.680,692.034]  mate 644.949 [598.717,695.530]  glob 637.332 [592.269,693.997]  diff -10.334 [-23.170,10.496]
+E1 10s xy median:  own 472.851 [445.074,491.416]  mate 452.113 [427.920,463.957]  glob 426.309 [397.430,457.834]  diff 20.738 [1.016,40.072]
+E2 best-of-16 whole xy median:  own 563.168 [535.882,581.218]  mate 563.168 [539.185,590.985]  glob 541.790 [512.917,565.989]  diff 0.000 [-18.654,14.036]
+E2 ML-route whole xy median:  own 1563.443 [1459.712,1655.806]  mate 1546.735 [1458.065,1656.952]  glob 1563.443 [1458.065,1655.806]  diff 16.708 [-12.173,33.760]
+E2 ML place match:  own 0.208 [0.159,0.248]  mate 0.208 [0.159,0.248]  glob 0.208 [0.159,0.248]  diff 0.000 [0.000,0.000]
+E2 any-of-17 place match:  own 0.781 [0.730,0.834]  mate 0.769 [0.717,0.822]  glob 0.783 [0.735,0.829]  diff 0.011 [0.000,0.024]
+E2 timing err first 3 places (ticks, mean):  own 141.196 [125.329,155.883]  mate 140.436 [125.478,154.669]  glob 139.871 [124.159,154.816]  diff 0.760 [-2.056,3.797]
+DONE (E1 whole diff CI<0 and E2 any-of-17 match diff CI>0): false; with ML match instead: false
+Ablation (own with one component set to global); share of own->global gap lost = (abl-own)/(glob-own)
+  route: E1whole 0.000 (abl 634.6) ; E2 any-match -4.000 (abl 0.769) ; ML match NaN
+  path: E1whole 0.729 (abl 636.6) ; E2 any-match 0.000 (abl 0.781) ; ML match NaN
+  timing: E1whole 0.000 (abl 634.6) ; E2 any-match 0.000 (abl 0.781) ; ML match NaN
+  holds: E1whole 2.332 (abl 641.0) ; E2 any-match 0.000 (abl 0.781) ; ML match NaN
+  modes: E1whole -0.728 (abl 632.6) ; E2 any-match 0.000 (abl 0.781) ; ML match NaN
+
+warning: fields `pk`, `slow`, `rec`, and `rt` are never read
+   --> src/movement.rs:288:97
+    |
+288 | ...uct Follower2 { pub plan: Vec<Wp>, pub k: usize, pub path: Vec<[f64; 2]>, pub pi: usize, pk: usize, slow: u32, rec: u32, rt: [f6...
+    |        --------- fields in this struct                                                      ^^         ^^^^       ^^^       ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sim` (lib) generated 1 warning
+   Compiling sim v0.1.0 (/w/sim)
+    Finished `release` profile [optimized] target(s) in 7.86s
+     Running `target/release/generator /w/data/mv`
+test: cargo test --release --bin generator rc 0 (1 passed); Modal runs 2 of 3
+
+=== Follow-up run 1 (diag) ===
+round m3 p0 r6 route [20, 21]
+  own arrive [0, 23, 40, 57, 75, 92, 109, 126]
+  glb arrive [0, 23, 40, 57, 75, 92, 109, 126]
+  own xy [(-1140.0, -808.0), (-593.0, -776.0), (-530.0, -757.0), (-468.0, -738.0), (-404.0, -722.0)]
+  glb xy [(-1140.0, -808.0), (-593.0, -776.0), (-530.0, -757.0), (-468.0, -738.0), (-404.0, -722.0)]
+round m3 p0 r14 route [5, 23, 9, 12]
+  own arrive [0, 20, 33, 47, 61, 75, 88, 102, 161, 188, 215, 243, 270, 297, 324, 727, 863, 1000, 1137, 1274, 1410, 1547]
+  glb arrive [0, 20, 33, 47, 61, 75, 88, 102, 169, 196, 223, 251, 278, 305, 332, 677, 813, 950, 1087, 1224, 1360, 1497]
+  own xy [(259.0, 2480.0), (316.0, 2382.0), (349.0, 2354.0), (383.0, 2325.0), (417.0, 2297.0)]
+  glb xy [(259.0, 2480.0), (316.0, 2382.0), (349.0, 2354.0), (383.0, 2325.0), (417.0, 2297.0)]
+round m3 p0 r22 route [5, 23, 9]
+  own arrive [0, 20, 33, 47, 61, 75, 88, 102, 161, 188, 215, 243, 270, 297, 324]
+  glb arrive [0, 20, 33, 47, 61, 75, 88, 102, 169, 196, 223, 251, 278, 305, 332]
+  own xy [(183.0, 2438.0), (316.0, 2382.0), (349.0, 2354.0), (383.0, 2325.0), (417.0, 2297.0)]
+  glb xy [(183.0, 2438.0), (316.0, 2382.0), (349.0, 2354.0), (383.0, 2325.0), (417.0, 2297.0)]
+share of plan fields (xy,arrive,dwell,mode,yaw per waypoint) where own != global: 0.1871 (6094 of 32565)
+== (b) real-round pool ceiling: 12 odd rounds per pool (pools drawn from the 16 test matches; other-match pools exclude own match) ==
+median xy err [95% CI over matches]; metrics: whole rand, whole best-of-12, 10s rand, 10s best-of-12
+whole rand:  own 1004.7 [860.7,1097.0]  mate 1312.4 [1204.1,1393.1]  othermatch-sameside 1245.9 [1162.1,1339.9]  random 1755.3 [1695.0,1883.7]  | own-mate -307.7 [-428.6,-193.9]  own-random -750.7 [-966.9,-651.0]
+whole best12:  own 821.3 [725.9,982.3]  mate 1190.7 [1105.0,1245.1]  othermatch-sameside 429.0 [400.2,450.9]  random 587.9 [560.3,626.0]  | own-mate -369.4 [-426.1,-238.5]  own-random 233.5 [144.3,376.9]
+10s rand:  own 920.7 [730.5,1028.0]  mate 1567.7 [1368.2,1631.9]  othermatch-sameside 1282.7 [1140.2,1397.5]  random 1886.0 [1785.4,2015.8]  | own-mate -647.0 [-837.2,-421.0]  own-random -965.3 [-1172.5,-805.5]
+10s best12:  own 679.9 [525.8,854.5]  mate 1316.6 [1141.7,1469.3]  othermatch-sameside 207.0 [181.5,236.8]  random 356.5 [310.1,391.5]  | own-mate -636.7 [-796.7,-414.3]  own-random 323.3 [169.2,513.6]
+warning: fields `pk`, `slow`, `rec`, and `rt` are never read
+   --> src/movement.rs:288:97
+    |
+288 | ...uct Follower2 { pub plan: Vec<Wp>, pub k: usize, pub path: Vec<[f64; 2]>, pub pi: usize, pk: usize, slow: u32, rec: u32, rt: [f6...
+    |        --------- fields in this struct                                                      ^^         ^^^^       ^^^       ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+warning: `sim` (lib) generated 1 warning
+   Compiling sim v0.1.0 (/w/sim)
+    Finished `release` profile [optimized] target(s) in 8.76s
+     Running `target/release/generator /w/data/mv`
+test: cargo test --release --bin generator rc 0, 1 passed
+Rule: own-mate CI excludes 0 in (b) -> run 2 (fixed theta) launched.
+
+=== Follow-up run 2 (fixed theta) ===
+== FIXED theta (gate>=1, A=2 by CV, shrink toward teammate) ==
+E1 whole-round xy median: fixed 633.814  own 634.616  mate 644.949  glob 637.332
+E1 10s xy median: fixed 484.204  own 472.851  mate 452.113  glob 426.309
+E2 best-of-16 whole xy median: fixed 545.177  own 563.168  mate 563.168  glob 541.790
+E2 ML-route whole xy median: fixed 1037.305  own 1563.443  mate 1546.735  glob 1563.443
+E2 ML place match: fixed 0.372  own 0.208  mate 0.208  glob 0.208
+E2 any-of-17 place match: fixed 0.819  own 0.781  mate 0.769  glob 0.783
+E2 timing err first 3 places (ticks, mean): fixed 126.554  own 141.196  mate 140.436  glob 139.871
+fixed-mate E1 whole -11.1 [-23.0,14.5]; recreation vs generator mate/own = 107.8%
+recreation vs real-pool (mate 1312.4, own 1004.7, whole rand) = 220.5%
+test: cargo test --release --bin generator rc 0, 1 passed
+
+=== Follow-up run 3 (fixed procedure, shrink toward GLOBAL, 3 fits) ===
+== RUN3: fixed procedure (gate>=1, A=2 by CV, shrink toward GLOBAL), fitted on own / teammate / global train rounds ==
+E2 ML-route whole xy median: th_own 1032.718  th_mate 1368.481  th_glob 1563.443  own-mate -335.763 [-457.730,-250.827]
+E2 ML-route 10s xy median: th_own 994.088  th_mate 1575.683  th_glob 1519.109  own-mate -581.595 [-753.688,-435.411]
+E2 ML place match: th_own 0.381  th_mate 0.194  th_glob 0.208  own-mate 0.186 [0.135,0.243]
+E2 timing err first 3 places (ticks): th_own 130.449  th_mate 150.088  th_glob 139.871  own-mate -19.639 [-29.276,-10.989]
+E1 whole: th_own 633.814 th_mate 650.639 th_glob 637.332 own-mate -16.825 [-26.319,15.381]
+recreation (th_mate - th_own)/(mate pool 1312.4 - own pool 1004.7), whole rand: ML-route 109.1%  E1 whole 5.5%
+test: cargo test --release --bin generator rc 0, 1 passed
+
+== RUN4 (context) test rc 0 ==
+== RUN4: context (buy proxy x teammates' first-site), A by CV, gate>=1; th_own+ctx / th_own / th_mate+ctx / ctx-only global ==
+E2 ML-route whole xy median: own+ctx 1028.491 own 1032.718 mate+ctx 1368.481 ctx-glob 1368.262 glob 1563.443 | own+ctx-own -4.227 [-52.496,12.919] | own+ctx-mate+ctx -339.990 [-469.269,-259.790] | own+ctx-ctxglob -339.771 [-516.781,-202.377]
+E2 ML-route 10s xy median: own+ctx 945.325 own 994.088 mate+ctx 1573.353 ctx-glob 1198.805 glob 1519.109 | own+ctx-own -48.763 [-133.124,0.000] | own+ctx-mate+ctx -628.028 [-792.630,-450.812] | own+ctx-ctxglob -253.479 [-609.316,-101.837]
+E2 ML place match: own+ctx 0.400 own 0.381 mate+ctx 0.197 ctx-glob 0.303 glob 0.208 | own+ctx-own 0.019 [0.000,0.039] | own+ctx-mate+ctx 0.203 [0.159,0.254] | own+ctx-ctxglob 0.097 [0.044,0.154]
+ctx-glob vs glob: -195.2 [-377.2,12.1] ML-route whole
+
+RUN5
+match map: 0 of 64 dirs map to an HF dust2 match (45 HF matches) by round start ticks: best offset-free overlap is chance level at scales 0.5, 1, 2, tolerance 2 to 40 ticks, and HF ids do not contain ours. No .ctx written, no upload, no Modal run. mv_all also has no .pl files or places.txt (generator needs them).
+RUN5 (all rounds, data/mv_all, local .ctx: score diff/pistol/prev winner/team money; Modal run 2, run 1 failed on wrong volume path)
+generator: test matches 16 (with data 16), units 310, params/unit mean 141 median 149
+E1 whole-round xy median:  own 633.390 [618.407,650.223]  mate 633.328 [616.137,646.290]  glob 632.692 [611.354,645.182]  diff 0.062 [-5.468,10.489]
+E1 10s xy median:  own 468.232 [436.164,497.688]  mate 469.603 [446.779,493.091]  glob 469.603 [451.260,485.082]  diff -1.371 [-20.676,17.707]
+E2 best-of-16 whole xy median:  own 549.184 [531.987,561.453]  mate 553.745 [535.429,570.535]  glob 560.912 [546.183,574.501]  diff -4.561 [-12.535,2.334]
+E2 ML-route whole xy median:  own 1237.182 [1152.113,1360.707]  mate 1563.359 [1526.183,1611.106]  glob 1622.660 [1550.057,1681.400]  diff -326.176 [-408.190,-206.087]
+E2 ML place match:  own 0.320 [0.284,0.350]  mate 0.206 [0.195,0.217]  glob 0.197 [0.183,0.211]  diff 0.114 [0.075,0.151]
+E2 any-of-17 place match:  own 0.829 [0.811,0.851]  mate 0.802 [0.782,0.822]  glob 0.781 [0.760,0.805]  diff 0.027 [0.017,0.038]
+E2 timing err first 3 places (ticks, mean):  own 126.965 [119.402,134.731]  mate 142.843 [135.826,149.709]  glob 142.712 [135.890,149.957]  diff -15.878 [-21.042,-10.663]
+E1 whole-round xy median: fixed 637.525  own 633.390  mate 633.328  glob 632.692
+E1 10s xy median: fixed 475.806  own 468.232  mate 469.603  glob 469.603
+E2 best-of-16 whole xy median: fixed 545.232  own 549.184  mate 553.745  glob 560.912
+E2 ML-route whole xy median: fixed 895.540  own 1237.182  mate 1563.359  glob 1622.660
+E2 ML place match: fixed 0.483  own 0.320  mate 0.206  glob 0.197
+E2 any-of-17 place match: fixed 0.868  own 0.829  mate 0.802  glob 0.781
+E2 timing err first 3 places (ticks, mean): fixed 124.518  own 126.965  mate 142.843  glob 142.712
+E2 ML-route whole xy median: th_own 890.662  th_mate 1313.859  th_glob 1622.660  own-mate -423.197 [-525.668,-329.961]
+E2 ML-route 10s xy median: th_own 739.291  th_mate 1415.512  th_glob 1687.047  own-mate -676.221 [-875.077,-478.912]
+E2 ML place match: th_own 0.500  th_mate 0.278  th_glob 0.197  own-mate 0.222 [0.176,0.274]
+E2 timing err first 3 places (ticks): th_own 121.362  th_mate 147.593  th_glob 142.712  own-mate -26.231 [-33.824,-20.012]
+E1 whole: th_own 633.390 th_mate 643.106 th_glob 632.692 own-mate -9.716 [-18.259,1.225]
+recreation (th_mate - th_own)/(mate pool 1312.4 - own pool 1004.7), whole rand: ML-route 137.5%  E1 whole 3.2%
+E2 ML-route whole xy median: own+ctx 895.540 own 890.662 mate+ctx 1314.005 ctx-glob 1625.167 glob 1622.660 | own+ctx-own 4.878 [-16.020,24.412] | own+ctx-mate+ctx -418.465 [-509.907,-334.743] | own+ctx-ctxglob -729.627 [-786.410,-663.292]
+E2 ML-route 10s xy median: own+ctx 739.291 own 739.291 mate+ctx 1417.127 ctx-glob 1692.995 glob 1687.047 | own+ctx-own 0.000 [-18.756,18.237] | own+ctx-mate+ctx -677.836 [-858.065,-485.499] | own+ctx-ctxglob -953.705 [-1048.794,-868.132]
+E2 ML place match: own+ctx 0.494 own 0.500 mate+ctx 0.275 ctx-glob 0.197 glob 0.197 | own+ctx-own -0.006 [-0.014,0.001] | own+ctx-mate+ctx 0.219 [0.176,0.264] | own+ctx-ctxglob 0.296 [0.265,0.329]
+whole rand:  own 948.8 [899.4,1000.7]  mate 1284.0 [1217.8,1340.4]  othermatch-sameside 1262.5 [1199.5,1311.9]  random 1778.4 [1731.9,1823.1]  | own-mate -335.2 [-414.2,-255.9]  own-random -829.6 [-903.9,-755.6]
+NOTE ctx-glob 1625 == glob 1623 (RUN4 ctx-glob 1368 < glob 1563): new ctx may not reach the planner; unverified.
+RUN6 (6b, 12-03 00:49): ctx prior fix (row-normalized ≤4 pseudo-counts) + own/mate shrink to ctx-global; tests 2 passed
+E2 ML-route whole xy median: own+ctx 880.346 own 890.662 mate+ctx 1261.442 ctx-glob 1321.163 glob 1622.660 | own+ctx-own -10.316 [-34.068,29.932] | own+ctx-mate+ctx -381.097 [-464.685,-296.326] | own+ctx-ctxglob -440.817 [-509.756,-356.701]
+E2 ML-route 10s xy median: own+ctx 729.705 own 739.291 mate+ctx 1308.449 ctx-glob 1331.961 glob 1687.047 | own+ctx-own -9.586 [-33.156,12.781] | own+ctx-mate+ctx -578.744 [-752.160,-413.468] | own+ctx-ctxglob -602.256 [-703.010,-471.048]
+E2 ML place match: own+ctx 0.491 own 0.500 mate+ctx 0.284 ctx-glob 0.293 glob 0.197 | own+ctx-own -0.009 [-0.021,0.002] | own+ctx-mate+ctx 0.207 [0.162,0.257] | own+ctx-ctxglob 0.197 [0.149,0.244]
+E3 whole: own 890.6 [856.1,921.9] mate 1312.2 [1222.5,1416.6] diff -421.6 [-525.7,-329.3]
+E3 10s: own 740.1 [681.4,802.4] mate 1415.5 [1221.8,1590.4] diff -675.4 [-875.1,-476.0]
+E3 sanity: grid cells 305959, mean |E3 whole - E2 whole| per round 0.495 over 1469 rounds (block=false, so grid changes only ground/visibility, not walls)
+Read: ctx alone helps global (1623→1321) but adds nothing on top of own profile (880 vs 891, CI spans 0). E3 (follower-rolled) ≈ E2 within 0.5u/round: follower is faithful to routes; open-loop floor ~880.

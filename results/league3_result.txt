@@ -1,0 +1,1 @@
+gen 1 champion main_1 (was main_0, promote=true) exploitability 0.525 mean_bench 0.471 meta_nash_support 1

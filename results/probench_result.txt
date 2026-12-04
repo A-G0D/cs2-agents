@@ -1,0 +1,11 @@
+pop T=6 CT=7 nash value T 0.7218  halves=200 x 24 rounds, 95% CI
+matchup                              side win%
+fitted pro-T travel 20s (200-round sanity T win 0.515); pro-T start ticks (2000 samples, 160-tick bins; scripted RushA/RushB=0, Default=1144):
+0:0 160:149 320:273 480:259 640:252 800:261 960:247 1120:228 1280:331 1440:0 1600:0
+pro-T vs pro-CT end kinds /2000: timeout 286 t_elim 350 ct_elim 1096 explode 5 defuse 263
+T win: pro-T vs pro-CT (sanity)       55.9 +-1.3  (n=200)
+T win: Nash T vs pro-CT               72.5 +-1.3  (n=200)
+T win: safe-exploit T vs pro-CT       78.1 +-1.4  (n=200)
+CT win: Nash CT vs pro-T              38.7 +-1.3  (n=200)
+CT win: safe-exploit CT vs pro-T      43.6 +-1.7  (n=200)
+total t=62s

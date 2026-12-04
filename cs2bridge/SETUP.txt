@@ -1,0 +1,7 @@
+LOCAL OFFLINE ONLY: -insecure, sv_lan 1. Never Valve matchmaking or community VAC servers.
+1. SteamCMD (Linux): steamcmd +force_install_dir ~/cs2 +login anonymous +app_update 730 validate +quit
+2. Metamod:Source 2.x (dev build) -> extract to game/csgo/addons; add "Game csgo/addons/metamod" to game/csgo/gameinfo.gi (SearchPaths, before Game_LowViolence).
+3. CounterStrikeSharp "with-runtime" release -> extract into game/csgo/. (Build plugin elsewhere: dotnet build Cs2Bridge.csproj -c Release; copy Cs2Bridge.dll to game/csgo/addons/counterstrikesharp/plugins/Cs2Bridge/.)
+4. Launch: game/bin/linuxsteamrt64/cs2 -dedicated -insecure +sv_lan 1 +map de_dust2 +game_type 0 +game_mode 1 +bot_quota 10 +bot_quota_mode fill
+5. Engine: cd sim && cargo run --release --bin cs2link -- <bot slot> <x,y,z target>
+   (plugin sends state to UDP 127.0.0.1:27999; cs2link replies to 127.0.0.1:27998)

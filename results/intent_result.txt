@@ -1,0 +1,131 @@
+label dist (n=444608): hold=0.282 advA=0.031 advB=0.035 rotate=0.014 lurk=0.022 trade=0.136 entry=0.042 retreat=0.070 plant=0.006 retake=0.011 save=0.019 utility=0.131 roam=0.201
+timeline match0 slot7 round_k0 (t_s side intent->target trig)
+   0.0 CT trade    -> LongA          trig0
+   2.0 CT roam     -> LongA          trig0
+   4.0 CT trade    -> LongA          trig0
+   6.0 CT roam     -> LongA          trig0
+   8.0 CT hold     -> LongA          trig0
+  10.0 CT hold     -> LongA          trig0
+  12.0 CT hold     -> LongA          trig0
+timeline match0 slot7 round_k1 (t_s side intent->target trig)
+   0.0 CT trade    -> LongA          trig0
+   2.0 CT roam     -> LongA          trig0
+   4.0 CT roam     -> LongA          trig0
+   6.0 CT roam     -> LongA          trig0
+   8.0 CT hold     -> LongA          trig0
+  10.0 CT hold     -> LongA          trig0
+timeline match0 slot7 round_k2 (t_s side intent->target trig)
+   0.0 CT advB     -> MidDoors       trig0
+   2.0 CT roam     -> MidDoors       trig0
+   4.0 CT entry    -> LowerTunnel    trig0
+   6.0 CT entry    -> LowerTunnel    trig0
+   8.0 CT entry    -> Middle         trig0
+   8.8 CT roam     -> MidDoors       trig1
+  10.0 CT roam     -> MidDoors       trig0
+  12.0 CT retreat  -> MidDoors       trig0
+  12.8 CT retreat  -> MidDoors       trig2
+  14.0 CT retreat  -> CTSpawn        trig0
+  16.0 CT retreat  -> CTSpawn        trig0
+  18.0 CT roam     -> MidDoors       trig0
+  20.0 CT advB     -> MidDoors       trig0
+  22.0 CT rotate   -> BDoors         trig0
+  24.0 CT advB     -> BombsiteB      trig0
+chosen lambda=150; train rows 179735 holdout 50822 test 214051
+== MODEL with side vectors (theta + theta_side)
+method   intent_ll        target_ll        intent_top1   target_top1   (mean over 214051 par-1 rows; 95% match-bootstrap CI)
+own     -1.3822[-1.3952,-1.3699] -1.0943[-1.1133,-1.0761] 0.5009[0.4961,0.5054] 0.6191[0.6122,0.6258]
+mate    -1.3794[-1.3921,-1.3672] -1.0973[-1.1157,-1.0798] 0.5005[0.4956,0.5050] 0.6157[0.6088,0.6224]
+global  -1.3886[-1.4011,-1.3774] -1.0895[-1.1082,-1.0718] 0.4977[0.4919,0.5027] 0.6193[0.6124,0.6259]
+freq    -2.1303[-2.1574,-2.1057] -3.1329[-3.1820,-3.0863] 0.2738[0.2655,0.2814] 0.1559[0.1483,0.1627]
+own-mate intent_ll: -0.0028 [-0.0044,-0.0013]
+own-mate target_ll: +0.0030 [+0.0007,+0.0053]
+own-mate total_ll: +0.0002 [-0.0026,+0.0028]
+own-global intent_ll: +0.0065 [-0.0016,+0.0167]
+own-global target_ll: -0.0047 [-0.0070,-0.0024]
+own-global total_ll: +0.0017 [-0.0063,+0.0116]
+== ABLATION no side vectors (theta only)
+method   intent_ll        target_ll        intent_top1   target_top1   (mean over 214051 par-1 rows; 95% match-bootstrap CI)
+own     -1.3763[-1.3888,-1.3641] -1.0876[-1.1065,-1.0695] 0.5019[0.4970,0.5064] 0.6220[0.6150,0.6286]
+mate    -1.3756[-1.3880,-1.3634] -1.0907[-1.1094,-1.0730] 0.5020[0.4972,0.5065] 0.6190[0.6122,0.6256]
+global  -1.3870[-1.3993,-1.3758] -1.0873[-1.1061,-1.0694] 0.4983[0.4925,0.5033] 0.6206[0.6137,0.6271]
+freq    -2.1303[-2.1574,-2.1057] -3.1329[-3.1820,-3.0863] 0.2738[0.2655,0.2814] 0.1559[0.1483,0.1627]
+own-mate intent_ll: -0.0007 [-0.0018,+0.0002]
+own-mate target_ll: +0.0032 [+0.0018,+0.0045]
+own-mate total_ll: +0.0024 [+0.0008,+0.0040]
+own-global intent_ll: +0.0108 [+0.0030,+0.0203]
+own-global target_ll: -0.0002 [-0.0015,+0.0010]
+own-global total_ll: +0.0105 [+0.0030,+0.0202]
+theta-dim vs param correlation (units n>=100): rows=dim, cols=lurk_rate,entry_rate,trade_distance,hold_patience_s,rotate_latency_s,save_threshold,ab_pref,utility_rate,probe_save_outnumbered,probe_entry_early
+d00 -0.10 -0.08 +0.06 -0.01 +0.03 -0.03 +0.08 +0.24 -0.06 -0.13
+d01 -0.06 +0.14 -0.13 -0.18 -0.13 +0.03 +0.12 +0.26 -0.02 +0.18
+d02 +0.05 +0.02 +0.24 +0.01 +0.09 -0.03 -0.10 +0.16 -0.00 +0.04
+d03 -0.04 -0.11 -0.04 +0.06 +0.01 -0.01 -0.01 -0.43 -0.07 -0.23
+d04 +0.03 +0.28 +0.04 -0.14 -0.01 +0.02 -0.08 +0.48 +0.03 +0.39
+d05 +0.02 +0.12 -0.07 -0.04 -0.13 -0.02 +0.18 -0.58 -0.06 +0.12
+d06 -0.02 +0.02 -0.14 -0.11 -0.11 -0.04 +0.00 -0.08 -0.07 +0.06
+d07 +0.01 +0.22 -0.12 -0.14 -0.03 +0.00 -0.11 -0.36 -0.01 +0.29
+d08 +0.04 -0.16 +0.13 -0.00 +0.06 -0.04 +0.19 +0.44 +0.00 -0.25
+d09 -0.10 -0.12 +0.02 +0.02 +0.01 +0.12 +0.01 +0.50 +0.13 -0.19
+d10 +0.07 +0.17 +0.01 -0.06 +0.06 +0.14 -0.14 +0.29 +0.14 +0.31
+d11 +0.03 +0.06 +0.12 +0.10 -0.05 -0.02 +0.32 +0.36 +0.03 +0.13
+top3 player-varying params (CV): lurk_rate=0.95, save_threshold=0.52, utility_rate=0.42
+
+== STAGE 2 (key moments, FiLM, round-level theta test)
+additive lam=20 holdout=2.5263
+additive lam=150 holdout=2.4992
+additive lam=1000 holdout=2.4924
+film lam=20 holdout=2.5877
+film lam=50 holdout=2.5779
+film lam=150 holdout=2.5657
+film lam=400 holdout=2.5518
+film lam=1000 holdout=2.5317
+film lam=2000 holdout=2.5204
+== additive best lam=1000 holdout 2.4924
+method   intent_ll        target_ll        intent_top1   target_top1   (mean over 214051 par-1 rows; 95% match-bootstrap CI)
+own     -1.3727[-1.3844,-1.3620] -1.0856[-1.1045,-1.0680] 0.5031[0.4976,0.5078] 0.6207[0.6139,0.6273]
+mate    -1.3730[-1.3847,-1.3623] -1.0856[-1.1045,-1.0680] 0.5032[0.4978,0.5080] 0.6207[0.6138,0.6274]
+global  -1.3799[-1.3927,-1.3683] -1.0856[-1.1045,-1.0680] 0.5017[0.4957,0.5069] 0.6207[0.6139,0.6274]
+freq    -2.1303[-2.1574,-2.1057] -3.1329[-3.1820,-3.0863] 0.2738[0.2655,0.2814] 0.1559[0.1483,0.1627]
+own-mate intent_ll: +0.0003 [-0.0002,+0.0007]
+own-mate target_ll: +0.0000 [+0.0000,+0.0001]
+own-mate total_ll: +0.0003 [-0.0001,+0.0008]
+own-global intent_ll: +0.0072 [+0.0023,+0.0132]
+own-global target_ll: -0.0000 [-0.0001,+0.0001]
+own-global total_ll: +0.0072 [+0.0023,+0.0132]
+-- key moments [additive]: own-vs-mate / own-vs-global (intent | target | total), match-bootstrap 95% CI
+freeze_end     n=  6100 | mate: +0.0010[-0.0014,+0.0032] +0.0001[-0.0001,+0.0003] +0.0011[-0.0012,+0.0033] | global: +0.0096[+0.0020,+0.0186] +0.0001[-0.0002,+0.0003] +0.0097[+0.0021,+0.0187] 
+first_contact  n=  3656 | mate: +0.0010[-0.0011,+0.0030] -0.0000[-0.0002,+0.0001] +0.0010[-0.0011,+0.0029] | global: +0.0055[+0.0015,+0.0103] -0.0001[-0.0004,+0.0002] +0.0055[+0.0013,+0.0104] 
+teammate_death n=  8681 | mate: +0.0006[-0.0008,+0.0020] -0.0001[-0.0002,+0.0001] +0.0005[-0.0008,+0.0019] | global: +0.0057[+0.0015,+0.0107] -0.0004[-0.0006,-0.0002] +0.0053[+0.0012,+0.0102] 
+bomb_plant     n=  1631 | mate: +0.0005[-0.0021,+0.0031] -0.0000[-0.0002,+0.0002] +0.0005[-0.0022,+0.0031] | global: +0.0039[+0.0005,+0.0075] -0.0002[-0.0005,+0.0001] +0.0037[+0.0002,+0.0074] 
+last30s        n= 60635 | mate: -0.0003[-0.0008,+0.0002] +0.0000[-0.0000,+0.0001] -0.0003[-0.0008,+0.0002] | global: +0.0046[+0.0012,+0.0090] -0.0001[-0.0002,+0.0000] +0.0046[+0.0011,+0.0089] 
+all            n=214051 | mate: +0.0003[-0.0002,+0.0007] +0.0000[+0.0000,+0.0001] +0.0003[-0.0001,+0.0008] | global: +0.0072[+0.0023,+0.0132] -0.0000[-0.0001,+0.0001] +0.0072[+0.0023,+0.0132] 
+key_union      n= 73860 | mate: -0.0001[-0.0006,+0.0004] +0.0000[-0.0000,+0.0001] -0.0001[-0.0006,+0.0004] | global: +0.0052[+0.0014,+0.0097] -0.0001[-0.0002,+0.0000] +0.0051[+0.0013,+0.0097] 
+[additive] all per-round: top1 own-rank-first = 0.2215[0.2125,0.2300] chance 0.200 (n=6100)
+[additive] all per-unit(all rounds): top1 own-rank-first = 0.2687[0.2344,0.3016] chance 0.200 (n=640)
+[additive] key_union per-round: top1 own-rank-first = 0.2062[0.1970,0.2151] chance 0.200 (n=6100)
+[additive] key_union per-unit(all rounds): top1 own-rank-first = 0.2344[0.2062,0.2625] chance 0.200 (n=640)
+== film best lam=2000 holdout 2.5204
+method   intent_ll        target_ll        intent_top1   target_top1   (mean over 214051 par-1 rows; 95% match-bootstrap CI)
+own     -1.3816[-1.3946,-1.3690] -1.1042[-1.1233,-1.0859] 0.5016[0.4966,0.5064] 0.6170[0.6098,0.6237]
+mate    -1.3792[-1.3920,-1.3669] -1.1064[-1.1252,-1.0887] 0.5010[0.4961,0.5057] 0.6136[0.6066,0.6202]
+global  -1.3887[-1.4013,-1.3771] -1.0933[-1.1116,-1.0757] 0.4986[0.4925,0.5039] 0.6192[0.6123,0.6258]
+freq    -2.1303[-2.1574,-2.1057] -3.1329[-3.1820,-3.0863] 0.2738[0.2655,0.2814] 0.1559[0.1483,0.1627]
+own-mate intent_ll: -0.0024 [-0.0037,-0.0011]
+own-mate target_ll: +0.0022 [-0.0007,+0.0052]
+own-mate total_ll: -0.0002 [-0.0036,+0.0033]
+own-global intent_ll: +0.0071 [-0.0013,+0.0175]
+own-global target_ll: -0.0109 [-0.0139,-0.0080]
+own-global total_ll: -0.0038 [-0.0124,+0.0062]
+-- key moments [film]: own-vs-mate / own-vs-global (intent | target | total), match-bootstrap 95% CI
+freeze_end     n=  6100 | mate: +0.0561[+0.0462,+0.0654] +0.1271[+0.1081,+0.1461] +0.1832[+0.1596,+0.2077] | global: +0.0518[+0.0379,+0.0669] +0.0662[+0.0501,+0.0820] +0.1179[+0.0951,+0.1394] 
+first_contact  n=  3656 | mate: -0.0049[-0.0119,+0.0020] -0.0048[-0.0144,+0.0039] -0.0098[-0.0235,+0.0038] | global: +0.0003[-0.0089,+0.0096] -0.0172[-0.0257,-0.0094] -0.0169[-0.0302,-0.0040] 
+teammate_death n=  8681 | mate: -0.0083[-0.0135,-0.0031] -0.0209[-0.0274,-0.0149] -0.0292[-0.0379,-0.0212] | global: -0.0004[-0.0095,+0.0090] -0.0322[-0.0390,-0.0254] -0.0326[-0.0436,-0.0217] 
+bomb_plant     n=  1631 | mate: -0.0064[-0.0152,+0.0026] -0.0157[-0.0284,-0.0029] -0.0221[-0.0392,-0.0044] | global: -0.0029[-0.0121,+0.0069] -0.0256[-0.0375,-0.0136] -0.0285[-0.0461,-0.0101] 
+last30s        n= 60635 | mate: -0.0088[-0.0116,-0.0060] -0.0174[-0.0213,-0.0133] -0.0261[-0.0316,-0.0207] | global: -0.0026[-0.0088,+0.0047] -0.0252[-0.0292,-0.0214] -0.0278[-0.0353,-0.0196] 
+all            n=214051 | mate: -0.0024[-0.0037,-0.0011] +0.0022[-0.0007,+0.0052] -0.0002[-0.0036,+0.0033] | global: +0.0071[-0.0013,+0.0175] -0.0109[-0.0139,-0.0080] -0.0038[-0.0124,+0.0062] 
+key_union      n= 73860 | mate: -0.0034[-0.0059,-0.0011] -0.0050[-0.0086,-0.0014] -0.0083[-0.0134,-0.0037] | global: +0.0020[-0.0047,+0.0096] -0.0178[-0.0216,-0.0142] -0.0158[-0.0235,-0.0074] 
+[film] all per-round: top1 own-rank-first = 0.2926[0.2786,0.3073] chance 0.200 (n=6100)
+[film] all per-unit(all rounds): top1 own-rank-first = 0.4172[0.3797,0.4547] chance 0.200 (n=640)
+[film] key_union per-round: top1 own-rank-first = 0.2693[0.2586,0.2802] chance 0.200 (n=6100)
+[film] key_union per-unit(all rounds): top1 own-rank-first = 0.3078[0.2656,0.3500] chance 0.200 (n=640)
+EXPORT ('additive', 1000)

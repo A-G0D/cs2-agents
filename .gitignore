@@ -1,0 +1,26 @@
+# build output and files the programs write next to themselves
+sim/target/
+sim/*.txt
+__pycache__/
+*.pyc
+.DS_Store
+
+# local-only inputs: the dataset (CC BY-NC, fetched by scripts/fetch.sh) and
+# files read from a Counter-Strike install (Valve's, never committed)
+data/*
+!data/derived/
+data/derived/*
+# small dataset summaries the simulator reads (no player rows)
+!data/derived/pro_targets.json
+!data/derived/intent_features.txt
+!data/derived/dust2_grid.json
+!data/derived/combat.json
+viewer/
+*.nav
+*.vpk
+*.dem
+
+# video working files
+clips/out/
+clips/game.plist
+clips/game.log

@@ -1,0 +1,20 @@
+# league3 variations: name|start=...|econ=...|side=...|pool=...   (map: dust2, the only nav mesh we have)
+# start: full | retake:SITE:N_CT:M_T | postplant:SITE:N_T:M_CT | adv:N_T:N_CT        SITE = A|B
+# econ : full | pistol | eco_t | eco_ct      side: t | ct | both (which side the row agent plays)      pool: all|nash|scripted|imit|main
+# SKIPPED (sim cannot express): other maps (no nav mesh), force-buy/SMG/AWP/nade-loadout rounds (only Rifle/Armor/Kit/Smoke/Flash exist),
+#   score/half-time/overtime states, bomb-drop/save-round carryover economy, specific smoke/molly lineups.
+full_both|start=full|econ=full|side=both|pool=all
+pistol_both|start=full|econ=pistol|side=both|pool=all
+eco_t_vs_full|start=full|econ=eco_t|side=t|pool=all
+eco_ct_vs_full|start=full|econ=eco_ct|side=ct|pool=all
+retake_a_3v2|start=retake:A:3:2|econ=full|side=ct|pool=all
+retake_b_3v2|start=retake:B:3:2|econ=full|side=ct|pool=all
+retake_a_4v3_vs_scripted|start=retake:A:4:3|econ=full|side=ct|pool=scripted
+postplant_a_3v2|start=postplant:A:3:2|econ=full|side=t|pool=all
+postplant_b_4v3|start=postplant:B:4:3|econ=full|side=t|pool=all
+postplant_b_2v1_vs_nash|start=postplant:B:2:1|econ=full|side=t|pool=nash
+adv_2v2|start=adv:2:2|econ=full|side=both|pool=all
+adv_3v3|start=adv:3:3|econ=full|side=both|pool=all
+adv_5v5_vs_imit|start=adv:5:5|econ=full|side=both|pool=imit
+adv_3v2_t_up|start=adv:3:2|econ=full|side=t|pool=all
+adv_2v3_ct_up|start=adv:2:3|econ=full|side=ct|pool=all

@@ -1,0 +1,51 @@
+DISJOINT (no leak): identifier trained on real par-1; generators fit on par-0; ceiling = real par-0 under par-1 identifier
+idtransfer: 64/64 matches usable; within-match 10-way, chance 0.100; K=20/player/kind; match-bootstrap 95% CI
+route gen = per-(slot,side) Markov over places + empirical (dur,speed) pairs, par-0 fit, stochastic; xy = place-to-place segments (path20 = sum speed*dur); aim gen = par-0 empirical round resample
+which  kind   top1   [95% CI]
+route  real-par0 0.213 [0.203, 0.224]
+route  own-gen   0.183 [0.172, 0.194]
+route  mate-gen  0.087 [0.082, 0.093]
+route  own-mate diff CI [0.084, 0.108]
+route  own CI-lo 0.183 vs chance 0.100 -> excl chance
+aim    real-par0 0.241 [0.228, 0.253]
+aim    own-gen   0.234 [0.219, 0.247]
+aim    mate-gen  0.086 [0.080, 0.091]
+aim    own-mate diff CI [0.131, 0.164]
+aim    own CI-lo 0.234 vs chance 0.100 -> excl chance
+both   real-par0 0.247 [0.234, 0.259]
+both   own-gen   0.217 [0.205, 0.228]
+both   mate-gen  0.085 [0.080, 0.091]
+both   own-mate diff CI [0.119, 0.144]
+both   own CI-lo 0.217 vs chance 0.100 -> excl chance
+
+=== LEAKY earlier run (identifier trained on par-0 = generator fit data; own-gen inflated, do not use) ===
+idtransfer: 64/64 matches usable; within-match 10-way, chance 0.100; K=20/player/kind; match-bootstrap 95% CI
+route gen = per-(slot,side) Markov over places + empirical (dur,speed) pairs, par-0 fit, stochastic; xy = place-to-place segments (path20 = sum speed*dur); aim gen = par-0 empirical round resample
+which  kind   top1   [95% CI]
+route  real-par1 0.216 [0.204, 0.229]
+route  own-gen   0.354 [0.340, 0.368]
+route  mate-gen  0.076 [0.072, 0.080]
+route  own-mate diff CI [0.262, 0.293]
+route  own CI-lo 0.354 vs chance 0.100 -> excl chance
+aim    real-par1 0.235 [0.223, 0.245]
+aim    own-gen   0.303 [0.289, 0.317]
+aim    mate-gen  0.079 [0.074, 0.085]
+aim    own-mate diff CI [0.206, 0.240]
+aim    own CI-lo 0.303 vs chance 0.100 -> excl chance
+both   real-par1 0.258 [0.245, 0.271]
+both   own-gen   0.418 [0.404, 0.433]
+both   mate-gen  0.070 [0.066, 0.073]
+both   own-mate diff CI [0.334, 0.364]
+both   own CI-lo 0.418 vs chance 0.100 -> excl chance
+
+=== PARAMETRIC AIM (15 aim params/player, listed ['p0', 'mu1', 'sd1', 'mu2', 'sd2', 'flick_rate', 'flick_len', 'walk_m', 'jump_rate', 'jump_len', 'duck_rate', 'duck_len', 'shots_s', 'burst_len', 'awp']; 640 (match,player) rows -> data/derived/player_params.csv) ===
+64/64 matches usable; aim gen = lognormal-2 yaw + flick Poisson + Beta walk + Poisson jump/duck/fire + awp, sampled to ticks, features by I.aim_feats; K=20
+which  kind   top1   [95% CI]
+aim    real-par0 0.241 [0.228, 0.253]
+aim    own-gen   0.217 [0.206, 0.230]
+aim    mate-gen  0.089 [0.084, 0.094]
+aim    own-mate diff CI [0.115, 0.142]
+both   real-par0 0.247 [0.234, 0.259]
+both   own-gen   0.219 [0.207, 0.232]
+both   mate-gen  0.089 [0.083, 0.095]
+both   own-mate diff CI [0.115, 0.144]

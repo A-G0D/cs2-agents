@@ -1,0 +1,61 @@
+stylebots: 32 team-styles from 16 test matches, fitted travel 20s (200-round T win 0.515), 2000 rounds per cell, 95% CI
+MAPPING LOSS: 94/306 T rounds (30.7%) had no T on a bombsite place (dropped); mean |decoded entry - real entry| 0.8s (1 s floor + clip at start=0); 44.1% of kept rounds split Ts across sites; lane choice, wait, spread, rot_*, retake not represented
+FIDELITY (mean over teams; lower = closer to the team's own held-out par-1 rounds)   own   control(other match)
+  site-choice |P(A) diff|                           0.367  0.301
+  timing: mean |quantile diff| s (mapped)          19.355 21.304
+  lane split TV (raw par-0 vs par-1, not in TP)     0.223  0.235
+  CT a_cnt TV                                       0.455  0.505
+  CT push-rate diff                                 0.000  0.000
+  timing floor: raw par-0 vs par-1 s               19.727 21.428
+STRENGTH win% (team's own side win rate). cols: T vs pro-CT | T vs Nash-CT | CT vs pro-T | CT vs Nash-T | mean
+  6465e7dedf#1                81.0+-1.7  64.5+-2.1  40.8+-2.2  24.7+-1.9 |  52.7
+  01ec3d997a#1                79.8+-1.8  65.1+-2.1  37.6+-2.1  25.6+-1.9 |  52.0
+  478453ecdd#0                69.0+-2.0  65.8+-2.1  41.8+-2.2  26.1+-1.9 |  50.7
+  03f332b4e3#0                66.0+-2.1  63.9+-2.1  44.4+-2.2  27.4+-2.0 |  50.4
+  018bbdeab8#0                71.0+-2.0  65.0+-2.1  36.7+-2.1  28.2+-2.0 |  50.2
+  7d1b9933c5#0                69.6+-2.0  65.9+-2.1  40.9+-2.2  24.3+-1.9 |  50.2
+  7d1b9933c5#1                66.8+-2.1  64.0+-2.1  43.3+-2.2  25.8+-1.9 |  50.0
+  050ccc926e#1                60.5+-2.1  65.6+-2.1  46.4+-2.2  26.9+-1.9 |  49.9
+  02b6a9d5d3#1                66.9+-2.1  64.0+-2.1  39.4+-2.1  27.1+-1.9 |  49.3
+  04a0d53cef#0                59.6+-2.2  65.8+-2.1  45.9+-2.2  26.1+-1.9 |  49.3
+  05d0bc2299#0                62.4+-2.1  64.9+-2.1  41.8+-2.2  26.4+-1.9 |  48.9
+  226d3b421f#0                54.1+-2.2  66.2+-2.1  46.4+-2.2  28.4+-2.0 |  48.8
+  6465e7dedf#0                65.7+-2.1  61.0+-2.1  40.6+-2.2  27.1+-1.9 |  48.6
+  018bbdeab8#1                65.0+-2.1  59.5+-2.2  41.0+-2.2  28.6+-2.0 |  48.5
+  050ccc926e#0                61.2+-2.1  67.2+-2.1  40.5+-2.2  25.1+-1.9 |  48.5
+  00470f0391#1                61.9+-2.1  65.0+-2.1  40.1+-2.1  27.1+-1.9 |  48.5
+  226d3b421f#1                57.5+-2.2  64.5+-2.1  47.0+-2.2  25.0+-1.9 |  48.5
+  2b2b1b87de#1                57.6+-2.2  63.6+-2.1  44.4+-2.2  27.4+-2.0 |  48.3
+  00bdd0bfd4#0                58.8+-2.2  59.2+-2.2  46.0+-2.2  28.5+-2.0 |  48.1
+  04a0d53cef#1                62.1+-2.1  65.5+-2.1  37.1+-2.1  24.8+-1.9 |  47.4
+  02b6a9d5d3#0                52.6+-2.2  66.8+-2.1  46.6+-2.2  23.1+-1.8 |  47.3
+  00bdd0bfd4#1                51.5+-2.2  67.8+-2.0  42.6+-2.2  26.9+-1.9 |  47.2
+  BASELINE pro-imitation      55.6+-2.2  59.1+-2.2  44.9+-2.2  25.9+-1.9 |  46.4
+  03f332b4e3#1                64.3+-2.1  52.6+-2.2  41.0+-2.2  27.2+-2.0 |  46.3
+  05589175da#1                55.9+-2.2  59.2+-2.2  43.3+-2.2  26.4+-1.9 |  46.2
+  031715314b#0                61.8+-2.1  53.2+-2.2  40.5+-2.2  25.1+-1.9 |  45.1
+  05589175da#0                52.1+-2.2  67.7+-2.1  35.8+-2.1  24.7+-1.9 |  45.1
+  478453ecdd#1                52.8+-2.2  54.5+-2.2  42.6+-2.2  25.1+-1.9 |  43.8
+  2b2b1b87de#0                54.6+-2.2  45.2+-2.2  46.2+-2.2  26.1+-1.9 |  43.0
+  031715314b#1                52.8+-2.2  50.0+-2.2  42.0+-2.2  26.4+-1.9 |  42.8
+  00470f0391#0                53.7+-2.2  46.9+-2.2  38.6+-2.1  24.1+-1.9 |  40.8
+  01ec3d997a#0                44.7+-2.2  48.2+-2.2  36.8+-2.1  26.2+-1.9 |  39.0
+  05d0bc2299#1                43.1+-2.2  43.8+-2.2  38.7+-2.1  25.9+-1.9 |  37.9
+STRONGEST 6465e7dedf#1 (52.7%), WEAKEST 05d0bc2299#1 (37.9%)
+  strongest: T hits A 0% of rounds, 0% send a decoy group to the other site, reaches the bombsite at 51s | CT puts 2.2 players on A at 20s, pushes forward in 0% of rounds
+  weakest  : T hits A 67% of rounds, 33% send a decoy group to the other site, reaches the bombsite at 85s | CT puts 2.2 players on A at 20s, pushes forward in 0% of rounds
+total t=509s
+
+warning: fields `pk`, `slow`, `rec`, and `rt` are never read
+   --> src/movement.rs:288:97
+    |
+288 | ...uct Follower2 { pub plan: Vec<Wp>, pub k: usize, pub path: Vec<[f64; 2]>, pub pi: usize, pk: usize, slow: u32, rec: u32, rt: [f6...
+    |        --------- fields in this struct                                                      ^^         ^^^^       ^^^       ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sim` (lib) generated 1 warning
+   Compiling sim v0.1.0 (/w/sim)
+    Finished `release` profile [optimized] target(s) in 6.58s
+     Running `target/release/stylebots /mv_all/mv_all --threads 4`
+

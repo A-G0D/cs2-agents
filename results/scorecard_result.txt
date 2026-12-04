@@ -1,0 +1,24 @@
+scorecard-v1 rounds=400 threads=2
+
+== grid ==
+T win (nash vs nash): 0.475 [0.427,0.524] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
+post-plant T win: 0.478 [0.407,0.550] n=182  pro 0.82
+explode rate: 0.003 [0.000,0.014] n=400  pro 0.17
+alive at plant T/CT: 1.70/1.80  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
+first contact s: 20.4  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
+intent mix (sim, model bots): [0.174, 0.049, 0.028, 0.015, 0.002, 0.478, 0.025, 0.024, 0.0, 0.008, 0.01, 0.037, 0.149]
+intent mix TV vs real: 0.361
+executor success per intent: 0:0.592 [0.558,0.626] n=790 1:0.500 [0.442,0.558] n=286 2:0.433 [0.366,0.502] n=201 3:0.568 [0.510,0.625] n=278 4:1.000 [0.610,1.000] n=6 5:0.252 [0.236,0.269] n=2682 6:0.592 [0.511,0.668] n=147 7:0.843 [0.768,0.897] n=121 8:0.000 [0.000,0.793] n=1 9:0.900 [0.744,0.965] n=30 10:0.913 [0.797,0.966] n=46 11:0.403 [0.347,0.461] n=278 12:0.625 [0.595,0.654] n=1005
+model-bot T win vs Nash (model wins as T or CT): 0.237 [0.198,0.282] n=400
+
+== real ==
+T win (nash vs nash): 0.547 [0.499,0.596] n=400  pro 0.517  # data/derived/pro_targets.json t_win n=1262
+post-plant T win: 0.667 [0.601,0.727] n=213  pro 0.82
+explode rate: 0.085 [0.061,0.116] n=400  pro 0.17
+alive at plant T/CT: 2.42/2.20  pro 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
+first contact s: 9.0  pro 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
+intent mix (sim, model bots): [0.17, 0.045, 0.027, 0.017, 0.003, 0.474, 0.025, 0.023, 0.0, 0.006, 0.013, 0.04, 0.157]
+intent mix TV vs real: 0.355
+executor success per intent: 0:0.516 [0.478,0.555] n=647 1:0.554 [0.494,0.612] n=269 2:0.457 [0.385,0.531] n=175 3:0.595 [0.525,0.661] n=195 4:0.800 [0.490,0.943] n=10 5:0.280 [0.264,0.298] n=2674 6:0.491 [0.399,0.583] n=110 7:0.623 [0.528,0.709] n=106 8:1.000 [0.342,1.000] n=2 9:0.846 [0.665,0.939] n=26 10:0.878 [0.745,0.947] n=41 11:0.450 [0.391,0.510] n=269 12:0.578 [0.545,0.610] n=890
+model-bot T win vs Nash (model wins as T or CT): 0.140 [0.109,0.177] n=400
+

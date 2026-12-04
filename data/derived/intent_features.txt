@@ -1,0 +1,151 @@
+# idx name definition. Vector x (float32) = concat in this order; state at decision step i (0.25 s steps, 16 ticks, from round_freeze_end), observable-only.
+0	t_s_over100	seconds since freeze end /100 (step i at 0.25 s: i/4/100)
+1	t_sq	t_s_over100 squared
+2	is_T	1 if own team_num==2 (T) else 0
+3	n_own	alive own-team players incl. self, /5
+4	n_enemy	(5 - enemy deaths seen in player_death events with tick<=now)/5; enemy alive state itself is NOT observed
+5	hp	own health/100
+6	money	own balance/16000
+7	planted	1 if bomb_planted event with tick<=now
+8	plantA	planted and site A
+9	plantB	planted and site B
+10	bomb_me	own has_bomb
+11	bomb_mate	any alive teammate has_bomb
+12	move4s	euclid(own xy now, own xy 16 steps(4 s) ago)/500; 0 if prior pos missing
+13	move1s	euclid(own xy now, own xy 4 steps ago)/150
+14	mate_near	min(dist to nearest alive teammate, 3000)/1000 (3000 if none)
+15	info_recency	exp(-age_s/30) of newest hurt/death event between both teams (age=(now-event tick)/64); 0 if none
+16	mate_death_recency	exp(-age_s/30) of newest teammate death (not self); 0 if none
+17	info_siteA	max exp(-age/30) over hurt/death events where the enemy party stood at a place nearer site A (place centroid nearer SITE A)
+18	info_siteB	same for site B
+19	wclass0	active weapon class one-hot 0 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+20	wclass1	active weapon class one-hot 1 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+21	wclass2	active weapon class one-hot 2 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+22	wclass3	active weapon class one-hot 3 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+23	wclass4	active weapon class one-hot 4 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+24	wclass5	active weapon class one-hot 5 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+25	wclass6	active weapon class one-hot 6 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+26	wclass7	active weapon class one-hot 7 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+27	wclass8	active weapon class one-hot 8 (0 pistol ids 1,2,3,4,30,32,36,61,63; 1 smg 17,19,23,24,26,33,34; 2 rifle 7,8,10,13,16,39,60; 3 sniper 9,11,38,40; 4 heavy 14,25,27,28,29,35; 5 knife 42,59,500; 6 nade 43-48; 7 c4 49; 8 other)
+28	trig0	decision trigger one-hot (periodic 2 s)
+29	trig1	decision trigger one-hot (first contact (own first hurt event with enemy))
+30	trig2	decision trigger one-hot (teammate death)
+31	trig3	decision trigger one-hot (bomb plant)
+32	prev_hold	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+33	prev_advA	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+34	prev_advB	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+35	prev_rotate	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+36	prev_lurk	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+37	prev_trade	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+38	prev_entry	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+39	prev_retreat	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+40	prev_plant	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+41	prev_retake	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+42	prev_save	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+43	prev_utility	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+44	prev_roam	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+45	prev_none	previous intent one-hot: label of periodic grid point >=6 s (24 steps) earlier, at 2 s grid; 'none' if absent
+46	own_CTSpawn	own last_place_name one-hot (CTSpawn); last place forward-filled after death
+47	own_TSpawn	own last_place_name one-hot (TSpawn); last place forward-filled after death
+48	own_BombsiteB	own last_place_name one-hot (BombsiteB); last place forward-filled after death
+49	own_LongA	own last_place_name one-hot (LongA); last place forward-filled after death
+50	own_MidDoors	own last_place_name one-hot (MidDoors); last place forward-filled after death
+51	own_LongDoors	own last_place_name one-hot (LongDoors); last place forward-filled after death
+52	own_UpperTunnel	own last_place_name one-hot (UpperTunnel); last place forward-filled after death
+53	own_TopofMid	own last_place_name one-hot (TopofMid); last place forward-filled after death
+54	own_OutsideLong	own last_place_name one-hot (OutsideLong); last place forward-filled after death
+55	own_UnderA	own last_place_name one-hot (UnderA); last place forward-filled after death
+56	own_Catwalk	own last_place_name one-hot (Catwalk); last place forward-filled after death
+57	own_ShortStairs	own last_place_name one-hot (ShortStairs); last place forward-filled after death
+58	own_ExtendedA	own last_place_name one-hot (ExtendedA); last place forward-filled after death
+59	own_LowerTunnel	own last_place_name one-hot (LowerTunnel); last place forward-filled after death
+60	own_BDoors	own last_place_name one-hot (BDoors); last place forward-filled after death
+61	own_Middle	own last_place_name one-hot (Middle); last place forward-filled after death
+62	own_BombsiteA	own last_place_name one-hot (BombsiteA); last place forward-filled after death
+63	own_ARamp	own last_place_name one-hot (ARamp); last place forward-filled after death
+64	own_OutsideTunnel	own last_place_name one-hot (OutsideTunnel); last place forward-filled after death
+65	own_TunnelStairs	own last_place_name one-hot (TunnelStairs); last place forward-filled after death
+66	own_Pit	own last_place_name one-hot (Pit); last place forward-filled after death
+67	own_Hole	own last_place_name one-hot (Hole); last place forward-filled after death
+68	own_Side	own last_place_name one-hot (Side); last place forward-filled after death
+69	own_TRamp	own last_place_name one-hot (TRamp); last place forward-filled after death
+70	own_	own last_place_name one-hot (); last place forward-filled after death
+71	own_<none>	own last_place_name one-hot (<none>); last place forward-filled after death
+72	mates_CTSpawn	count of alive teammates (excl. self) at place CTSpawn, /4
+73	mates_TSpawn	count of alive teammates (excl. self) at place TSpawn, /4
+74	mates_BombsiteB	count of alive teammates (excl. self) at place BombsiteB, /4
+75	mates_LongA	count of alive teammates (excl. self) at place LongA, /4
+76	mates_MidDoors	count of alive teammates (excl. self) at place MidDoors, /4
+77	mates_LongDoors	count of alive teammates (excl. self) at place LongDoors, /4
+78	mates_UpperTunnel	count of alive teammates (excl. self) at place UpperTunnel, /4
+79	mates_TopofMid	count of alive teammates (excl. self) at place TopofMid, /4
+80	mates_OutsideLong	count of alive teammates (excl. self) at place OutsideLong, /4
+81	mates_UnderA	count of alive teammates (excl. self) at place UnderA, /4
+82	mates_Catwalk	count of alive teammates (excl. self) at place Catwalk, /4
+83	mates_ShortStairs	count of alive teammates (excl. self) at place ShortStairs, /4
+84	mates_ExtendedA	count of alive teammates (excl. self) at place ExtendedA, /4
+85	mates_LowerTunnel	count of alive teammates (excl. self) at place LowerTunnel, /4
+86	mates_BDoors	count of alive teammates (excl. self) at place BDoors, /4
+87	mates_Middle	count of alive teammates (excl. self) at place Middle, /4
+88	mates_BombsiteA	count of alive teammates (excl. self) at place BombsiteA, /4
+89	mates_ARamp	count of alive teammates (excl. self) at place ARamp, /4
+90	mates_OutsideTunnel	count of alive teammates (excl. self) at place OutsideTunnel, /4
+91	mates_TunnelStairs	count of alive teammates (excl. self) at place TunnelStairs, /4
+92	mates_Pit	count of alive teammates (excl. self) at place Pit, /4
+93	mates_Hole	count of alive teammates (excl. self) at place Hole, /4
+94	mates_Side	count of alive teammates (excl. self) at place Side, /4
+95	mates_TRamp	count of alive teammates (excl. self) at place TRamp, /4
+96	mates_	count of alive teammates (excl. self) at place , /4
+97	mates_<none>	count of alive teammates (excl. self) at place <none>, /4
+98	enemy_seen_CTSpawn	max exp(-age/30) of enemy sightings (hurt/death events) located at CTSpawn (place of the enemy at event time)
+99	enemy_seen_TSpawn	max exp(-age/30) of enemy sightings (hurt/death events) located at TSpawn (place of the enemy at event time)
+100	enemy_seen_BombsiteB	max exp(-age/30) of enemy sightings (hurt/death events) located at BombsiteB (place of the enemy at event time)
+101	enemy_seen_LongA	max exp(-age/30) of enemy sightings (hurt/death events) located at LongA (place of the enemy at event time)
+102	enemy_seen_MidDoors	max exp(-age/30) of enemy sightings (hurt/death events) located at MidDoors (place of the enemy at event time)
+103	enemy_seen_LongDoors	max exp(-age/30) of enemy sightings (hurt/death events) located at LongDoors (place of the enemy at event time)
+104	enemy_seen_UpperTunnel	max exp(-age/30) of enemy sightings (hurt/death events) located at UpperTunnel (place of the enemy at event time)
+105	enemy_seen_TopofMid	max exp(-age/30) of enemy sightings (hurt/death events) located at TopofMid (place of the enemy at event time)
+106	enemy_seen_OutsideLong	max exp(-age/30) of enemy sightings (hurt/death events) located at OutsideLong (place of the enemy at event time)
+107	enemy_seen_UnderA	max exp(-age/30) of enemy sightings (hurt/death events) located at UnderA (place of the enemy at event time)
+108	enemy_seen_Catwalk	max exp(-age/30) of enemy sightings (hurt/death events) located at Catwalk (place of the enemy at event time)
+109	enemy_seen_ShortStairs	max exp(-age/30) of enemy sightings (hurt/death events) located at ShortStairs (place of the enemy at event time)
+110	enemy_seen_ExtendedA	max exp(-age/30) of enemy sightings (hurt/death events) located at ExtendedA (place of the enemy at event time)
+111	enemy_seen_LowerTunnel	max exp(-age/30) of enemy sightings (hurt/death events) located at LowerTunnel (place of the enemy at event time)
+112	enemy_seen_BDoors	max exp(-age/30) of enemy sightings (hurt/death events) located at BDoors (place of the enemy at event time)
+113	enemy_seen_Middle	max exp(-age/30) of enemy sightings (hurt/death events) located at Middle (place of the enemy at event time)
+114	enemy_seen_BombsiteA	max exp(-age/30) of enemy sightings (hurt/death events) located at BombsiteA (place of the enemy at event time)
+115	enemy_seen_ARamp	max exp(-age/30) of enemy sightings (hurt/death events) located at ARamp (place of the enemy at event time)
+116	enemy_seen_OutsideTunnel	max exp(-age/30) of enemy sightings (hurt/death events) located at OutsideTunnel (place of the enemy at event time)
+117	enemy_seen_TunnelStairs	max exp(-age/30) of enemy sightings (hurt/death events) located at TunnelStairs (place of the enemy at event time)
+118	enemy_seen_Pit	max exp(-age/30) of enemy sightings (hurt/death events) located at Pit (place of the enemy at event time)
+119	enemy_seen_Hole	max exp(-age/30) of enemy sightings (hurt/death events) located at Hole (place of the enemy at event time)
+120	enemy_seen_Side	max exp(-age/30) of enemy sightings (hurt/death events) located at Side (place of the enemy at event time)
+121	enemy_seen_TRamp	max exp(-age/30) of enemy sightings (hurt/death events) located at TRamp (place of the enemy at event time)
+122	enemy_seen_	max exp(-age/30) of enemy sightings (hurt/death events) located at  (place of the enemy at event time)
+123	enemy_seen_<none>	max exp(-age/30) of enemy sightings (hurt/death events) located at <none> (place of the enemy at event time)
+124	mate_death_CTSpawn	max exp(-age/30) of teammate deaths at CTSpawn
+125	mate_death_TSpawn	max exp(-age/30) of teammate deaths at TSpawn
+126	mate_death_BombsiteB	max exp(-age/30) of teammate deaths at BombsiteB
+127	mate_death_LongA	max exp(-age/30) of teammate deaths at LongA
+128	mate_death_MidDoors	max exp(-age/30) of teammate deaths at MidDoors
+129	mate_death_LongDoors	max exp(-age/30) of teammate deaths at LongDoors
+130	mate_death_UpperTunnel	max exp(-age/30) of teammate deaths at UpperTunnel
+131	mate_death_TopofMid	max exp(-age/30) of teammate deaths at TopofMid
+132	mate_death_OutsideLong	max exp(-age/30) of teammate deaths at OutsideLong
+133	mate_death_UnderA	max exp(-age/30) of teammate deaths at UnderA
+134	mate_death_Catwalk	max exp(-age/30) of teammate deaths at Catwalk
+135	mate_death_ShortStairs	max exp(-age/30) of teammate deaths at ShortStairs
+136	mate_death_ExtendedA	max exp(-age/30) of teammate deaths at ExtendedA
+137	mate_death_LowerTunnel	max exp(-age/30) of teammate deaths at LowerTunnel
+138	mate_death_BDoors	max exp(-age/30) of teammate deaths at BDoors
+139	mate_death_Middle	max exp(-age/30) of teammate deaths at Middle
+140	mate_death_BombsiteA	max exp(-age/30) of teammate deaths at BombsiteA
+141	mate_death_ARamp	max exp(-age/30) of teammate deaths at ARamp
+142	mate_death_OutsideTunnel	max exp(-age/30) of teammate deaths at OutsideTunnel
+143	mate_death_TunnelStairs	max exp(-age/30) of teammate deaths at TunnelStairs
+144	mate_death_Pit	max exp(-age/30) of teammate deaths at Pit
+145	mate_death_Hole	max exp(-age/30) of teammate deaths at Hole
+146	mate_death_Side	max exp(-age/30) of teammate deaths at Side
+147	mate_death_TRamp	max exp(-age/30) of teammate deaths at TRamp
+148	mate_death_	max exp(-age/30) of teammate deaths at 
+149	mate_death_<none>	max exp(-age/30) of teammate deaths at <none>

@@ -1,0 +1,6 @@
+t_win 0.517  # data/derived/pro_targets.json t_win n=1262
+postplant_t_win 0.823  # pro_targets.json postplant_t_win n=665
+win_explode 0.174  # pro_targets.json win_explode n=1262
+alive_plant 3.33  # pro_targets.json alive_T_plant n=665 (CT 2.34)
+first_contact 14.3  # computed: median s from round_freeze_end to first non-self player_hurt, data/cs1k dust2, 1270 rounds, 64Hz ticks (mean 20.6)
+# pro_intent_mix.txt: intent_result.txt label dist n=444608, order = intent_model.txt INTENTS

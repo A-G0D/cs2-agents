@@ -1,0 +1,32 @@
+motionmatch: train matches 48 test matches 16 (with windows 16), players 160, windows 9111; library samples 2693052; stride 8 ticks, future 64 ticks
+CV (own LOO over par-0 rounds, pooled): k=32 own-weight (distance scale)=0.5; per-player own weight shrunk geometrically to pooled, metric = sqrt(global*coordinate-descent). Physical (movement.rs stepped) variant NOT run: raw averaged displacement only.
+== median xy error (u) on par-1 rounds, re-sync every H s, windows every 10 s from 5 s; [95% match-bootstrap CI, 1000 reps] ==
+method               | H=1 s                 | H=2 s                 | H=5 s                 | H=10s                
+own-weighted         |   35.8 [  34.5,  37.1] |   72.1 [  69.8,  74.2] |  201.8 [ 195.0, 209.0] |  395.6 [ 381.8, 413.2]
+mate-weighted        |   35.5 [  34.4,  36.6] |   72.3 [  69.8,  74.6] |  201.5 [ 193.4, 210.6] |  400.7 [ 384.6, 417.1]
+global               |   36.2 [  35.1,  37.0] |   73.3 [  71.3,  75.5] |  205.1 [ 197.4, 213.0] |  402.1 [ 387.6, 419.7]
+stay-still           |   83.6 [  77.2,  89.5] |  140.9 [ 131.5, 151.2] |  286.2 [ 266.0, 304.3] |  469.8 [ 444.2, 495.7]
+constant velocity    |   47.5 [  45.9,  49.7] |  116.5 [ 111.9, 120.4] |  384.5 [ 369.9, 401.4] |  868.1 [ 834.2, 899.9]
+own-mate             |    0.3 [  -0.2,   0.9] |   -0.2 [  -1.7,   0.9] |    0.3 [  -4.2,   4.2] |   -5.1 [ -11.6,   2.4]
+own-stay             |  -47.8 [ -53.4, -42.1] |  -68.8 [ -78.4, -60.7] |  -84.4 [ -98.7, -69.6] |  -74.2 [ -93.1, -56.4]
+refs: stay 300 u @5s, place-reactive 295, oracle-place 233, key replay 28
+per-player (H=5 s, players with >=5 windows: 158): own beats mate for 84, own beats stay for 143; median own-mate -2.2 u, p10 -29.5, p90 24.6
+global metric (z-scored weights): map position x 15.62, map position y 2.50, velocity x 2.50, velocity y 6.25, time since freeze end 0.06, yaw (sin) 2.50, yaw (cos) 0.40, own-team alive count 0.16, enemy alive count 0.16, own hp 0.06, teammate-died-in-last-5s flag 1.00
+== top 3 player-distinctive feature weights (spread of own/global weight across players) ==
+How much a player's matches depend on map position y: players differ by a factor of about 1.7x (sd of ln ratio 0.54); most reliant: match 7d1b9933c5 player 9 at 2.5x the global weight; least reliant: match 00bdd0bfd4 player 6 at 0.40x
+How much a player's matches depend on time since freeze end: players differ by a factor of about 1.7x (sd of ln ratio 0.52); most reliant: match 7d1b9933c5 player 2 at 2.5x the global weight; least reliant: match 00470f0391 player 0 at 0.40x
+How much a player's matches depend on yaw (cos): players differ by a factor of about 1.6x (sd of ln ratio 0.47); most reliant: match 478453ecdd player 2 at 2.5x the global weight; least reliant: match 00470f0391 player 2 at 0.40x
+
+warning: fields `pk`, `slow`, `rec`, and `rt` are never read
+   --> src/movement.rs:288:97
+    |
+288 | ...uct Follower2 { pub plan: Vec<Wp>, pub k: usize, pub path: Vec<[f64; 2]>, pub pi: usize, pk: usize, slow: u32, rec: u32, rt: [f6...
+    |        --------- fields in this struct                                                      ^^         ^^^^       ^^^       ^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `sim` (lib) generated 1 warning
+   Compiling sim v0.1.0 (/w/sim)
+    Finished `release` profile [optimized] target(s) in 8.89s
+     Running `target/release/motionmatch /mv_all/mv_all`
+unit test: hash_knn_matches_brute_force ok (modal, rc 0)

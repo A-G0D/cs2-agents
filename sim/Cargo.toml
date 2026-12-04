@@ -1,0 +1,46 @@
+[package]
+name = "sim"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "sim"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sim-server"
+path = "src/bin/sim-server.rs"
+
+[[bin]]
+name = "bench"
+path = "src/bin/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+debug = false
+
+[[bin]]
+name = "league"
+path = "src/bin/league.rs"
+
+[[bin]]
+name = "calib"
+path = "src/bin/calib.rs"
+
+[[bin]]
+name = "diag"
+path = "src/bin/diag.rs"
+
+[[bin]]
+name = "navcheck"
+path = "src/bin/navcheck.rs"
+
+[[bin]]
+name = "scorecard"
+path = "src/bin/scorecard.rs"
+
+[features]
+# tests that read map files extracted from a local game install
+valve-maps = []
