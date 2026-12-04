@@ -67,7 +67,7 @@ place  = h @ z["W3"] + z["b3"] + z["Ut"] @ theta      # 26 logits, names in z["p
           intent labels -> intent model -> model bots ---'
 ```
 
-1. `scripts/` turns the matches into a walkable grid built from where players stood, a duel model, and a table of round targets such as T win rate and plant timing.
+1. `scripts/` turns the matches into a walkable grid built from where players stood, a duel model, and a table of round targets such as T win rate and plant timing. `postplant_targets.py` and `loadouts.py` add two more tables from the same matches: play around the bomb plant, and what each player holds at the start of a round. The simulator does not read them yet.
 2. `sim/` plays 5v5 bomb rounds on that grid. A round is 115 seconds at 16 ticks per second, with rifles, armour, kits, smokes and flashes.
 3. A round plan is 6 numbers in [0, 1]. `oracle` grows a set of plans for each side by adding the best response to the current mix, found by cross-entropy search, then solves the matrix game.
 4. `exploit` starts from the Nash mix and shifts toward the opponent's observed weakness during a half. It may give up a fixed budget of expected loss against Nash: 0.02 rounds per round played as T, 0.01 as CT, over 24 rounds. The idea is [safe opponent exploitation](https://dl.acm.org/doi/10.1145/2716322) by Ganzfried and Sandholm.
@@ -115,6 +115,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 
 - One map. The grid, places and targets are all Dust2.
 - The simulator is 2D with one height per cell. It has no economy carried between rounds, no half-time and no grenade line-ups.
+- Rounds in `oracle`, `probench`, `exploit` and `scorecard` all start from a new match: each player has $800, which buys a pistol and armour. The pro statistics they are compared with cover every round, and pros hold a rifle or sniper in 0.73 of T and 0.72 of CT player-rounds (`data/derived/loadouts.json`). `league3` has full-buy scenarios.
 - The agents have not played in the real game. The demo clip shows the game's own bots.
 - `cs2bridge/` has never been run against a server.
 - Bots driven by the intent model lose to the Nash plans (0.417 round win on the grid), and their mix of intents is 0.231 total variation away from the pros'.
