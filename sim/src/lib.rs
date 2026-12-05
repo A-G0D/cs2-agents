@@ -4,3 +4,5 @@ pub mod movement;
 pub mod intent;
 pub mod nav;
 pub mod realworld;
+pub mod duel;
+pub mod dmath;

@@ -1,0 +1,1239 @@
+{
+ "overall": {
+  "n": 11454,
+  "sparse": false,
+  "outcome_share": {
+   "victim_killed_by_attacker": 0.5976078225947268,
+   "attacker_killed_by_victim": 0.12554566090448752,
+   "victim_killed_by_other": 0.06364588789942378,
+   "attacker_killed_by_other": 0.04208136895407718,
+   "nobody_dies": 0.1711192596472848
+  },
+  "instant_kill_share": 0.28976776671905013,
+  "first_hit_dmg_mean": 53.31822943949712,
+  "hits_per_fight_mean": 2.492317094464816,
+  "hit_rate": 0.6619682859300277,
+  "secs_to_kill_median": 0.09375,
+  "secs_to_kill_p90": 0.640625,
+  "n_both_hit": 2747,
+  "first_hitter_win_share_both_hit": 0.3174372042227885,
+  "nobody_dies_victim_hp_lost_mean": 34.909183673469386,
+  "nobody_dies_victim_hit_back_share": 0.09285714285714286
+ },
+ "by_class": {
+  "other": {
+   "n": 789,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.1394169835234474,
+    "attacker_killed_by_victim": 0.07224334600760456,
+    "victim_killed_by_other": 0.11153358681875793,
+    "attacker_killed_by_other": 0.059569074778200254,
+    "nobody_dies": 0.6172370088719898
+   },
+   "instant_kill_share": 0.0076045627376425855,
+   "first_hit_dmg_mean": 3.8859315589353614,
+   "hits_per_fight_mean": 4.633713561470215,
+   "hit_rate": 2.9491379310344827,
+   "secs_to_kill_median": 1.640625,
+   "secs_to_kill_p90": 3.2234375,
+   "n_both_hit": 112,
+   "first_hitter_win_share_both_hit": 0.29464285714285715,
+   "nobody_dies_victim_hp_lost_mean": 15.77618069815195,
+   "nobody_dies_victim_hit_back_share": 0.01026694045174538
+  },
+  "pistol": {
+   "n": 2232,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.4923835125448029,
+    "attacker_killed_by_victim": 0.18951612903225806,
+    "victim_killed_by_other": 0.07885304659498207,
+    "attacker_killed_by_other": 0.06362007168458782,
+    "nobody_dies": 0.17562724014336917
+   },
+   "instant_kill_share": 0.29659498207885304,
+   "first_hit_dmg_mean": 51.01030465949821,
+   "hits_per_fight_mean": 2.118279569892473,
+   "hit_rate": 0.6650124069478908,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.8781250000000007,
+   "n_both_hit": 684,
+   "first_hitter_win_share_both_hit": 0.16228070175438597,
+   "nobody_dies_victim_hp_lost_mean": 33.36734693877551,
+   "nobody_dies_victim_hit_back_share": 0.1913265306122449
+  },
+  "rifle": {
+   "n": 6580,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6486322188449848,
+    "attacker_killed_by_victim": 0.12720364741641338,
+    "victim_killed_by_other": 0.06048632218844985,
+    "attacker_killed_by_other": 0.03768996960486322,
+    "nobody_dies": 0.12598784194528875
+   },
+   "instant_kill_share": 0.22933130699088147,
+   "first_hit_dmg_mean": 44.56352583586626,
+   "hits_per_fight_mean": 2.598936170212766,
+   "hit_rate": 0.5567514291346344,
+   "secs_to_kill_median": 0.171875,
+   "secs_to_kill_p90": 0.609375,
+   "n_both_hit": 1716,
+   "first_hitter_win_share_both_hit": 0.38752913752913754,
+   "nobody_dies_victim_hp_lost_mean": 38.957780458383596,
+   "nobody_dies_victim_hit_back_share": 0.09529553679131483
+  },
+  "smg": {
+   "n": 449,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.5679287305122495,
+    "attacker_killed_by_victim": 0.1759465478841871,
+    "victim_killed_by_other": 0.08685968819599109,
+    "attacker_killed_by_other": 0.062360801781737196,
+    "nobody_dies": 0.10690423162583519
+   },
+   "instant_kill_share": 0.08685968819599109,
+   "first_hit_dmg_mean": 28.356347438752785,
+   "hits_per_fight_mean": 3.354120267260579,
+   "hit_rate": 0.4783118405627198,
+   "secs_to_kill_median": 0.234375,
+   "secs_to_kill_p90": 0.9156249999999999,
+   "n_both_hit": 161,
+   "first_hitter_win_share_both_hit": 0.35403726708074534,
+   "nobody_dies_victim_hp_lost_mean": 34.333333333333336,
+   "nobody_dies_victim_hit_back_share": 0.125
+  },
+  "sniper": {
+   "n": 1404,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.7927350427350427,
+    "attacker_killed_by_victim": 0.029914529914529916,
+    "victim_killed_by_other": 0.019943019943019943,
+    "attacker_killed_by_other": 0.012108262108262107,
+    "nobody_dies": 0.1452991452991453
+   },
+   "instant_kill_share": 0.7856125356125356,
+   "first_hit_dmg_mean": 133.77920227920228,
+   "hits_per_fight_mean": 1.1082621082621082,
+   "hit_rate": 0.9895397489539749,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 74,
+   "first_hitter_win_share_both_hit": 0.08108108108108109,
+   "nobody_dies_victim_hp_lost_mean": 67.23039215686275,
+   "nobody_dies_victim_hit_back_share": 0.08333333333333333
+  }
+ },
+ "cell": {
+  "other|0-250": {
+   "n": 14,
+   "sparse": true,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.35714285714285715,
+    "attacker_killed_by_victim": 0.2857142857142857,
+    "victim_killed_by_other": 0.07142857142857142,
+    "attacker_killed_by_other": 0.14285714285714285,
+    "nobody_dies": 0.14285714285714285
+   },
+   "instant_kill_share": 0.2857142857142857,
+   "first_hit_dmg_mean": 65.28571428571429,
+   "hits_per_fight_mean": 3.857142857142857,
+   "hit_rate": 3.6666666666666665,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 1.0968750000000003,
+   "n_both_hit": 5,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 40.0,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "other|1000-1500": {
+   "n": 260,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.12692307692307692,
+    "attacker_killed_by_victim": 0.05384615384615385,
+    "victim_killed_by_other": 0.1076923076923077,
+    "attacker_killed_by_other": 0.05384615384615385,
+    "nobody_dies": 0.6576923076923077
+   },
+   "instant_kill_share": 0.0,
+   "first_hit_dmg_mean": 2.746153846153846,
+   "hits_per_fight_mean": 4.592307692307692,
+   "hit_rate": 4.11231884057971,
+   "secs_to_kill_median": 1.71875,
+   "secs_to_kill_p90": 3.0375,
+   "n_both_hit": 30,
+   "first_hitter_win_share_both_hit": 0.3,
+   "nobody_dies_victim_hp_lost_mean": 15.421052631578947,
+   "nobody_dies_victim_hit_back_share": 0.011695906432748537
+  },
+  "other|1500-2500": {
+   "n": 51,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.09803921568627451,
+    "attacker_killed_by_victim": 0.0,
+    "victim_killed_by_other": 0.13725490196078433,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 0.7647058823529411
+   },
+   "instant_kill_share": 0.0,
+   "first_hit_dmg_mean": 3.019607843137255,
+   "hits_per_fight_mean": 4.313725490196078,
+   "hit_rate": 4.3061224489795915,
+   "secs_to_kill_median": 2.859375,
+   "secs_to_kill_p90": 3.9156250000000004,
+   "n_both_hit": 6,
+   "first_hitter_win_share_both_hit": 0.5,
+   "nobody_dies_victim_hp_lost_mean": 16.41025641025641,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "other|250-500": {
+   "n": 83,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.18072289156626506,
+    "attacker_killed_by_victim": 0.060240963855421686,
+    "victim_killed_by_other": 0.13253012048192772,
+    "attacker_killed_by_other": 0.07228915662650602,
+    "nobody_dies": 0.5542168674698795
+   },
+   "instant_kill_share": 0.024096385542168676,
+   "first_hit_dmg_mean": 3.3734939759036147,
+   "hits_per_fight_mean": 4.614457831325301,
+   "hit_rate": 2.2236024844720497,
+   "secs_to_kill_median": 1.21875,
+   "secs_to_kill_p90": 2.353125,
+   "n_both_hit": 11,
+   "first_hitter_win_share_both_hit": 0.36363636363636365,
+   "nobody_dies_victim_hp_lost_mean": 13.804347826086957,
+   "nobody_dies_victim_hit_back_share": 0.021739130434782608
+  },
+  "other|500-1000": {
+   "n": 381,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.13648293963254593,
+    "attacker_killed_by_victim": 0.08923884514435695,
+    "victim_killed_by_other": 0.10761154855643044,
+    "attacker_killed_by_other": 0.06561679790026247,
+    "nobody_dies": 0.6010498687664042
+   },
+   "instant_kill_share": 0.0,
+   "first_hit_dmg_mean": 2.6351706036745406,
+   "hits_per_fight_mean": 4.73753280839895,
+   "hit_rate": 2.527190332326284,
+   "secs_to_kill_median": 1.75,
+   "secs_to_kill_p90": 3.3078125,
+   "n_both_hit": 60,
+   "first_hitter_win_share_both_hit": 0.2833333333333333,
+   "nobody_dies_victim_hp_lost_mean": 16.117903930131003,
+   "nobody_dies_victim_hit_back_share": 0.008733624454148471
+  },
+  "pistol|0-250": {
+   "n": 179,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.7318435754189944,
+    "attacker_killed_by_victim": 0.16201117318435754,
+    "victim_killed_by_other": 0.061452513966480445,
+    "attacker_killed_by_other": 0.03910614525139665,
+    "nobody_dies": 0.00558659217877095
+   },
+   "instant_kill_share": 0.4860335195530726,
+   "first_hit_dmg_mean": 69.07821229050279,
+   "hits_per_fight_mean": 1.9776536312849162,
+   "hit_rate": 0.7319587628865979,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.515625,
+   "n_both_hit": 39,
+   "first_hitter_win_share_both_hit": 0.20512820512820512,
+   "nobody_dies_victim_hp_lost_mean": 5.0,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "pistol|1000-1500": {
+   "n": 502,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.39641434262948205,
+    "attacker_killed_by_victim": 0.13346613545816732,
+    "victim_killed_by_other": 0.10159362549800798,
+    "attacker_killed_by_other": 0.07171314741035857,
+    "nobody_dies": 0.2968127490039841
+   },
+   "instant_kill_share": 0.2549800796812749,
+   "first_hit_dmg_mean": 47.58764940239044,
+   "hits_per_fight_mean": 1.908366533864542,
+   "hit_rate": 0.6618575293056808,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 1.0250000000000008,
+   "n_both_hit": 133,
+   "first_hitter_win_share_both_hit": 0.13533834586466165,
+   "nobody_dies_victim_hp_lost_mean": 33.88590604026846,
+   "nobody_dies_victim_hit_back_share": 0.18120805369127516
+  },
+  "pistol|1500-2500": {
+   "n": 169,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.2958579881656805,
+    "attacker_killed_by_victim": 0.1242603550295858,
+    "victim_killed_by_other": 0.0650887573964497,
+    "attacker_killed_by_other": 0.07100591715976332,
+    "nobody_dies": 0.4437869822485207
+   },
+   "instant_kill_share": 0.20118343195266272,
+   "first_hit_dmg_mean": 39.798816568047336,
+   "hits_per_fight_mean": 1.7396449704142012,
+   "hit_rate": 0.7246835443037974,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 1.4890625000000006,
+   "n_both_hit": 45,
+   "first_hitter_win_share_both_hit": 0.08888888888888889,
+   "nobody_dies_victim_hp_lost_mean": 28.8,
+   "nobody_dies_victim_hit_back_share": 0.14666666666666667
+  },
+  "pistol|250-500": {
+   "n": 479,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6283924843423799,
+    "attacker_killed_by_victim": 0.21711899791231734,
+    "victim_killed_by_other": 0.05219206680584551,
+    "attacker_killed_by_other": 0.05219206680584551,
+    "nobody_dies": 0.05010438413361169
+   },
+   "instant_kill_share": 0.35281837160751567,
+   "first_hit_dmg_mean": 55.81419624217119,
+   "hits_per_fight_mean": 2.2484342379958244,
+   "hit_rate": 0.6780701754385965,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.703125,
+   "n_both_hit": 160,
+   "first_hitter_win_share_both_hit": 0.225,
+   "nobody_dies_victim_hp_lost_mean": 26.625,
+   "nobody_dies_victim_hit_back_share": 0.125
+  },
+  "pistol|2500-99999": {
+   "n": 5,
+   "sparse": true,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.0,
+    "attacker_killed_by_victim": 0.0,
+    "victim_killed_by_other": 0.0,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 1.0
+   },
+   "instant_kill_share": 0.0,
+   "first_hit_dmg_mean": 39.6,
+   "hits_per_fight_mean": 1.2,
+   "hit_rate": 1.0,
+   "secs_to_kill_median": null,
+   "secs_to_kill_p90": null,
+   "n_both_hit": 0,
+   "first_hitter_win_share_both_hit": null,
+   "nobody_dies_victim_hp_lost_mean": 44.8,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "pistol|500-1000": {
+   "n": 898,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.46547884187082406,
+    "attacker_killed_by_victim": 0.22494432071269488,
+    "victim_killed_by_other": 0.08685968819599109,
+    "attacker_killed_by_other": 0.06904231625835189,
+    "nobody_dies": 0.15367483296213807
+   },
+   "instant_kill_share": 0.2717149220489978,
+   "first_hit_dmg_mean": 48.933184855233854,
+   "hits_per_fight_mean": 2.2706013363028954,
+   "hit_rate": 0.6394736842105263,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 1.046875,
+   "n_both_hit": 307,
+   "first_hitter_win_share_both_hit": 0.1465798045602606,
+   "nobody_dies_victim_hp_lost_mean": 36.2536231884058,
+   "nobody_dies_victim_hit_back_share": 0.2463768115942029
+  },
+  "rifle|0-250": {
+   "n": 468,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.7756410256410257,
+    "attacker_killed_by_victim": 0.13034188034188035,
+    "victim_killed_by_other": 0.038461538461538464,
+    "attacker_killed_by_other": 0.03418803418803419,
+    "nobody_dies": 0.021367521367521368
+   },
+   "instant_kill_share": 0.2905982905982906,
+   "first_hit_dmg_mean": 51.13461538461539,
+   "hits_per_fight_mean": 2.6452991452991452,
+   "hit_rate": 0.577639751552795,
+   "secs_to_kill_median": 0.109375,
+   "secs_to_kill_p90": 0.5,
+   "n_both_hit": 124,
+   "first_hitter_win_share_both_hit": 0.45161290322580644,
+   "nobody_dies_victim_hp_lost_mean": 36.1,
+   "nobody_dies_victim_hit_back_share": 0.1
+  },
+  "rifle|1000-1500": {
+   "n": 1645,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.5689969604863222,
+    "attacker_killed_by_victim": 0.11550151975683891,
+    "victim_killed_by_other": 0.07051671732522796,
+    "attacker_killed_by_other": 0.04376899696048632,
+    "nobody_dies": 0.2012158054711246
+   },
+   "instant_kill_share": 0.19270516717325228,
+   "first_hit_dmg_mean": 41.60851063829787,
+   "hits_per_fight_mean": 2.559270516717325,
+   "hit_rate": 0.5377315169141282,
+   "secs_to_kill_median": 0.203125,
+   "secs_to_kill_p90": 0.8828125,
+   "n_both_hit": 393,
+   "first_hitter_win_share_both_hit": 0.3282442748091603,
+   "nobody_dies_victim_hp_lost_mean": 38.468277945619334,
+   "nobody_dies_victim_hit_back_share": 0.1027190332326284
+  },
+  "rifle|1500-2500": {
+   "n": 478,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.4916317991631799,
+    "attacker_killed_by_victim": 0.0794979079497908,
+    "victim_killed_by_other": 0.07322175732217573,
+    "attacker_killed_by_other": 0.03347280334728033,
+    "nobody_dies": 0.32217573221757323
+   },
+   "instant_kill_share": 0.20502092050209206,
+   "first_hit_dmg_mean": 38.3744769874477,
+   "hits_per_fight_mean": 2.280334728033473,
+   "hit_rate": 0.5345804988662132,
+   "secs_to_kill_median": 0.109375,
+   "secs_to_kill_p90": 0.9656249999999997,
+   "n_both_hit": 86,
+   "first_hitter_win_share_both_hit": 0.27906976744186046,
+   "nobody_dies_victim_hp_lost_mean": 39.95454545454545,
+   "nobody_dies_victim_hit_back_share": 0.08441558441558442
+  },
+  "rifle|250-500": {
+   "n": 1132,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.7438162544169611,
+    "attacker_killed_by_victim": 0.14752650176678445,
+    "victim_killed_by_other": 0.052120141342756186,
+    "attacker_killed_by_other": 0.024734982332155476,
+    "nobody_dies": 0.03180212014134275
+   },
+   "instant_kill_share": 0.2570671378091873,
+   "first_hit_dmg_mean": 48.27208480565371,
+   "hits_per_fight_mean": 2.6263250883392226,
+   "hit_rate": 0.5770798369695517,
+   "secs_to_kill_median": 0.109375,
+   "secs_to_kill_p90": 0.5,
+   "n_both_hit": 335,
+   "first_hitter_win_share_both_hit": 0.4417910447761194,
+   "nobody_dies_victim_hp_lost_mean": 41.27777777777778,
+   "nobody_dies_victim_hit_back_share": 0.1388888888888889
+  },
+  "rifle|2500-99999": {
+   "n": 5,
+   "sparse": true,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6,
+    "attacker_killed_by_victim": 0.0,
+    "victim_killed_by_other": 0.0,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 0.4
+   },
+   "instant_kill_share": 0.2,
+   "first_hit_dmg_mean": 40.6,
+   "hits_per_fight_mean": 3.6,
+   "hit_rate": 0.5806451612903226,
+   "secs_to_kill_median": 0.703125,
+   "secs_to_kill_p90": 0.715625,
+   "n_both_hit": 0,
+   "first_hitter_win_share_both_hit": null,
+   "nobody_dies_victim_hp_lost_mean": 38.5,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "rifle|500-1000": {
+   "n": 2852,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6623422159887798,
+    "attacker_killed_by_victim": 0.13359046283309958,
+    "victim_killed_by_other": 0.05960729312762973,
+    "attacker_killed_by_other": 0.04067321178120617,
+    "nobody_dies": 0.10378681626928471
+   },
+   "instant_kill_share": 0.2335203366058906,
+   "first_hit_dmg_mean": 44.76192145862552,
+   "hits_per_fight_mean": 2.654978962131837,
+   "hit_rate": 0.5604326273095989,
+   "secs_to_kill_median": 0.171875,
+   "secs_to_kill_p90": 0.59375,
+   "n_both_hit": 778,
+   "first_hitter_win_share_both_hit": 0.39588688946015427,
+   "nobody_dies_victim_hp_lost_mean": 38.804054054054056,
+   "nobody_dies_victim_hit_back_share": 0.08783783783783784
+  },
+  "smg|0-250": {
+   "n": 63,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6666666666666666,
+    "attacker_killed_by_victim": 0.20634920634920634,
+    "victim_killed_by_other": 0.06349206349206349,
+    "attacker_killed_by_other": 0.047619047619047616,
+    "nobody_dies": 0.015873015873015872
+   },
+   "instant_kill_share": 0.15873015873015872,
+   "first_hit_dmg_mean": 40.03174603174603,
+   "hits_per_fight_mean": 3.0476190476190474,
+   "hit_rate": 0.5699300699300699,
+   "secs_to_kill_median": 0.140625,
+   "secs_to_kill_p90": 0.4140624999999999,
+   "n_both_hit": 18,
+   "first_hitter_win_share_both_hit": 0.16666666666666666,
+   "nobody_dies_victim_hp_lost_mean": 57.0,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "smg|1000-1500": {
+   "n": 59,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.4067796610169492,
+    "attacker_killed_by_victim": 0.15254237288135594,
+    "victim_killed_by_other": 0.1694915254237288,
+    "attacker_killed_by_other": 0.03389830508474576,
+    "nobody_dies": 0.23728813559322035
+   },
+   "instant_kill_share": 0.05084745762711865,
+   "first_hit_dmg_mean": 25.76271186440678,
+   "hits_per_fight_mean": 3.305084745762712,
+   "hit_rate": 0.4265927977839335,
+   "secs_to_kill_median": 0.671875,
+   "secs_to_kill_p90": 1.7546875,
+   "n_both_hit": 19,
+   "first_hitter_win_share_both_hit": 0.3157894736842105,
+   "nobody_dies_victim_hp_lost_mean": 28.928571428571427,
+   "nobody_dies_victim_hit_back_share": 0.07142857142857142
+  },
+  "smg|1500-2500": {
+   "n": 4,
+   "sparse": true,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.25,
+    "attacker_killed_by_victim": 0.25,
+    "victim_killed_by_other": 0.0,
+    "attacker_killed_by_other": 0.25,
+    "nobody_dies": 0.25
+   },
+   "instant_kill_share": 0.0,
+   "first_hit_dmg_mean": 16.75,
+   "hits_per_fight_mean": 2.75,
+   "hit_rate": 0.5,
+   "secs_to_kill_median": 0.15625,
+   "secs_to_kill_p90": 0.15625,
+   "n_both_hit": 2,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 8.0,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "smg|250-500": {
+   "n": 152,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6381578947368421,
+    "attacker_killed_by_victim": 0.21710526315789475,
+    "victim_killed_by_other": 0.05263157894736842,
+    "attacker_killed_by_other": 0.06578947368421052,
+    "nobody_dies": 0.02631578947368421
+   },
+   "instant_kill_share": 0.08552631578947369,
+   "first_hit_dmg_mean": 27.217105263157894,
+   "hits_per_fight_mean": 3.7960526315789473,
+   "hit_rate": 0.5178365937859609,
+   "secs_to_kill_median": 0.21875,
+   "secs_to_kill_p90": 0.5625,
+   "n_both_hit": 69,
+   "first_hitter_win_share_both_hit": 0.4492753623188406,
+   "nobody_dies_victim_hp_lost_mean": 57.25,
+   "nobody_dies_victim_hit_back_share": 0.5
+  },
+  "smg|500-1000": {
+   "n": 171,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.5321637426900585,
+    "attacker_killed_by_victim": 0.13450292397660818,
+    "victim_killed_by_other": 0.09941520467836257,
+    "attacker_killed_by_other": 0.07017543859649122,
+    "nobody_dies": 0.16374269005847952
+   },
+   "instant_kill_share": 0.07602339181286549,
+   "first_hit_dmg_mean": 26.23391812865497,
+   "hits_per_fight_mean": 3.1052631578947367,
+   "hit_rate": 0.4371957156767283,
+   "secs_to_kill_median": 0.28125,
+   "secs_to_kill_p90": 1.046875,
+   "n_both_hit": 53,
+   "first_hitter_win_share_both_hit": 0.32075471698113206,
+   "nobody_dies_victim_hp_lost_mean": 33.892857142857146,
+   "nobody_dies_victim_hit_back_share": 0.10714285714285714
+  },
+  "sniper|0-250": {
+   "n": 20,
+   "sparse": true,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.95,
+    "attacker_killed_by_victim": 0.0,
+    "victim_killed_by_other": 0.0,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 0.05
+   },
+   "instant_kill_share": 0.95,
+   "first_hit_dmg_mean": 161.45,
+   "hits_per_fight_mean": 1.05,
+   "hit_rate": 1.0,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 1,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 85.0,
+   "nobody_dies_victim_hit_back_share": 1.0
+  },
+  "sniper|1000-1500": {
+   "n": 464,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.8297413793103449,
+    "attacker_killed_by_victim": 0.02586206896551724,
+    "victim_killed_by_other": 0.02586206896551724,
+    "attacker_killed_by_other": 0.023706896551724137,
+    "nobody_dies": 0.09482758620689655
+   },
+   "instant_kill_share": 0.8254310344827587,
+   "first_hit_dmg_mean": 133.35560344827587,
+   "hits_per_fight_mean": 1.081896551724138,
+   "hit_rate": 0.9936170212765958,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 21,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 66.1590909090909,
+   "nobody_dies_victim_hit_back_share": 0.09090909090909091
+  },
+  "sniper|1500-2500": {
+   "n": 316,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.6993670886075949,
+    "attacker_killed_by_victim": 0.04113924050632911,
+    "victim_killed_by_other": 0.015822784810126583,
+    "attacker_killed_by_other": 0.012658227848101266,
+    "nobody_dies": 0.2310126582278481
+   },
+   "instant_kill_share": 0.689873417721519,
+   "first_hit_dmg_mean": 132.3987341772152,
+   "hits_per_fight_mean": 1.0917721518987342,
+   "hit_rate": 0.9876543209876543,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 20,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 70.68493150684931,
+   "nobody_dies_victim_hit_back_share": 0.0821917808219178
+  },
+  "sniper|250-500": {
+   "n": 94,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.9148936170212766,
+    "attacker_killed_by_victim": 0.0425531914893617,
+    "victim_killed_by_other": 0.02127659574468085,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 0.02127659574468085
+   },
+   "instant_kill_share": 0.8936170212765957,
+   "first_hit_dmg_mean": 146.77659574468086,
+   "hits_per_fight_mean": 1.202127659574468,
+   "hit_rate": 0.9795918367346939,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 8,
+   "first_hitter_win_share_both_hit": 0.375,
+   "nobody_dies_victim_hp_lost_mean": 71.5,
+   "nobody_dies_victim_hit_back_share": 0.0
+  },
+  "sniper|2500-99999": {
+   "n": 114,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.47368421052631576,
+    "attacker_killed_by_victim": 0.0,
+    "victim_killed_by_other": 0.017543859649122806,
+    "attacker_killed_by_other": 0.0,
+    "nobody_dies": 0.5087719298245614
+   },
+   "instant_kill_share": 0.47368421052631576,
+   "first_hit_dmg_mean": 107.51754385964912,
+   "hits_per_fight_mean": 1.0263157894736843,
+   "hit_rate": 1.0,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 3,
+   "first_hitter_win_share_both_hit": 0.0,
+   "nobody_dies_victim_hp_lost_mean": 59.62068965517241,
+   "nobody_dies_victim_hit_back_share": 0.05172413793103448
+  },
+  "sniper|500-1000": {
+   "n": 396,
+   "sparse": false,
+   "outcome_share": {
+    "victim_killed_by_attacker": 0.8787878787878788,
+    "attacker_killed_by_victim": 0.03282828282828283,
+    "victim_killed_by_other": 0.017676767676767676,
+    "attacker_killed_by_other": 0.005050505050505051,
+    "nobody_dies": 0.06565656565656566
+   },
+   "instant_kill_share": 0.8712121212121212,
+   "first_hit_dmg_mean": 138.45454545454547,
+   "hits_per_fight_mean": 1.1565656565656566,
+   "hit_rate": 0.9852941176470589,
+   "secs_to_kill_median": 0.0,
+   "secs_to_kill_p90": 0.0,
+   "n_both_hit": 21,
+   "first_hitter_win_share_both_hit": 0.14285714285714285,
+   "nobody_dies_victim_hp_lost_mean": 75.3076923076923,
+   "nobody_dies_victim_hit_back_share": 0.11538461538461539
+  }
+ },
+ "by_state": {
+  "other": {
+   "moving": {
+    "no": {
+     "n": 278,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.15467625899280577,
+      "attacker_killed_by_victim": 0.05755395683453238,
+      "victim_killed_by_other": 0.1223021582733813,
+      "attacker_killed_by_other": 0.0539568345323741,
+      "nobody_dies": 0.6115107913669064
+     }
+    },
+    "yes": {
+     "n": 511,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.13111545988258316,
+      "attacker_killed_by_victim": 0.08023483365949119,
+      "victim_killed_by_other": 0.10567514677103718,
+      "attacker_killed_by_other": 0.06262230919765166,
+      "nobody_dies": 0.6203522504892368
+     }
+    }
+   },
+   "crouched": {
+    "no": {
+     "n": 717,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.14365411436541142,
+      "attacker_killed_by_victim": 0.07391910739191074,
+      "victim_killed_by_other": 0.11576011157601115,
+      "attacker_killed_by_other": 0.06415620641562064,
+      "nobody_dies": 0.602510460251046
+     }
+    },
+    "yes": {
+     "n": 72,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.09722222222222222,
+      "attacker_killed_by_victim": 0.05555555555555555,
+      "victim_killed_by_other": 0.06944444444444445,
+      "attacker_killed_by_other": 0.013888888888888888,
+      "nobody_dies": 0.7638888888888888
+     }
+    }
+   },
+   "scoped": {
+    "no": {
+     "n": 767,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.1421121251629726,
+      "attacker_killed_by_victim": 0.07431551499348109,
+      "victim_killed_by_other": 0.11342894393741851,
+      "attacker_killed_by_other": 0.05736636245110821,
+      "nobody_dies": 0.6127770534550195
+     }
+    },
+    "yes": {
+     "n": 22,
+     "sparse": true,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.045454545454545456,
+      "attacker_killed_by_victim": 0.0,
+      "victim_killed_by_other": 0.045454545454545456,
+      "attacker_killed_by_other": 0.13636363636363635,
+      "nobody_dies": 0.7727272727272727
+     }
+    }
+   }
+  },
+  "pistol": {
+   "moving": {
+    "no": {
+     "n": 977,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.49027635619242577,
+      "attacker_killed_by_victim": 0.1750255885363357,
+      "victim_killed_by_other": 0.0736949846468782,
+      "attacker_killed_by_other": 0.06653019447287616,
+      "nobody_dies": 0.19447287615148415
+     }
+    },
+    "yes": {
+     "n": 1255,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.4940239043824701,
+      "attacker_killed_by_victim": 0.200796812749004,
+      "victim_killed_by_other": 0.08286852589641434,
+      "attacker_killed_by_other": 0.06135458167330677,
+      "nobody_dies": 0.1609561752988048
+     }
+    }
+   },
+   "crouched": {
+    "no": {
+     "n": 1933,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.49353336782203827,
+      "attacker_killed_by_victim": 0.1826176927056389,
+      "victim_killed_by_other": 0.07915157785825143,
+      "attacker_killed_by_other": 0.0677703052250388,
+      "nobody_dies": 0.17692705638903258
+     }
+    },
+    "yes": {
+     "n": 299,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.48494983277591974,
+      "attacker_killed_by_victim": 0.23411371237458195,
+      "victim_killed_by_other": 0.07692307692307693,
+      "attacker_killed_by_other": 0.03678929765886288,
+      "nobody_dies": 0.16722408026755853
+     }
+    }
+   },
+   "scoped": {
+    "no": {
+     "n": 2232,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.4923835125448029,
+      "attacker_killed_by_victim": 0.18951612903225806,
+      "victim_killed_by_other": 0.07885304659498207,
+      "attacker_killed_by_other": 0.06362007168458782,
+      "nobody_dies": 0.17562724014336917
+     }
+    },
+    "yes": {
+     "n": 0,
+     "sparse": true,
+     "outcome_share": null
+    }
+   }
+  },
+  "rifle": {
+   "moving": {
+    "no": {
+     "n": 4241,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.6458382456967696,
+      "attacker_killed_by_victim": 0.12284838481490215,
+      "victim_killed_by_other": 0.06224946946474888,
+      "attacker_killed_by_other": 0.04055647253006366,
+      "nobody_dies": 0.12850742749351568
+     }
+    },
+    "yes": {
+     "n": 2339,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.6536981616075246,
+      "attacker_killed_by_victim": 0.1351004702864472,
+      "victim_killed_by_other": 0.0572894399315947,
+      "attacker_killed_by_other": 0.032492518170158184,
+      "nobody_dies": 0.12141941000427534
+     }
+    }
+   },
+   "crouched": {
+    "no": {
+     "n": 5093,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.6591399960730414,
+      "attacker_killed_by_victim": 0.12644806597290398,
+      "victim_killed_by_other": 0.058315334773218146,
+      "attacker_killed_by_other": 0.038876889848812095,
+      "nobody_dies": 0.11721971333202434
+     }
+    },
+    "yes": {
+     "n": 1487,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.6126429051782112,
+      "attacker_killed_by_victim": 0.12979152656355078,
+      "victim_killed_by_other": 0.06792199058507062,
+      "attacker_killed_by_other": 0.03362474781439139,
+      "nobody_dies": 0.15601882985877605
+     }
+    }
+   },
+   "scoped": {
+    "no": {
+     "n": 6579,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.648578811369509,
+      "attacker_killed_by_victim": 0.12722298221614228,
+      "victim_killed_by_other": 0.060495516035871714,
+      "attacker_killed_by_other": 0.037695698434412526,
+      "nobody_dies": 0.12600699194406445
+     }
+    },
+    "yes": {
+     "n": 1,
+     "sparse": true,
+     "outcome_share": {
+      "victim_killed_by_attacker": 1.0,
+      "attacker_killed_by_victim": 0.0,
+      "victim_killed_by_other": 0.0,
+      "attacker_killed_by_other": 0.0,
+      "nobody_dies": 0.0
+     }
+    }
+   }
+  },
+  "smg": {
+   "moving": {
+    "no": {
+     "n": 158,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.5632911392405063,
+      "attacker_killed_by_victim": 0.12658227848101267,
+      "victim_killed_by_other": 0.08227848101265822,
+      "attacker_killed_by_other": 0.0759493670886076,
+      "nobody_dies": 0.1518987341772152
+     }
+    },
+    "yes": {
+     "n": 291,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.570446735395189,
+      "attacker_killed_by_victim": 0.2027491408934708,
+      "victim_killed_by_other": 0.08934707903780069,
+      "attacker_killed_by_other": 0.054982817869415807,
+      "nobody_dies": 0.08247422680412371
+     }
+    }
+   },
+   "crouched": {
+    "no": {
+     "n": 409,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.5623471882640587,
+      "attacker_killed_by_victim": 0.17359413202933985,
+      "victim_killed_by_other": 0.09046454767726161,
+      "attacker_killed_by_other": 0.06356968215158924,
+      "nobody_dies": 0.1100244498777506
+     }
+    },
+    "yes": {
+     "n": 40,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.625,
+      "attacker_killed_by_victim": 0.2,
+      "victim_killed_by_other": 0.05,
+      "attacker_killed_by_other": 0.05,
+      "nobody_dies": 0.075
+     }
+    }
+   },
+   "scoped": {
+    "no": {
+     "n": 449,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.5679287305122495,
+      "attacker_killed_by_victim": 0.1759465478841871,
+      "victim_killed_by_other": 0.08685968819599109,
+      "attacker_killed_by_other": 0.062360801781737196,
+      "nobody_dies": 0.10690423162583519
+     }
+    },
+    "yes": {
+     "n": 0,
+     "sparse": true,
+     "outcome_share": null
+    }
+   }
+  },
+  "sniper": {
+   "moving": {
+    "no": {
+     "n": 1350,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.7977777777777778,
+      "attacker_killed_by_victim": 0.025185185185185185,
+      "victim_killed_by_other": 0.02074074074074074,
+      "attacker_killed_by_other": 0.011111111111111112,
+      "nobody_dies": 0.1451851851851852
+     }
+    },
+    "yes": {
+     "n": 54,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.6666666666666666,
+      "attacker_killed_by_victim": 0.14814814814814814,
+      "victim_killed_by_other": 0.0,
+      "attacker_killed_by_other": 0.037037037037037035,
+      "nobody_dies": 0.14814814814814814
+     }
+    }
+   },
+   "crouched": {
+    "no": {
+     "n": 1216,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.7845394736842105,
+      "attacker_killed_by_victim": 0.028782894736842105,
+      "victim_killed_by_other": 0.019736842105263157,
+      "attacker_killed_by_other": 0.013157894736842105,
+      "nobody_dies": 0.15378289473684212
+     }
+    },
+    "yes": {
+     "n": 188,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.8457446808510638,
+      "attacker_killed_by_victim": 0.03723404255319149,
+      "victim_killed_by_other": 0.02127659574468085,
+      "attacker_killed_by_other": 0.005319148936170213,
+      "nobody_dies": 0.09042553191489362
+     }
+    }
+   },
+   "scoped": {
+    "no": {
+     "n": 1403,
+     "sparse": false,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.7933000712758375,
+      "attacker_killed_by_victim": 0.02993585174625802,
+      "victim_killed_by_other": 0.019957234497505347,
+      "attacker_killed_by_other": 0.012116892373485389,
+      "nobody_dies": 0.14468995010691377
+     }
+    },
+    "yes": {
+     "n": 1,
+     "sparse": true,
+     "outcome_share": {
+      "victim_killed_by_attacker": 0.0,
+      "attacker_killed_by_victim": 0.0,
+      "victim_killed_by_other": 0.0,
+      "attacker_killed_by_other": 0.0,
+      "nobody_dies": 1.0
+     }
+    }
+   }
+  }
+ },
+ "split_half": {
+  "cells": {
+   "other|1000-1500": {
+    "instant_kill_abs_diff": 0.0,
+    "nobody_dies_abs_diff": 0.008977941613651175,
+    "n_even": 121,
+    "n_odd": 139
+   },
+   "other|1500-2500": {
+    "instant_kill_abs_diff": 0.0,
+    "nobody_dies_abs_diff": 0.1064814814814814,
+    "n_even": 27,
+    "n_odd": 24
+   },
+   "other|250-500": {
+    "instant_kill_abs_diff": 0.044444444444444446,
+    "nobody_dies_abs_diff": 0.09415204678362576,
+    "n_even": 38,
+    "n_odd": 45
+   },
+   "other|500-1000": {
+    "instant_kill_abs_diff": 0.0,
+    "nobody_dies_abs_diff": 0.09887442065769148,
+    "n_even": 197,
+    "n_odd": 184
+   },
+   "pistol|0-250": {
+    "instant_kill_abs_diff": 0.1199799196787148,
+    "nobody_dies_abs_diff": 0.010416666666666666,
+    "n_even": 96,
+    "n_odd": 83
+   },
+   "pistol|1000-1500": {
+    "instant_kill_abs_diff": 0.044518748507284434,
+    "nobody_dies_abs_diff": 0.02673354032322267,
+    "n_even": 265,
+    "n_odd": 237
+   },
+   "pistol|1500-2500": {
+    "instant_kill_abs_diff": 0.03546397532940848,
+    "nobody_dies_abs_diff": 0.05663022147462854,
+    "n_even": 87,
+    "n_odd": 82
+   },
+   "pistol|250-500": {
+    "instant_kill_abs_diff": 0.022350069735006972,
+    "nobody_dies_abs_diff": 0.016492329149232918,
+    "n_even": 240,
+    "n_odd": 239
+   },
+   "pistol|500-1000": {
+    "instant_kill_abs_diff": 0.020295752282651847,
+    "nobody_dies_abs_diff": 0.011661373560936883,
+    "n_even": 458,
+    "n_odd": 440
+   },
+   "rifle|0-250": {
+    "instant_kill_abs_diff": 0.027381715017845698,
+    "nobody_dies_abs_diff": 0.006552576187425642,
+    "n_even": 245,
+    "n_odd": 223
+   },
+   "rifle|1000-1500": {
+    "instant_kill_abs_diff": 0.004173726370321734,
+    "nobody_dies_abs_diff": 0.014140105917731904,
+    "n_even": 811,
+    "n_odd": 834
+   },
+   "rifle|1500-2500": {
+    "instant_kill_abs_diff": 0.02338935574229692,
+    "nobody_dies_abs_diff": 0.05588235294117644,
+    "n_even": 238,
+    "n_odd": 240
+   },
+   "rifle|250-500": {
+    "instant_kill_abs_diff": 0.0315622501998401,
+    "nobody_dies_abs_diff": 0.005945243804956035,
+    "n_even": 556,
+    "n_odd": 576
+   },
+   "rifle|500-1000": {
+    "instant_kill_abs_diff": 0.0217726147467992,
+    "nobody_dies_abs_diff": 0.0018666460574239818,
+    "n_even": 1381,
+    "n_odd": 1471
+   },
+   "smg|0-250": {
+    "instant_kill_abs_diff": 0.012820512820512803,
+    "nobody_dies_abs_diff": 0.02564102564102564,
+    "n_even": 24,
+    "n_odd": 39
+   },
+   "smg|1000-1500": {
+    "instant_kill_abs_diff": 0.059178743961352656,
+    "nobody_dies_abs_diff": 0.1099033816425121,
+    "n_even": 36,
+    "n_odd": 23
+   },
+   "smg|250-500": {
+    "instant_kill_abs_diff": 0.15853658536585366,
+    "nobody_dies_abs_diff": 0.004181184668989545,
+    "n_even": 70,
+    "n_odd": 82
+   },
+   "smg|500-1000": {
+    "instant_kill_abs_diff": 0.009031198686371103,
+    "nobody_dies_abs_diff": 0.01765188834154352,
+    "n_even": 84,
+    "n_odd": 87
+   },
+   "sniper|1000-1500": {
+    "instant_kill_abs_diff": 0.005141579731743673,
+    "nobody_dies_abs_diff": 0.009836065573770494,
+    "n_even": 244,
+    "n_odd": 220
+   },
+   "sniper|1500-2500": {
+    "instant_kill_abs_diff": 0.00697702393840971,
+    "nobody_dies_abs_diff": 0.03364208669152732,
+    "n_even": 163,
+    "n_odd": 153
+   },
+   "sniper|250-500": {
+    "instant_kill_abs_diff": 0.054629629629629695,
+    "nobody_dies_abs_diff": 0.006481481481481484,
+    "n_even": 40,
+    "n_odd": 54
+   },
+   "sniper|2500-99999": {
+    "instant_kill_abs_diff": 0.003711722858026567,
+    "nobody_dies_abs_diff": 0.03649860810392824,
+    "n_even": 61,
+    "n_odd": 53
+   },
+   "sniper|500-1000": {
+    "instant_kill_abs_diff": 0.04583546244251413,
+    "nobody_dies_abs_diff": 0.0457843638221768,
+    "n_even": 190,
+    "n_odd": 206
+   }
+  },
+  "instant_kill_max": 0.15853658536585366,
+  "instant_kill_median": 0.022350069735006972,
+  "nobody_dies_max": 0.1099033816425121,
+  "nobody_dies_median": 0.01765188834154352
+ },
+ "meta": {
+  "matches": 64,
+  "dist_bins": [
+   0,
+   250,
+   500,
+   1000,
+   1500,
+   2500,
+   99999
+  ],
+  "note": "Fight = postplant_targets.engs(gun_damage_only): hurts between one opposing pair, gaps <= 3 s, grenade damage dropped; checked equal to engs() per round. Attacker = first hitter. Weapon class of the first hit's weapon (WCLS from postplant_targets; knife and others = 'other'); bin 'na' = no logged distance. Outcome = the earliest death of either fighter in [first hit, last hit + 3 s]; killer not the other fighter = by_other. SHOT = one round leaving the shooter's clip: sum of per-tick drops of ammo_clip from 8 ticks before the first hit to the last hit, only between ticks with the same active weapon (increases = reloads/switches ignored); fire action not used. hit_rate = sum of hits by the first hitter / sum of shots. Moving = shooter moved > 8 units over the 8 ticks before the first hit; crouched = duck_amount > 0.5; scoped = is_scoped. Instant kill = victim_killed_by_attacker with the death on the first-hit tick. hit_rate numerator = hits by the first hitter only. Missing state at first hit or 8 ticks earlier counts as still/standing/unscoped. Win share = victim_killed_by_attacker / fights where both hit. cell n < 30 = sparse."
+ }
+}

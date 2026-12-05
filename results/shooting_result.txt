@@ -1,0 +1,47 @@
+Fight = postplant_targets.engs(gun_damage_only): hurts between one opposing pair, gaps <= 3 s, grenade damage dropped; checked equal to engs() per round. Attacker = first hitter. Weapon class of the first hit's weapon (WCLS from postplant_targets; knife and others = 'other'); bin 'na' = no logged distance. Outcome = the earliest death of either fighter in [first hit, last hit + 3 s]; killer not the other fighter = by_other. SHOT = one round leaving the shooter's clip: sum of per-tick drops of ammo_clip from 8 ticks before the first hit to the last hit, only between ticks with the same active weapon (increases = reloads/switches ignored); fire action not used. hit_rate = sum of hits by the first hitter / sum of shots. Moving = shooter moved > 8 units over the 8 ticks before the first hit; crouched = duck_amount > 0.5; scoped = is_scoped. Instant kill = victim_killed_by_attacker with the death on the first-hit tick. hit_rate numerator = hits by the first hitter only. Missing state at first hit or 8 ticks earlier counts as still/standing/unscoped. Win share = victim_killed_by_attacker / fights where both hit. cell n < 30 = sparse.
+
+cell                     n  sparse  victim_ki attacker_ victim_ki attacker_ nobody_di  instant  hit_rate  kill_s_med  kill_s_p90
+OVERALL                11454              0.598     0.126     0.064     0.042     0.171  0.290  0.662  0.094  0.641
+other                    789              0.139     0.072     0.112     0.060     0.617  0.008  2.949  1.641  3.223
+pistol                  2232              0.492     0.190     0.079     0.064     0.176  0.297  0.665  0.000  0.878
+rifle                   6580              0.649     0.127     0.060     0.038     0.126  0.229  0.557  0.172  0.609
+smg                      449              0.568     0.176     0.087     0.062     0.107  0.087  0.478  0.234  0.916
+sniper                  1404              0.793     0.030     0.020     0.012     0.145  0.786  0.990  0.000  0.000
+other|0-250               14  SPARSE      0.357     0.286     0.071     0.143     0.143  0.286  3.667  0.000  1.097
+other|1000-1500          260              0.127     0.054     0.108     0.054     0.658  0.000  4.112  1.719  3.038
+other|1500-2500           51              0.098     0.000     0.137     0.000     0.765  0.000  4.306  2.859  3.916
+other|250-500             83              0.181     0.060     0.133     0.072     0.554  0.024  2.224  1.219  2.353
+other|500-1000           381              0.136     0.089     0.108     0.066     0.601  0.000  2.527  1.750  3.308
+pistol|0-250             179              0.732     0.162     0.061     0.039     0.006  0.486  0.732  0.000  0.516
+pistol|1000-1500         502              0.396     0.133     0.102     0.072     0.297  0.255  0.662  0.000  1.025
+pistol|1500-2500         169              0.296     0.124     0.065     0.071     0.444  0.201  0.725  0.000  1.489
+pistol|250-500           479              0.628     0.217     0.052     0.052     0.050  0.353  0.678  0.000  0.703
+pistol|2500-99999          5  SPARSE      0.000     0.000     0.000     0.000     1.000  0.000  1.000    -      -  
+pistol|500-1000          898              0.465     0.225     0.087     0.069     0.154  0.272  0.639  0.000  1.047
+rifle|0-250              468              0.776     0.130     0.038     0.034     0.021  0.291  0.578  0.109  0.500
+rifle|1000-1500         1645              0.569     0.116     0.071     0.044     0.201  0.193  0.538  0.203  0.883
+rifle|1500-2500          478              0.492     0.079     0.073     0.033     0.322  0.205  0.535  0.109  0.966
+rifle|250-500           1132              0.744     0.148     0.052     0.025     0.032  0.257  0.577  0.109  0.500
+rifle|2500-99999           5  SPARSE      0.600     0.000     0.000     0.000     0.400  0.200  0.581  0.703  0.716
+rifle|500-1000          2852              0.662     0.134     0.060     0.041     0.104  0.234  0.560  0.172  0.594
+smg|0-250                 63              0.667     0.206     0.063     0.048     0.016  0.159  0.570  0.141  0.414
+smg|1000-1500             59              0.407     0.153     0.169     0.034     0.237  0.051  0.427  0.672  1.755
+smg|1500-2500              4  SPARSE      0.250     0.250     0.000     0.250     0.250  0.000  0.500  0.156  0.156
+smg|250-500              152              0.638     0.217     0.053     0.066     0.026  0.086  0.518  0.219  0.562
+smg|500-1000             171              0.532     0.135     0.099     0.070     0.164  0.076  0.437  0.281  1.047
+sniper|0-250              20  SPARSE      0.950     0.000     0.000     0.000     0.050  0.950  1.000  0.000  0.000
+sniper|1000-1500         464              0.830     0.026     0.026     0.024     0.095  0.825  0.994  0.000  0.000
+sniper|1500-2500         316              0.699     0.041     0.016     0.013     0.231  0.690  0.988  0.000  0.000
+sniper|250-500            94              0.915     0.043     0.021     0.000     0.021  0.894  0.980  0.000  0.000
+sniper|2500-99999        114              0.474     0.000     0.018     0.000     0.509  0.474  1.000  0.000  0.000
+sniper|500-1000          396              0.879     0.033     0.018     0.005     0.066  0.871  0.985  0.000  0.000
+
+state splits (share victim_killed_by_attacker, n) per class
+other: moving no: 0.155 (n=278); moving yes: 0.131 (n=511); crouched no: 0.144 (n=717); crouched yes: 0.097 (n=72); scoped no: 0.142 (n=767); scoped yes: 0.045 (n=22)
+pistol: moving no: 0.490 (n=977); moving yes: 0.494 (n=1255); crouched no: 0.494 (n=1933); crouched yes: 0.485 (n=299); scoped no: 0.492 (n=2232)
+rifle: moving no: 0.646 (n=4241); moving yes: 0.654 (n=2339); crouched no: 0.659 (n=5093); crouched yes: 0.613 (n=1487); scoped no: 0.649 (n=6579); scoped yes: 1.000 (n=1)
+smg: moving no: 0.563 (n=158); moving yes: 0.570 (n=291); crouched no: 0.562 (n=409); crouched yes: 0.625 (n=40); scoped no: 0.568 (n=449)
+sniper: moving no: 0.798 (n=1350); moving yes: 0.667 (n=54); crouched no: 0.785 (n=1216); crouched yes: 0.846 (n=188); scoped no: 0.793 (n=1403); scoped yes: 0.000 (n=1)
+
+split-half instant-kill abs diff max 0.1585 median 0.0224; nobody_dies max 0.1099 median 0.0177 over 23 cells
+wall seconds 156

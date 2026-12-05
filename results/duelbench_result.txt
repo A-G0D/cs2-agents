@@ -1,0 +1,248 @@
+duelbench v3: total 2991 s, 2 threads, release
+
+CUT for the 20 minute budget: nothing
+
+1. GAME VALUE at the standard start (value to A)
+  rifle v rifle @300 c=0: value +0.00000  (sweeps 15, final change 4.28e-6)
+  rifle v rifle @300 c=0.5: value +0.00000  (sweeps 15, final change 3.26e-6)
+  rifle v rifle @900 c=0: value +0.00000  (sweeps 28, final change 7.55e-6)
+  rifle v rifle @900 c=0.5: value -0.00000  (sweeps 25, final change 9.18e-6)
+  rifle v rifle @2000 c=0: value -0.00000  (sweeps 40, final change 8.18e-6)
+  rifle v rifle @2000 c=0.5: value -0.00000  (sweeps 41, final change 8.52e-6)
+  rifle v pistol @300 c=0: value +0.24284  (sweeps 26, final change 7.96e-6)
+  rifle v pistol @300 c=0.5: value +0.26373  (sweeps 29, final change 7.84e-6)
+  rifle v pistol @900 c=0: value +0.22401  (sweeps 39, final change 8.15e-6)
+  rifle v pistol @900 c=0.5: value +0.36768  (sweeps 51, final change 8.44e-6)
+  pistol v pistol @300 c=0: value -0.00000  (sweeps 27, final change 8.02e-6)
+  pistol v pistol @300 c=0.5: value -0.00000  (sweeps 27, final change 7.76e-6)
+  pistol v pistol @900 c=0: value +0.00000  (sweeps 45, final change 8.86e-6)
+  pistol v pistol @900 c=0.5: value +0.00000  (sweeps 46, final change 9.10e-6)
+  rifle v sniper @900 c=0: value +0.38604  (sweeps 28, final change 8.64e-6)
+  rifle v sniper @900 c=0.5: value +0.60814  (sweeps 35, final change 8.25e-6)
+  rifle v sniper @2000 c=0: value +0.18753  (sweeps 31, final change 9.12e-6)
+  rifle v sniper @2000 c=0.5: value +0.55803  (sweeps 51, final change 9.84e-6)
+
+2. ARENA, solved A v fixed B, 20000 duels per cell, mirror matchups
+  rifle v rifle @300 c=0 v crouch-spray: win 0.645 loss 0.240 neither 0.115 mean +0.4059 [+0.3941, +0.4177]
+  rifle v rifle @300 c=0 v stand-spray: win 0.429 loss 0.426 neither 0.146 mean +0.0028 [-0.0100, +0.0156]
+  rifle v rifle @300 c=0 v stand-burst: win 0.449 loss 0.411 neither 0.139 mean +0.0382 [+0.0253, +0.0510]
+  rifle v rifle @300 c=0 v strafe-burst: win 0.448 loss 0.411 neither 0.141 mean +0.0376 [+0.0247, +0.0504]
+  rifle v rifle @300 c=0 v run-and-gun: win 0.601 loss 0.320 neither 0.079 mean +0.2804 [+0.2677, +0.2931]
+  rifle v rifle @300 c=0 v hit-and-hide: win 0.543 loss 0.249 neither 0.208 mean +0.2948 [+0.2831, +0.3064]
+  rifle v rifle @300 c=0.5 v crouch-spray: win 0.636 loss 0.242 neither 0.122 mean +0.3943 [+0.3826, +0.4061]
+  rifle v rifle @300 c=0.5 v stand-spray: win 0.424 loss 0.433 neither 0.143 mean -0.0093 [-0.0221, +0.0035]
+  rifle v rifle @300 c=0.5 v stand-burst: win 0.446 loss 0.414 neither 0.140 mean +0.0314 [+0.0185, +0.0442]
+  rifle v rifle @300 c=0.5 v strafe-burst: win 0.436 loss 0.417 neither 0.147 mean +0.0188 [+0.0061, +0.0316]
+  rifle v rifle @300 c=0.5 v run-and-gun: win 0.604 loss 0.317 neither 0.079 mean +0.2866 [+0.2739, +0.2993]
+  rifle v rifle @300 c=0.5 v hit-and-hide: win 0.554 loss 0.242 neither 0.204 mean +0.3720 [+0.3605, +0.3835]
+  rifle v rifle @900 c=0 v crouch-spray: win 0.567 loss 0.358 neither 0.075 mean +0.2094 [+0.1964, +0.2224]
+  rifle v rifle @900 c=0 v stand-spray: win 0.491 loss 0.440 neither 0.069 mean +0.0508 [+0.0374, +0.0641]
+  rifle v rifle @900 c=0 v stand-burst: win 0.497 loss 0.431 neither 0.072 mean +0.0657 [+0.0523, +0.0790]
+  rifle v rifle @900 c=0 v strafe-burst: win 0.488 loss 0.443 neither 0.069 mean +0.0458 [+0.0324, +0.0592]
+  rifle v rifle @900 c=0 v run-and-gun: win 0.810 loss 0.166 neither 0.024 mean +0.6435 [+0.6332, +0.6539]
+  rifle v rifle @900 c=0 v hit-and-hide: win 0.452 loss 0.133 neither 0.415 mean +0.3196 [+0.3100, +0.3292]
+  rifle v rifle @900 c=0.5 v crouch-spray: win 0.572 loss 0.357 neither 0.071 mean +0.2151 [+0.2021, +0.2281]
+  rifle v rifle @900 c=0.5 v stand-spray: win 0.498 loss 0.437 neither 0.064 mean +0.0612 [+0.0478, +0.0745]
+  rifle v rifle @900 c=0.5 v stand-burst: win 0.500 loss 0.431 neither 0.069 mean +0.0693 [+0.0560, +0.0827]
+  rifle v rifle @900 c=0.5 v strafe-burst: win 0.493 loss 0.441 neither 0.066 mean +0.0522 [+0.0388, +0.0656]
+  rifle v rifle @900 c=0.5 v run-and-gun: win 0.821 loss 0.169 neither 0.011 mean +0.6518 [+0.6414, +0.6622]
+  rifle v rifle @900 c=0.5 v hit-and-hide: win 0.441 loss 0.137 neither 0.421 mean +0.5133 [+0.5044, +0.5223]
+  rifle v rifle @2000 c=0 v crouch-spray: win 0.506 loss 0.307 neither 0.187 mean +0.1991 [+0.1870, +0.2113]
+  rifle v rifle @2000 c=0 v stand-spray: win 0.489 loss 0.314 neither 0.197 mean +0.1749 [+0.1627, +0.1871]
+  rifle v rifle @2000 c=0 v stand-burst: win 0.459 loss 0.346 neither 0.194 mean +0.1128 [+0.1005, +0.1251]
+  rifle v rifle @2000 c=0 v strafe-burst: win 0.447 loss 0.347 neither 0.205 mean +0.1003 [+0.0880, +0.1126]
+  rifle v rifle @2000 c=0 v run-and-gun: win 0.683 loss 0.062 neither 0.255 mean +0.6216 [+0.6133, +0.6298]
+  rifle v rifle @2000 c=0 v hit-and-hide: win 0.261 loss 0.103 neither 0.636 mean +0.1582 [+0.1501, +0.1662]
+  rifle v rifle @2000 c=0.5 v crouch-spray: win 0.577 loss 0.380 neither 0.042 mean +0.1967 [+0.1834, +0.2100]
+  rifle v rifle @2000 c=0.5 v stand-spray: win 0.579 loss 0.385 neither 0.036 mean +0.1942 [+0.1809, +0.2076]
+  rifle v rifle @2000 c=0.5 v stand-burst: win 0.530 loss 0.431 neither 0.040 mean +0.0987 [+0.0852, +0.1122]
+  rifle v rifle @2000 c=0.5 v strafe-burst: win 0.523 loss 0.439 neither 0.038 mean +0.0840 [+0.0705, +0.0976]
+  rifle v rifle @2000 c=0.5 v run-and-gun: win 0.886 loss 0.093 neither 0.021 mean +0.7905 [+0.7823, +0.7988]
+  rifle v rifle @2000 c=0.5 v hit-and-hide: win 0.268 loss 0.106 neither 0.626 mean +0.4747 [+0.4670, +0.4823]
+  pistol v pistol @300 c=0 v crouch-spray: win 0.538 loss 0.385 neither 0.077 mean +0.1529 [+0.1397, +0.1660]
+  pistol v pistol @300 c=0 v stand-spray: win 0.473 loss 0.442 neither 0.085 mean +0.0311 [+0.0178, +0.0443]
+  pistol v pistol @300 c=0 v stand-burst: win 0.466 loss 0.450 neither 0.084 mean +0.0162 [+0.0029, +0.0295]
+  pistol v pistol @300 c=0 v strafe-burst: win 0.465 loss 0.449 neither 0.086 mean +0.0166 [+0.0034, +0.0298]
+  pistol v pistol @300 c=0 v run-and-gun: win 0.541 loss 0.392 neither 0.067 mean +0.1494 [+0.1362, +0.1627]
+  pistol v pistol @300 c=0 v hit-and-hide: win 0.495 loss 0.288 neither 0.216 mean +0.2072 [+0.1953, +0.2192]
+  pistol v pistol @300 c=0.5 v crouch-spray: win 0.543 loss 0.386 neither 0.071 mean +0.1563 [+0.1432, +0.1695]
+  pistol v pistol @300 c=0.5 v stand-spray: win 0.468 loss 0.451 neither 0.081 mean +0.0171 [+0.0038, +0.0304]
+  pistol v pistol @300 c=0.5 v stand-burst: win 0.470 loss 0.444 neither 0.086 mean +0.0257 [+0.0125, +0.0389]
+  pistol v pistol @300 c=0.5 v strafe-burst: win 0.459 loss 0.457 neither 0.085 mean +0.0019 [-0.0113, +0.0152]
+  pistol v pistol @300 c=0.5 v run-and-gun: win 0.540 loss 0.397 neither 0.063 mean +0.1424 [+0.1292, +0.1557]
+  pistol v pistol @300 c=0.5 v hit-and-hide: win 0.499 loss 0.291 neither 0.210 mean +0.2831 [+0.2711, +0.2951]
+  pistol v pistol @900 c=0 v crouch-spray: win 0.547 loss 0.408 neither 0.045 mean +0.1386 [+0.1252, +0.1520]
+  pistol v pistol @900 c=0 v stand-spray: win 0.574 loss 0.381 neither 0.045 mean +0.1927 [+0.1794, +0.2060]
+  pistol v pistol @900 c=0 v stand-burst: win 0.554 loss 0.397 neither 0.049 mean +0.1572 [+0.1438, +0.1705]
+  pistol v pistol @900 c=0 v strafe-burst: win 0.551 loss 0.398 neither 0.051 mean +0.1522 [+0.1389, +0.1655]
+  pistol v pistol @900 c=0 v run-and-gun: win 0.688 loss 0.270 neither 0.042 mean +0.4177 [+0.4054, +0.4299]
+  pistol v pistol @900 c=0 v hit-and-hide: win 0.425 loss 0.122 neither 0.454 mean +0.3026 [+0.2933, +0.3119]
+  pistol v pistol @900 c=0.5 v crouch-spray: win 0.552 loss 0.416 neither 0.032 mean +0.1354 [+0.1219, +0.1489]
+  pistol v pistol @900 c=0.5 v stand-spray: win 0.579 loss 0.391 neither 0.030 mean +0.1887 [+0.1753, +0.2020]
+  pistol v pistol @900 c=0.5 v stand-burst: win 0.566 loss 0.402 neither 0.032 mean +0.1646 [+0.1512, +0.1780]
+  pistol v pistol @900 c=0.5 v strafe-burst: win 0.556 loss 0.412 neither 0.032 mean +0.1436 [+0.1302, +0.1571]
+  pistol v pistol @900 c=0.5 v run-and-gun: win 0.702 loss 0.281 neither 0.017 mean +0.4218 [+0.4093, +0.4342]
+  pistol v pistol @900 c=0.5 v hit-and-hide: win 0.427 loss 0.123 neither 0.450 mean +0.5284 [+0.5199, +0.5370]
+
+  crouch-spray: min +0.1354 median +0.1991
+  stand-spray: min -0.0093 median +0.0612
+  stand-burst: min +0.0162 median +0.0693
+  strafe-burst: min +0.0019 median +0.0522
+  run-and-gun: min +0.1424 median +0.4218
+  hit-and-hide: min +0.1582 median +0.3196
+  three weakest cells:
+    rifle v rifle @300 c=0.5 v stand-spray mean -0.0093
+    pistol v pistol @300 c=0.5 v strafe-burst mean +0.0019
+    rifle v rifle @300 c=0 v stand-spray mean +0.0028
+
+3. EXPLOITABILITY (single-player value iteration, standard start)
+  rifle v rifle @300 c=0: best-response gain A +0.00000 B +0.00000
+  rifle v rifle @300 c=0.5: best-response gain A +0.00000 B +0.00000
+  rifle v rifle @900 c=0: best-response gain A +0.00000 B +0.00000
+  rifle v rifle @900 c=0.5: best-response gain A +0.00000 B +0.00000
+  rifle v rifle @2000 c=0: best-response gain A +0.00000 B +0.00000
+  rifle v rifle @2000 c=0.5: best-response gain A +0.00000 B +0.00000
+  rifle v pistol @300 c=0: best-response gain A +0.00000 B -0.00000
+  rifle v pistol @300 c=0.5: best-response gain A +0.00000 B -0.00000
+  rifle v pistol @900 c=0: best-response gain A +0.00000 B -0.00000
+  rifle v pistol @900 c=0.5: best-response gain A +0.00001 B -0.00001
+  pistol v pistol @300 c=0: best-response gain A +0.00000 B +0.00000
+  pistol v pistol @300 c=0.5: best-response gain A +0.00000 B +0.00000
+  pistol v pistol @900 c=0: best-response gain A +0.00000 B +0.00000
+  pistol v pistol @900 c=0.5: best-response gain A +0.00000 B +0.00000
+  rifle v sniper @900 c=0: best-response gain A +0.00001 B -0.00001
+  rifle v sniper @900 c=0.5: best-response gain A +0.00000 B -0.00000
+  rifle v sniper @2000 c=0: best-response gain A +0.00001 B -0.00001
+  rifle v sniper @2000 c=0.5: best-response gain A +0.00000 B -0.00000
+
+4. WHAT THE SOLVED POLICY DOES
+  c=0, rifle mirror @900, solved v solved, 20000 duels:
+    shots at speed 0/72/143+: 0.967 / 0.022 / 0.010  (pros 0.650 / 0.307 / 0.043)
+    crouched shots at burst 1-2 / 3-5 / 6+ (share of crouched shots): 0.187 / 0.359 / 0.455  (pros 0.125 / 0.331 / 0.473)
+    median burst length 5.0 shots (pros 2)
+    pauses with movement 0.965 of 3942 (pros 0.587)
+    duels with nobody dead 0.008 (pros 0.126)
+    median first hit to death 0.375 s over 10668 deaths (pros 0.17)
+  c=0.5, rifle mirror @900, solved v solved, 20000 duels:
+    shots at speed 0/72/143+: 0.970 / 0.021 / 0.009  (pros 0.650 / 0.307 / 0.043)
+    crouched shots at burst 1-2 / 3-5 / 6+ (share of crouched shots): 0.193 / 0.357 / 0.449  (pros 0.125 / 0.331 / 0.473)
+    median burst length 5.0 shots (pros 2)
+    pauses with movement 0.968 of 4001 (pros 0.587)
+    duels with nobody dead 0.000 (pros 0.126)
+    median first hit to death 0.375 s over 10740 deaths (pros 0.17)
+
+4b. START COVER PAIRS (rifle v rifle @900, solved v solved, 20000 duels)
+  start A 0-64 / B 0-64, c=0: value -0.0000, nobody dead 0.271, cover reached 0.271 (A share 0.506, B share 0.494), exploit +0.0000
+  start A 0-64 / B 160-320, c=0: value +0.0147, nobody dead 0.131, cover reached 0.131 (A share 1.000, B share 0.000), exploit +0.0000
+  start A 64-160 / B 64-160, c=0: value +0.0000, nobody dead 0.007, cover reached 0.007 (A share 0.470, B share 0.530), exploit +0.0000
+  start A 0-64 / B 0-64, c=0.5: value +0.0000, nobody dead 0.004, cover reached 0.004 (A share 0.471, B share 0.529), exploit +0.0000
+    shots at speed 0/72/143+: 0.969 / 0.021 / 0.009  (pros 0.650 / 0.307 / 0.043)
+    crouched shots at burst 1-2 / 3-5 / 6+ (share of crouched shots): 0.186 / 0.363 / 0.451  (pros 0.125 / 0.331 / 0.473)
+    median burst length 5.0 shots (pros 2)
+    pauses with movement 0.963 of 3936 (pros 0.587)
+    duels with nobody dead 0.004 (pros 0.126)
+    median first hit to death 0.375 s over 10647 deaths (pros 0.17)
+  start A 0-64 / B 160-320, c=0.5: value +0.0000, nobody dead 0.002, cover reached 0.002 (A share 1.000, B share 0.000), exploit +0.0000
+    shots at speed 0/72/143+: 0.970 / 0.021 / 0.009  (pros 0.650 / 0.307 / 0.043)
+    crouched shots at burst 1-2 / 3-5 / 6+ (share of crouched shots): 0.183 / 0.360 / 0.457  (pros 0.125 / 0.331 / 0.473)
+    median burst length 5.0 shots (pros 2)
+    pauses with movement 0.967 of 3811 (pros 0.587)
+    duels with nobody dead 0.002 (pros 0.126)
+    median first hit to death 0.375 s over 10754 deaths (pros 0.17)
+  start A 64-160 / B 64-160, c=0.5: value -0.0000, nobody dead 0.000, cover reached 0.000 (A share 0.000, B share 1.000), exploit +0.0000
+    shots at speed 0/72/143+: 0.970 / 0.020 / 0.009  (pros 0.650 / 0.307 / 0.043)
+    crouched shots at burst 1-2 / 3-5 / 6+ (share of crouched shots): 0.180 / 0.358 / 0.461  (pros 0.125 / 0.331 / 0.473)
+    median burst length 5.0 shots (pros 2)
+    pauses with movement 0.967 of 3859 (pros 0.587)
+    duels with nobody dead 0.000 (pros 0.126)
+    median first hit to death 0.375 s over 10678 deaths (pros 0.17)
+
+5. PEEKER START (A at top speed, B still, c=0.5; pro holders win 0.584 / 0.672 / 0.761 by another definition)
+  rifle mirror @300: value to the holder +0.0557
+  rifle mirror @900: value to the holder +0.0419
+  rifle mirror @2000: value to the holder +0.0277
+
+6. SOLVE SECONDS
+  rifle v rifle @300 c=0: 54.4 s
+  rifle v rifle @300 c=0.5: 54.4 s
+  rifle v rifle @900 c=0: 130.8 s
+  rifle v rifle @900 c=0.5: 117.4 s
+  rifle v rifle @2000 c=0: 150.7 s
+  rifle v rifle @2000 c=0.5: 154.4 s
+  rifle v pistol @300 c=0: 86.8 s
+  rifle v pistol @300 c=0.5: 96.9 s
+  rifle v pistol @900 c=0: 132.8 s
+  rifle v pistol @900 c=0.5: 173.9 s
+  pistol v pistol @300 c=0: 78.8 s
+  pistol v pistol @300 c=0.5: 78.5 s
+  pistol v pistol @900 c=0: 133.0 s
+  pistol v pistol @900 c=0.5: 135.9 s
+  rifle v sniper @900 c=0: 79.0 s
+  rifle v sniper @900 c=0.5: 99.1 s
+  rifle v sniper @2000 c=0: 88.0 s
+  rifle v sniper @2000 c=0.5: 144.9 s
+
+DIAG simplex retries 15 unresolved 3 vi cap hits 0
+DIAG cells:
+  rifle v rifle @300 c=0: vi 0 v 0 @0 c=0: sweeps 16, extrapolations 0, final change 5.00e-7, last r 0.309539, bound 2.24e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @300 c=0: vi 0 v 0 @0 c=0: sweeps 16, extrapolations 0, final change 5.72e-7, last r 0.305309, bound 2.51e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @300 c=0.5: vi 0 v 0 @0 c=0.5: sweeps 16, extrapolations 0, final change 5.02e-7, last r 0.290020, bound 2.05e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @300 c=0.5: vi 0 v 0 @0 c=0.5: sweeps 16, extrapolations 0, final change 4.34e-7, last r 0.291600, bound 1.79e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 25, extrapolations 0, final change 6.23e-7, last r 0.453875, bound 5.17e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 26, extrapolations 0, final change 5.84e-7, last r 0.467528, bound 5.13e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 22, extrapolations 0, final change 9.44e-7, last r 0.468110, bound 8.30e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 22, extrapolations 0, final change 9.14e-7, last r 0.459171, bound 7.76e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 23, extrapolations 0, final change 5.05e-7, last r 0.466112, bound 4.41e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 27, extrapolations 0, final change 8.04e-7, last r 0.497251, bound 7.96e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 25, extrapolations 0, final change 6.23e-7, last r 0.453875, bound 5.17e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0: vi 0 v 0 @1 c=0: sweeps 26, extrapolations 0, final change 5.84e-7, last r 0.467528, bound 5.13e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: simplex 6x8 duality gap 1.25e-8
+  rifle v rifle @900 c=0.5: simplex 6x8 duality gap 2.17e-8
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 25, extrapolations 0, final change 5.36e-7, last r 0.426025, bound 3.98e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 25, extrapolations 0, final change 6.44e-7, last r 0.440022, bound 5.06e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 23, extrapolations 0, final change 8.56e-7, last r 0.516716, bound 9.15e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 20, extrapolations 0, final change 4.52e-7, last r 0.313941, bound 2.07e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 24, extrapolations 0, final change 4.64e-7, last r 0.394876, bound 3.03e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 24, extrapolations 0, final change 8.41e-7, last r 0.429220, bound 6.32e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 24, extrapolations 0, final change 8.82e-7, last r 0.429512, bound 6.64e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 25, extrapolations 0, final change 9.65e-7, last r 0.448866, bound 7.86e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 25, extrapolations 0, final change 5.36e-7, last r 0.426025, bound 3.98e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @900 c=0.5: vi 0 v 0 @1 c=0.5: sweeps 25, extrapolations 0, final change 6.44e-7, last r 0.440022, bound 5.06e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v rifle @2000 c=0: vi 0 v 0 @2 c=0: sweeps 140, extrapolations 5, final change 8.17e-11, last r 0.620255, bound 1.33e-10, r_slow 0.999999, slow bound 6.84e-5
+  rifle v rifle @2000 c=0: vi 0 v 0 @2 c=0: sweeps 141, extrapolations 5, final change 8.06e-11, last r 0.607784, bound 1.25e-10, r_slow 0.999999, slow bound 6.74e-5
+  rifle v rifle @2000 c=0.5: vi 0 v 0 @2 c=0.5: sweeps 45, extrapolations 1, final change 8.60e-7, last r 0.623382, bound 1.42e-6, r_slow 0.946767, slow bound 1.53e-5
+  rifle v rifle @2000 c=0.5: vi 0 v 0 @2 c=0.5: sweeps 43, extrapolations 1, final change 9.93e-7, last r 0.593381, bound 1.45e-6, r_slow 0.946776, slow bound 1.77e-5
+  rifle v pistol @300 c=0: vi 0 v 1 @0 c=0: sweeps 29, extrapolations 0, final change 6.70e-7, last r 0.627291, bound 1.13e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @300 c=0: vi 0 v 1 @0 c=0: sweeps 29, extrapolations 0, final change 9.46e-7, last r 0.550530, bound 1.16e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @300 c=0.5: simplex 8x8 duality gap 1.31e-2
+  rifle v pistol @300 c=0.5: vi 0 v 1 @0 c=0.5: sweeps 32, extrapolations 0, final change 8.48e-7, last r 0.656327, bound 1.62e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @300 c=0.5: vi 0 v 1 @0 c=0.5: sweeps 35, extrapolations 0, final change 4.97e-7, last r 0.530719, bound 5.63e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @900 c=0: vi 0 v 1 @1 c=0: sweeps 33, extrapolations 0, final change 7.85e-7, last r 0.633066, bound 1.35e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @900 c=0: vi 0 v 1 @1 c=0: sweeps 38, extrapolations 0, final change 8.27e-7, last r 0.572972, bound 1.11e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @900 c=0.5: vi 0 v 1 @1 c=0.5: sweeps 44, extrapolations 0, final change 8.38e-7, last r 0.781396, bound 2.99e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v pistol @900 c=0.5: vi 0 v 1 @1 c=0.5: sweeps 50, extrapolations 0, final change 8.96e-7, last r 0.784876, bound 3.27e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @300 c=0: vi 1 v 1 @0 c=0: sweeps 30, extrapolations 0, final change 7.52e-7, last r 0.621721, bound 1.24e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @300 c=0: vi 1 v 1 @0 c=0: sweeps 30, extrapolations 0, final change 7.52e-7, last r 0.621721, bound 1.24e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @300 c=0.5: vi 1 v 1 @0 c=0.5: sweeps 30, extrapolations 0, final change 7.52e-7, last r 0.621721, bound 1.24e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @300 c=0.5: vi 1 v 1 @0 c=0.5: sweeps 30, extrapolations 0, final change 7.71e-7, last r 0.621016, bound 1.26e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @900 c=0: vi 1 v 1 @1 c=0: sweeps 43, extrapolations 0, final change 9.48e-7, last r 0.729584, bound 2.56e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @900 c=0: vi 1 v 1 @1 c=0: sweeps 43, extrapolations 0, final change 8.97e-7, last r 0.726227, bound 2.38e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @900 c=0.5: vi 1 v 1 @1 c=0.5: sweeps 47, extrapolations 0, final change 7.51e-7, last r 0.737059, bound 2.10e-6, r_slow 0.000000, slow bound 0.00e0
+  pistol v pistol @900 c=0.5: vi 1 v 1 @1 c=0.5: sweeps 47, extrapolations 0, final change 7.70e-7, last r 0.743478, bound 2.23e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @900 c=0: vi 0 v 2 @1 c=0: sweeps 23, extrapolations 0, final change 7.39e-7, last r 0.500841, bound 7.42e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @900 c=0: vi 0 v 2 @1 c=0: sweeps 26, extrapolations 0, final change 5.89e-7, last r 0.534407, bound 6.76e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @900 c=0.5: vi 0 v 2 @1 c=0.5: sweeps 26, extrapolations 0, final change 5.31e-7, last r 0.531752, bound 6.03e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @900 c=0.5: vi 0 v 2 @1 c=0.5: sweeps 38, extrapolations 1, final change 8.49e-7, last r 0.569238, bound 1.12e-6, r_slow 0.959228, slow bound 2.00e-5
+  rifle v sniper @2000 c=0: vi 0 v 2 @2 c=0: sweeps 24, extrapolations 0, final change 9.15e-7, last r 0.530991, bound 1.04e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @2000 c=0: vi 0 v 2 @2 c=0: sweeps 26, extrapolations 0, final change 5.00e-7, last r 0.499856, bound 5.00e-7, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @2000 c=0.5: vi 0 v 2 @2 c=0.5: sweeps 27, extrapolations 0, final change 9.82e-7, last r 0.523014, bound 1.08e-6, r_slow 0.000000, slow bound 0.00e0
+  rifle v sniper @2000 c=0.5: vi 0 v 2 @2 c=0.5: sweeps 41, extrapolations 0, final change 6.09e-7, last r 0.507291, bound 6.27e-7, r_slow 0.000000, slow bound 0.00e0
+
+PASS LINES (reported, nothing tuned)
+  E1 max exploitability 0.00001 (<= 0.02, and every best-response check converged): true
+  E2 every arena mean >= -0.01: true
+  E3 max |mirror value| 0.00000 (<= 0.005): true
+  E4:
+  v crouch-spray: arena +0.2151 model +0.2252 diff +0.0101 (need <= 0.015); arena with health re-binned +0.2319 diff +0.0067
+  v strafe-burst: arena +0.0522 model +0.0488 diff +0.0034 (need <= 0.015); arena with health re-binned +0.0453 diff +0.0035
+
