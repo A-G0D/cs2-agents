@@ -198,6 +198,32 @@ rifle n_train=30215 n_test=33975 reversed=3918 logloss T5b 0.5400 | T5 features 
    intercept=4.999(se 0.166) log_dist=-0.754(se 0.024) shooter_speed/250=-2.710(se 0.098) target_cross/250=-1.230(se 0.062) shooter_crouched=0.344(se 0.030) target_crouched=-0.105(se 0.035) burst_idx_cap10=-0.100(se 0.005) scoped=1.187(se 1.502) target_reversed=0.002(se 0.065) target_accel=0.009(se 0.058)
 pistol n_train=8380 n_test=8684 reversed=1907 logloss T5b 0.5479 | T5 features same rows 0.5485 | T5 as stored 0.548 | base 0.5705
    intercept=3.806(se 0.314) log_dist=-0.640(se 0.045) shooter_speed/250=-0.904(se 0.100) target_cross/250=-0.509(se 0.105) shooter_crouched=0.173(se 0.070) target_crouched=-0.406(se 0.077) burst_idx_cap10=-0.050(se 0.014) scoped=0.000(se 1000.000) target_reversed=0.183(se 0.099) target_accel=-0.361(se 0.109)
+T5c: T5 with burst index as bins (1-2 reference); held-out log loss beside T5
+rifle  n_train=30215 n_test=33975 logloss T5c 0.5403 | T5 0.5401 | base 0.5813
+   intercept=4.728(se 0.164) log_dist=-0.743(se 0.024) shooter_speed/250=-2.612(se 0.099) target_cross/250=-1.213(se 0.062) shooter_crouched=0.315(se 0.030) target_crouched=-0.112(se 0.035) burst_3-5=-0.131(se 0.033) burst_6-10=-0.548(se 0.040) burst_11+=-0.879(se 0.063) scoped=1.116(se 1.432)
+pistol n_train=8380 n_test=8684 logloss T5c 0.5485 | T5 0.5485 | base 0.5705
+   intercept=3.571(se 0.305) log_dist=-0.629(se 0.045) shooter_speed/250=-0.911(se 0.100) target_cross/250=-0.505(se 0.105) shooter_crouched=0.178(se 0.070) target_crouched=-0.362(se 0.075) burst_3-5=-0.136(se 0.068) burst_6-10=-0.266(se 0.110) burst_11+=-0.453(se 0.255) scoped=0.000(se 1000.000)
+sniper n_train=1595 n_test=1716 logloss T5c 0.6692 | T5 0.6692 | base 0.6912
+   intercept=4.704(se 0.677) log_dist=-0.617(se 0.095) shooter_speed/250=-4.498(se 0.871) target_cross/250=-0.690(se 0.170) shooter_crouched=0.377(se 0.154) target_crouched=0.007(se 0.157) burst_3-5=0.000(se 1000.000) burst_6-10=0.000(se 1000.000) burst_11+=0.000(se 1000.000) scoped=-2.696(se 1.027)
+smg    n_train=2392 n_test=2992 logloss T5c 0.5538 | T5 0.5541 | base 0.5925
+   intercept=5.703(se 0.597) log_dist=-0.924(se 0.090) shooter_speed/250=-1.263(se 0.181) target_cross/250=-0.861(se 0.228) shooter_crouched=0.036(se 0.153) target_crouched=-0.199(se 0.130) burst_3-5=0.094(se 0.119) burst_6-10=-0.097(se 0.132) burst_11+=-0.887(se 0.184) scoped=0.000(se 1000.000)
+K1c head share of hits by class x distance x burst bin (hits n; * n < 200 uses the class x bin pool, shown as ->)
+rifle  pooled 1-2:0.270 n=7240 3-5:0.158 n=6703 6-10:0.159 n=2735 11+:0.107 n=700
+rifle  0-500     1-2:0.320 n=1582 3-5:0.212 n=1756 6-10:0.201 n=773 11+:0.144 n=222
+rifle  500-1500  1-2:0.259 n=5062 3-5:0.140 n=4624 6-10:0.143 n=1849 11+:0.090 n=434
+rifle  1500+     1-2:0.221 n=596 3-5:0.121 n=323 6-10:0.142 n=113*->0.159 11+:0.091 n=44*->0.107
+pistol pooled 1-2:0.383 n=3134 3-5:0.285 n=867 6-10:0.188 n=266 11+:0.233 n=30
+pistol 0-500     1-2:0.425 n=796 3-5:0.328 n=393 6-10:0.194 n=139*->0.188 11+:0.286 n=14*->0.233
+pistol 500-1500  1-2:0.375 n=2057 3-5:0.251 n=466 6-10:0.183 n=126*->0.188 11+:0.188 n=16*->0.233
+pistol 1500+     1-2:0.320 n=281 3-5:0.125 n=8*->0.285 6-10:0.000 n=1*->0.188 11+:  -   n=0*->0.233
+sniper pooled 1-2:0.133 n=1565 3-5:  -   n=0 6-10:  -   n=0 11+:  -   n=0
+sniper 0-500     1-2:0.097 n=144*->0.133 3-5:  -   n=0*->  -   6-10:  -   n=0*->  -   11+:  -   n=0*->  -  
+sniper 500-1500  1-2:0.127 n=963 3-5:  -   n=0*->  -   6-10:  -   n=0*->  -   11+:  -   n=0*->  -  
+sniper 1500+     1-2:0.157 n=458 3-5:  -   n=0*->  -   6-10:  -   n=0*->  -   11+:  -   n=0*->  -  
+smg    pooled 1-2:0.268 n=504 3-5:0.219 n=530 6-10:0.216 n=329 11+:0.188 n=128
+smg    0-500     1-2:0.287 n=230 3-5:0.241 n=274 6-10:0.208 n=178*->0.216 11+:0.259 n=58*->0.188
+smg    500-1500  1-2:0.248 n=266 3-5:0.198 n=252 6-10:0.225 n=151*->0.216 11+:0.129 n=70*->0.188
+smg    1500+     1-2:0.375 n=8*->0.268 3-5:0.000 n=4*->0.219 6-10:  -   n=0*->0.216 11+:  -   n=0*->0.188
 K5 rifle 500-1500, repeated bursts on one target in one sighting. OBSERVATIONAL: players choose to move or stay knowing the fight, so moved-vs-stayed is not the effect of moving. Gaps need unbroken sight (sampled 1/8 s), a live target and no reload; a gap is the time from the last shot of one burst to the first shot of the next (>= 0.25 s by the burst rule).
 a) gaps n=1767 median burst 2.0 shots, gap 0.438 s, peak speed 147; moved 0.587 n=1767  crouched throughout 0.042 n=1767 
 b) moved  n=1038 next first shot hit 0.199 n=1038  hits taken/s 0.140 (139 hits in 994 s)
@@ -209,6 +235,12 @@ c) 0.5-1    stayed n=106* next first shot hit 0.170 n=106*  hits taken/s 0.477 (
 c) 1+       moved  n=332 next first shot hit 0.220 n=332  hits taken/s 0.081 (51 hits in 630 s)
 c) 1+       stayed n=19* next first shot hit 0.105 n=19*  hits taken/s 0.061 (2 hits in 33 s)
 
+M1/K1d/M2/M3 (full numbers in shots.json tables)
+M3 1-2: n=4008 target_died=0.090 shooter_died=0.280 sight_broken=0.121 left_cone_sight_kept=0.087 reloading_or_clip_empty=0.026 kept_cone_and_sight_stopped=0.396
+M3 3-5: n=3124 target_died=0.082 shooter_died=0.328 sight_broken=0.122 left_cone_sight_kept=0.118 reloading_or_clip_empty=0.026 kept_cone_and_sight_stopped=0.324
+M3 6+: n=2856 target_died=0.069 shooter_died=0.241 sight_broken=0.168 left_cone_sight_kept=0.181 reloading_or_clip_empty=0.072 kept_cone_and_sight_stopped=0.270
+M3 all: n=9988 target_died=0.081 shooter_died=0.284 sight_broken=0.135 left_cone_sight_kept=0.124 reloading_or_clip_empty=0.039 kept_cone_and_sight_stopped=0.337
+
 CONFOUNDS
 - Target = enemy within 10 deg of yaw (2D bearing, pitch ignored) with grid LOS; hit chance is conditional on aim already near an enemy in sight, so wild misses sit in no-target (T10).
 - Grid is built from where players stood: thin or unvisited cells read as no-LOS unless learned as see-through (crossed by hit segments); endpoints must be walkable. V3 measures this.
@@ -217,4 +249,4 @@ CONFOUNDS
 - Hit = player_hurt on the chosen target by the shooter on the same tick (+-2). Wall-bangs count; a hit on someone else in the cone is a miss.
 - Selection: fights/shots are those in pro rounds on one map; shooters choose when to fire; no tracking of crosshair placement beyond 10 deg.
 - T7 peeker rule is by speed at sight onset; sight onsets use a 4-tick sample and a grid that can flicker.
-run seconds 201
+run seconds 179

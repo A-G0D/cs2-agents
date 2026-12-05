@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counterslap</title>
+<meta name="description" content="Fight a bot built from pro matches.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Arena"></canvas>
+
+<div id="hud" hidden>
+  <div class="top"><div class="rnd" id="rnd">Round 1</div><div class="score" aria-live="off"><span class="who">You</span><b id="sp">0</b><i></i><b id="sb">0</b><span class="who">Bot</span></div><div class="phase" id="phase">Freeze</div></div>
+  <div class="vital left"><div class="num"><b id="hp">100</b><span>Health</span></div><div class="track"><div id="hpbar"></div></div></div>
+  <div class="vital right"><div class="num"><span id="rl">Ready</span><b id="ammo">30</b></div><div class="track"><div id="ambar"></div></div></div>
+</div>
+
+<main id="intro" class="overlay">
+  <section class="card" aria-labelledby="name">
+    <h1 id="name">Counterslap</h1>
+    <p class="lede">Fight a bot built from pro matches.</p>
+    <p class="keys">WASD move · mouse aim · click fire · Shift quiet walk · C crouch · R reload</p>
+    <button id="go" class="primary" type="button" disabled>Loading</button>
+    <p class="note" id="note">Loading the fight model</p>
+  </section>
+</main>
+
+<footer>Fight model fitted to CounterStrike-Dataset by ArnieRamesh, CC BY-NC 4.0. Non-commercial.</footer>
+<script src="stub.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

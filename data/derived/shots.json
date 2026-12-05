@@ -5908,6 +5908,646 @@
     "base_logloss": 0.5704929336306895
    }
   },
+  "T5c": {
+   "rifle": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "shooter_speed/250",
+     "target_cross/250",
+     "shooter_crouched",
+     "target_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+",
+     "scoped"
+    ],
+    "n_train": 30215,
+    "n_test": 33975,
+    "t5_test_logloss": 0.5400522384716623,
+    "coef": [
+     4.7276964390840055,
+     -0.7425323238462537,
+     -2.6118507735050875,
+     -1.2126897970517778,
+     0.31458755041327,
+     -0.11165168936579824,
+     -0.13147232170090883,
+     -0.5482100138084529,
+     -0.878906706484208,
+     1.1164215045914099
+    ],
+    "se": [
+     0.1643651446733698,
+     0.023870672793039893,
+     0.09930879221746299,
+     0.06160600635614366,
+     0.030324640620547346,
+     0.03452544577598347,
+     0.03279932310127958,
+     0.040483214041704435,
+     0.06317898343561025,
+     1.432190845754458
+    ],
+    "test_logloss": 0.5403220970823642,
+    "base_logloss": 0.5812804646416332
+   },
+   "pistol": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "shooter_speed/250",
+     "target_cross/250",
+     "shooter_crouched",
+     "target_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+",
+     "scoped"
+    ],
+    "n_train": 8380,
+    "n_test": 8684,
+    "t5_test_logloss": 0.5484789279222186,
+    "coef": [
+     3.5713169463972103,
+     -0.6293452872437325,
+     -0.9113337686246693,
+     -0.5051562646949935,
+     0.17801096080630577,
+     -0.3618469828875177,
+     -0.13555994035270547,
+     -0.2659549482706312,
+     -0.45260317451205107,
+     0.0
+    ],
+    "se": [
+     0.3052935668991811,
+     0.04472098918132351,
+     0.10043755079182028,
+     0.10527930837094605,
+     0.07015396679624737,
+     0.07499733859346941,
+     0.06790017857009743,
+     0.10986156890609364,
+     0.25534621555353276,
+     1000.0
+    ],
+    "test_logloss": 0.5485484275040106,
+    "base_logloss": 0.5704929336306895
+   },
+   "sniper": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "shooter_speed/250",
+     "target_cross/250",
+     "shooter_crouched",
+     "target_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+",
+     "scoped"
+    ],
+    "n_train": 1595,
+    "n_test": 1716,
+    "t5_test_logloss": 0.6692319207852258,
+    "coef": [
+     4.703878384574395,
+     -0.6171140817600402,
+     -4.498357041569069,
+     -0.689976132291448,
+     0.3774839608555312,
+     0.0070310606567467165,
+     0.0,
+     0.0,
+     0.0,
+     -2.6958339519465087
+    ],
+    "se": [
+     0.6772896734723638,
+     0.09480966482086312,
+     0.87148126518141,
+     0.16981922504400743,
+     0.15351954224863693,
+     0.1570296023473757,
+     1000.0,
+     1000.0,
+     1000.0,
+     1.026677619111616
+    ],
+    "test_logloss": 0.669231919538474,
+    "base_logloss": 0.6912007331411669
+   },
+   "smg": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "shooter_speed/250",
+     "target_cross/250",
+     "shooter_crouched",
+     "target_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+",
+     "scoped"
+    ],
+    "n_train": 2392,
+    "n_test": 2992,
+    "t5_test_logloss": 0.5541129891229567,
+    "coef": [
+     5.703370592138565,
+     -0.9238188978771034,
+     -1.26273033934944,
+     -0.8606526961914707,
+     0.03577800308071891,
+     -0.19932794666258238,
+     0.09381906091953039,
+     -0.09711710561996115,
+     -0.8873030055578591,
+     0.0
+    ],
+    "se": [
+     0.5965756412426638,
+     0.09013584108131542,
+     0.18076767464970545,
+     0.22814629883906282,
+     0.15315801639990662,
+     0.12980436897778866,
+     0.11938507273705824,
+     0.1316519206775862,
+     0.18373207936264965,
+     1000.0
+    ],
+    "test_logloss": 0.5538499372577659,
+    "base_logloss": 0.5924749235575234
+   }
+  },
+  "K1c": {
+   "rifle": {
+    "pooled": {
+     "1-2": {
+      "n": 7240,
+      "sparse": false,
+      "p": 0.2696132596685083
+     },
+     "3-5": {
+      "n": 6703,
+      "sparse": false,
+      "p": 0.15798896016708935
+     },
+     "6-10": {
+      "n": 2735,
+      "sparse": false,
+      "p": 0.1590493601462523
+     },
+     "11+": {
+      "n": 700,
+      "sparse": false,
+      "p": 0.10714285714285714
+     }
+    },
+    "cells": {
+     "0-500": {
+      "1-2": {
+       "n": 1582,
+       "sparse": false,
+       "p": 0.320480404551201,
+       "used": 0.320480404551201,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 1756,
+       "sparse": false,
+       "p": 0.21241457858769933,
+       "used": 0.21241457858769933,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 773,
+       "sparse": false,
+       "p": 0.20051746442432083,
+       "used": 0.20051746442432083,
+       "fallback": false
+      },
+      "11+": {
+       "n": 222,
+       "sparse": false,
+       "p": 0.14414414414414414,
+       "used": 0.14414414414414414,
+       "fallback": false
+      }
+     },
+     "500-1500": {
+      "1-2": {
+       "n": 5062,
+       "sparse": false,
+       "p": 0.2593836428289214,
+       "used": 0.2593836428289214,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 4624,
+       "sparse": false,
+       "p": 0.13992214532871972,
+       "used": 0.13992214532871972,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 1849,
+       "sparse": false,
+       "p": 0.1427798810167658,
+       "used": 0.1427798810167658,
+       "fallback": false
+      },
+      "11+": {
+       "n": 434,
+       "sparse": false,
+       "p": 0.08986175115207373,
+       "used": 0.08986175115207373,
+       "fallback": false
+      }
+     },
+     "1500+": {
+      "1-2": {
+       "n": 596,
+       "sparse": false,
+       "p": 0.2214765100671141,
+       "used": 0.2214765100671141,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 323,
+       "sparse": false,
+       "p": 0.12074303405572756,
+       "used": 0.12074303405572756,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 113,
+       "sparse": false,
+       "p": 0.1415929203539823,
+       "used": 0.1590493601462523,
+       "fallback": true
+      },
+      "11+": {
+       "n": 44,
+       "sparse": false,
+       "p": 0.09090909090909091,
+       "used": 0.10714285714285714,
+       "fallback": true
+      }
+     }
+    }
+   },
+   "pistol": {
+    "pooled": {
+     "1-2": {
+      "n": 3134,
+      "sparse": false,
+      "p": 0.38257817485641354
+     },
+     "3-5": {
+      "n": 867,
+      "sparse": false,
+      "p": 0.2848904267589389
+     },
+     "6-10": {
+      "n": 266,
+      "sparse": false,
+      "p": 0.18796992481203006
+     },
+     "11+": {
+      "n": 30,
+      "sparse": false,
+      "p": 0.23333333333333334
+     }
+    },
+    "cells": {
+     "0-500": {
+      "1-2": {
+       "n": 796,
+       "sparse": false,
+       "p": 0.42462311557788945,
+       "used": 0.42462311557788945,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 393,
+       "sparse": false,
+       "p": 0.3282442748091603,
+       "used": 0.3282442748091603,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 139,
+       "sparse": false,
+       "p": 0.19424460431654678,
+       "used": 0.18796992481203006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 14,
+       "sparse": true,
+       "p": 0.2857142857142857,
+       "used": 0.23333333333333334,
+       "fallback": true
+      }
+     },
+     "500-1500": {
+      "1-2": {
+       "n": 2057,
+       "sparse": false,
+       "p": 0.37481769567331064,
+       "used": 0.37481769567331064,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 466,
+       "sparse": false,
+       "p": 0.2510729613733906,
+       "used": 0.2510729613733906,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 126,
+       "sparse": false,
+       "p": 0.18253968253968253,
+       "used": 0.18796992481203006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 16,
+       "sparse": true,
+       "p": 0.1875,
+       "used": 0.23333333333333334,
+       "fallback": true
+      }
+     },
+     "1500+": {
+      "1-2": {
+       "n": 281,
+       "sparse": false,
+       "p": 0.3202846975088968,
+       "used": 0.3202846975088968,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 8,
+       "sparse": true,
+       "p": 0.125,
+       "used": 0.2848904267589389,
+       "fallback": true
+      },
+      "6-10": {
+       "n": 1,
+       "sparse": true,
+       "p": 0.0,
+       "used": 0.18796992481203006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": 0.23333333333333334,
+       "fallback": true
+      }
+     }
+    }
+   },
+   "sniper": {
+    "pooled": {
+     "1-2": {
+      "n": 1565,
+      "sparse": false,
+      "p": 0.1329073482428115
+     },
+     "3-5": {
+      "n": 0,
+      "sparse": true,
+      "p": null
+     },
+     "6-10": {
+      "n": 0,
+      "sparse": true,
+      "p": null
+     },
+     "11+": {
+      "n": 0,
+      "sparse": true,
+      "p": null
+     }
+    },
+    "cells": {
+     "0-500": {
+      "1-2": {
+       "n": 144,
+       "sparse": false,
+       "p": 0.09722222222222222,
+       "used": 0.1329073482428115,
+       "fallback": true
+      },
+      "3-5": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "6-10": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "11+": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      }
+     },
+     "500-1500": {
+      "1-2": {
+       "n": 963,
+       "sparse": false,
+       "p": 0.12668743509865005,
+       "used": 0.12668743509865005,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "6-10": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "11+": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      }
+     },
+     "1500+": {
+      "1-2": {
+       "n": 458,
+       "sparse": false,
+       "p": 0.1572052401746725,
+       "used": 0.1572052401746725,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "6-10": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      },
+      "11+": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": null,
+       "fallback": true
+      }
+     }
+    }
+   },
+   "smg": {
+    "pooled": {
+     "1-2": {
+      "n": 504,
+      "sparse": false,
+      "p": 0.26785714285714285
+     },
+     "3-5": {
+      "n": 530,
+      "sparse": false,
+      "p": 0.2188679245283019
+     },
+     "6-10": {
+      "n": 329,
+      "sparse": false,
+      "p": 0.21580547112462006
+     },
+     "11+": {
+      "n": 128,
+      "sparse": false,
+      "p": 0.1875
+     }
+    },
+    "cells": {
+     "0-500": {
+      "1-2": {
+       "n": 230,
+       "sparse": false,
+       "p": 0.28695652173913044,
+       "used": 0.28695652173913044,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 274,
+       "sparse": false,
+       "p": 0.24087591240875914,
+       "used": 0.24087591240875914,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 178,
+       "sparse": false,
+       "p": 0.20786516853932585,
+       "used": 0.21580547112462006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 58,
+       "sparse": false,
+       "p": 0.25862068965517243,
+       "used": 0.1875,
+       "fallback": true
+      }
+     },
+     "500-1500": {
+      "1-2": {
+       "n": 266,
+       "sparse": false,
+       "p": 0.24812030075187969,
+       "used": 0.24812030075187969,
+       "fallback": false
+      },
+      "3-5": {
+       "n": 252,
+       "sparse": false,
+       "p": 0.1984126984126984,
+       "used": 0.1984126984126984,
+       "fallback": false
+      },
+      "6-10": {
+       "n": 151,
+       "sparse": false,
+       "p": 0.2251655629139073,
+       "used": 0.21580547112462006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 70,
+       "sparse": false,
+       "p": 0.12857142857142856,
+       "used": 0.1875,
+       "fallback": true
+      }
+     },
+     "1500+": {
+      "1-2": {
+       "n": 8,
+       "sparse": true,
+       "p": 0.375,
+       "used": 0.26785714285714285,
+       "fallback": true
+      },
+      "3-5": {
+       "n": 4,
+       "sparse": true,
+       "p": 0.0,
+       "used": 0.2188679245283019,
+       "fallback": true
+      },
+      "6-10": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": 0.21580547112462006,
+       "fallback": true
+      },
+      "11+": {
+       "n": 0,
+       "sparse": true,
+       "p": null,
+       "used": 0.1875,
+       "fallback": true
+      }
+     }
+    }
+   }
+  },
   "K5": {
    "note": "OBSERVATIONAL: players choose to move or stay knowing the fight, so moved-vs-stayed is not the effect of moving. Gaps need unbroken sight (sampled 1/8 s), a live target and no reload; a gap is the time from the last shot of one burst to the first shot of the next (>= 0.25 s by the burst rule).",
    "a": {
@@ -6056,6 +6696,684 @@
        "rate": 0.061449831973115696
       }
      }
+    }
+   }
+  },
+  "M1": {
+   "all_distances": {
+    "cross_0-40": {
+     "head_of_hits": {
+      "n": 6774,
+      "k": 1491,
+      "p": 0.2201062887511072,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 19466,
+      "k": 1491,
+      "p": 0.0765950888729066,
+      "sparse": false
+     }
+    },
+    "cross_40-130": {
+     "head_of_hits": {
+      "n": 4703,
+      "k": 822,
+      "p": 0.17478205400807995,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 15496,
+      "k": 822,
+      "p": 0.05304594734124935,
+      "sparse": false
+     }
+    },
+    "cross_130+": {
+     "head_of_hits": {
+      "n": 1181,
+      "k": 235,
+      "p": 0.19898391193903472,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 6495,
+      "k": 235,
+      "p": 0.036181678214010776,
+      "sparse": false
+     }
+    },
+    "target_crouched_no": {
+     "head_of_hits": {
+      "n": 9749,
+      "k": 1764,
+      "p": 0.18094163503949123,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 32415,
+      "k": 1764,
+      "p": 0.05441925034706155,
+      "sparse": false
+     }
+    },
+    "target_crouched_yes": {
+     "head_of_hits": {
+      "n": 2909,
+      "k": 784,
+      "p": 0.2695084221381918,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 9042,
+      "k": 784,
+      "p": 0.08670648086706481,
+      "sparse": false
+     }
+    }
+   },
+   "500-1500": {
+    "cross_0-40": {
+     "head_of_hits": {
+      "n": 4873,
+      "k": 989,
+      "p": 0.20295505848553252,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 14335,
+      "k": 989,
+      "p": 0.0689919776770143,
+      "sparse": false
+     }
+    },
+    "cross_40-130": {
+     "head_of_hits": {
+      "n": 3398,
+      "k": 546,
+      "p": 0.16068275456150677,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 11293,
+      "k": 546,
+      "p": 0.04834853449039228,
+      "sparse": false
+     }
+    },
+    "cross_130+": {
+     "head_of_hits": {
+      "n": 875,
+      "k": 162,
+      "p": 0.18514285714285714,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 4678,
+      "k": 162,
+      "p": 0.03463018383924754,
+      "sparse": false
+     }
+    },
+    "target_crouched_no": {
+     "head_of_hits": {
+      "n": 6956,
+      "k": 1149,
+      "p": 0.1651811385853939,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 23438,
+      "k": 1149,
+      "p": 0.04902295417697756,
+      "sparse": false
+     }
+    },
+    "target_crouched_yes": {
+     "head_of_hits": {
+      "n": 2190,
+      "k": 548,
+      "p": 0.2502283105022831,
+      "sparse": false
+     },
+     "head_hit_per_shot": {
+      "n": 6868,
+      "k": 548,
+      "p": 0.07979033197437391,
+      "sparse": false
+     }
+    }
+   }
+  },
+  "K1d": {
+   "rifle": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "target_cross/250",
+     "target_crouched",
+     "shooter_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+"
+    ],
+    "n_train": 8275,
+    "n_test": 9103,
+    "coef": [
+     1.1216090063421362,
+     -0.3219585517659352,
+     -0.3017666768486169,
+     0.7426149075777673,
+     -0.33990916654813874,
+     -0.7447898315447389,
+     -0.7580646024508678,
+     -1.3216915778810605
+    ],
+    "se": [
+     0.3014868986764842,
+     0.04554011024991524,
+     0.13957831129122136,
+     0.06928903725472148,
+     0.0673698774364303,
+     0.06840353795087027,
+     0.0898958519817086,
+     0.18211216257276094
+    ],
+    "test_logloss": 0.4857367862792168,
+    "k1c_lookup_test_logloss": 0.49427293388592275,
+    "base_logloss": 0.5084151340575125
+   },
+   "pistol": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "target_cross/250",
+     "target_crouched",
+     "shooter_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+"
+    ],
+    "n_train": 2063,
+    "n_test": 2234,
+    "coef": [
+     1.9126881554099786,
+     -0.35961863489625745,
+     -0.013070753792049543,
+     0.5362894353237481,
+     -0.003137342080246844,
+     -0.7561804114943167,
+     -1.4722528195430784,
+     -0.8895245208978516
+    ],
+    "se": [
+     0.5147591830130511,
+     0.07797564075343796,
+     0.19308684588026478,
+     0.13654689318043517,
+     0.1224641508115698,
+     0.12947468004199358,
+     0.24699098923566368,
+     0.5226839686078854
+    ],
+    "test_logloss": 0.6346614808992561,
+    "k1c_lookup_test_logloss": 0.6362802395888186,
+    "base_logloss": 0.6418237889457568
+   },
+   "sniper": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "target_cross/250",
+     "target_crouched",
+     "shooter_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+"
+    ],
+    "n_train": 768,
+    "n_test": 797,
+    "coef": [
+     -3.3313371653134904,
+     0.2597830498697035,
+     -1.2484313119404726,
+     0.9217377067968103,
+     -0.5366467531476294,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "se": [
+     1.3423256723528323,
+     0.18954247585883247,
+     0.39562360813124675,
+     0.250626852408041,
+     0.3210899807745179,
+     1000.0,
+     1000.0,
+     1000.0
+    ],
+    "test_logloss": 0.3618115002900813,
+    "k1c_lookup_test_logloss": 0.3685821087102924,
+    "base_logloss": 0.3705468163419814
+   },
+   "smg": {
+    "names": [
+     "intercept",
+     "log_dist",
+     "target_cross/250",
+     "target_crouched",
+     "shooter_crouched",
+     "burst_3-5",
+     "burst_6-10",
+     "burst_11+"
+    ],
+    "n_train": 655,
+    "n_test": 836,
+    "coef": [
+     3.5492356390768527,
+     -0.7372236076252445,
+     0.3226354653305611,
+     1.057465713673643,
+     -0.7875392884022259,
+     -0.6230383926449213,
+     -0.6142645976878471,
+     -0.878597541549704
+    ],
+    "se": [
+     1.0655169778344729,
+     0.17107385499447755,
+     0.47106387178199216,
+     0.2577183640400665,
+     0.3637994306239459,
+     0.23519850251611013,
+     0.26981695525524574,
+     0.4368421654635349
+    ],
+    "test_logloss": 0.5528066787894397,
+    "k1c_lookup_test_logloss": 0.5473365140542604,
+    "base_logloss": 0.547747615424164
+   }
+  },
+  "M2": {
+   "moved_sight_broken": {
+    "n": 7,
+    "next_first_shot_hit": {
+     "n": 7,
+     "k": 0,
+     "p": 0.0,
+     "sparse": true
+    },
+    "hits_taken_per_s": {
+     "n_gaps": 7,
+     "gap_seconds": 10.046875,
+     "hits": 1,
+     "rate": 0.09953343701399689
+    }
+   },
+   "moved_sight_kept": {
+    "n": 1031,
+    "next_first_shot_hit": {
+     "n": 1031,
+     "k": 207,
+     "p": 0.20077594568380214,
+     "sparse": false
+    },
+    "hits_taken_per_s": {
+     "n_gaps": 1031,
+     "gap_seconds": 984.3125,
+     "hits": 138,
+     "rate": 0.1401993777382691
+    }
+   },
+   "stayed_sight_broken": {
+    "n": 2,
+    "next_first_shot_hit": {
+     "n": 2,
+     "k": 0,
+     "p": 0.0,
+     "sparse": true
+    },
+    "hits_taken_per_s": {
+     "n_gaps": 2,
+     "gap_seconds": 0.875,
+     "hits": 0,
+     "rate": 0.0
+    }
+   },
+   "stayed_sight_kept": {
+    "n": 727,
+    "next_first_shot_hit": {
+     "n": 727,
+     "k": 152,
+     "p": 0.20907840440165062,
+     "sparse": false
+    },
+    "hits_taken_per_s": {
+     "n_gaps": 727,
+     "gap_seconds": 295.84375,
+     "hits": 189,
+     "rate": 0.6388507446920884
+    }
+   }
+  },
+  "M3": {
+   "1-2": {
+    "n": 4008,
+    "sparse": false,
+    "counts": {
+     "target_died": 359,
+     "shooter_died": 1122,
+     "sight_broken": 486,
+     "left_cone_sight_kept": 350,
+     "reloading_or_clip_empty": 104,
+     "kept_cone_and_sight_stopped": 1587
+    },
+    "shares": {
+     "target_died": 0.08957085828343313,
+     "shooter_died": 0.27994011976047906,
+     "sight_broken": 0.12125748502994012,
+     "left_cone_sight_kept": 0.08732534930139721,
+     "reloading_or_clip_empty": 0.02594810379241517,
+     "kept_cone_and_sight_stopped": 0.39595808383233533
+    },
+    "sight_broken_who_moved_more": {
+     "shooter": 209,
+     "target": 277
+    }
+   },
+   "3-5": {
+    "n": 3124,
+    "sparse": false,
+    "counts": {
+     "target_died": 256,
+     "shooter_died": 1026,
+     "sight_broken": 380,
+     "left_cone_sight_kept": 368,
+     "reloading_or_clip_empty": 81,
+     "kept_cone_and_sight_stopped": 1013
+    },
+    "shares": {
+     "target_died": 0.08194622279129321,
+     "shooter_died": 0.32842509603072984,
+     "sight_broken": 0.12163892445582586,
+     "left_cone_sight_kept": 0.117797695262484,
+     "reloading_or_clip_empty": 0.025928297055057618,
+     "kept_cone_and_sight_stopped": 0.32426376440460947
+    },
+    "sight_broken_who_moved_more": {
+     "shooter": 204,
+     "target": 176
+    }
+   },
+   "6+": {
+    "n": 2856,
+    "sparse": false,
+    "counts": {
+     "target_died": 197,
+     "shooter_died": 687,
+     "sight_broken": 479,
+     "left_cone_sight_kept": 517,
+     "reloading_or_clip_empty": 206,
+     "kept_cone_and_sight_stopped": 770
+    },
+    "shares": {
+     "target_died": 0.06897759103641457,
+     "shooter_died": 0.24054621848739496,
+     "sight_broken": 0.16771708683473388,
+     "left_cone_sight_kept": 0.18102240896358543,
+     "reloading_or_clip_empty": 0.07212885154061624,
+     "kept_cone_and_sight_stopped": 0.2696078431372549
+    },
+    "sight_broken_who_moved_more": {
+     "shooter": 287,
+     "target": 192
+    }
+   },
+   "all": {
+    "n": 9988,
+    "sparse": false,
+    "counts": {
+     "target_died": 812,
+     "shooter_died": 2835,
+     "sight_broken": 1345,
+     "left_cone_sight_kept": 1235,
+     "reloading_or_clip_empty": 391,
+     "kept_cone_and_sight_stopped": 3370
+    },
+    "shares": {
+     "target_died": 0.08129755706848218,
+     "shooter_died": 0.28384060873047656,
+     "sight_broken": 0.13466159391269522,
+     "left_cone_sight_kept": 0.1236483780536644,
+     "reloading_or_clip_empty": 0.03914697637164598,
+     "kept_cone_and_sight_stopped": 0.33740488586303563
+    },
+    "sight_broken_who_moved_more": {
+     "shooter": 700,
+     "target": 645
+    }
+   }
+  },
+  "M2b": {
+   "note": "shots = enemy gun shots whose main-rule target is the pausing player; hits = those shots that hit that player (S.hit); OBSERVATIONAL",
+   "all_pauses": {
+    "moved": {
+     "n_pauses": 1038,
+     "gap_seconds": 994.359375,
+     "shots_at_player": 1096,
+     "shots_per_s": 1.1022171938591117,
+     "hits": 154,
+     "hits_per_shot": {
+      "n": 1096,
+      "k": 154,
+      "p": 0.14051094890510948,
+      "sparse": false
+     },
+     "head_share_of_hits": {
+      "n": 154,
+      "k": 14,
+      "p": 0.09090909090909091,
+      "sparse": false
+     },
+     "no_shot_pauses": {
+      "n": 1038,
+      "k": 626,
+      "p": 0.603082851637765,
+      "sparse": false
+     }
+    },
+    "stayed": {
+     "n_pauses": 729,
+     "gap_seconds": 296.71875,
+     "shots_at_player": 846,
+     "shots_per_s": 2.851184834123223,
+     "hits": 200,
+     "hits_per_shot": {
+      "n": 846,
+      "k": 200,
+      "p": 0.2364066193853428,
+      "sparse": false
+     },
+     "head_share_of_hits": {
+      "n": 200,
+      "k": 27,
+      "p": 0.135,
+      "sparse": false
+     },
+     "no_shot_pauses": {
+      "n": 729,
+      "k": 363,
+      "p": 0.49794238683127573,
+      "sparse": false
+     }
+    }
+   },
+   "pre_fight_pauses": {
+    "moved": {
+     "n_pauses": 299,
+     "gap_seconds": 280.078125,
+     "shots_at_player": 529,
+     "shots_per_s": 1.8887587168758717,
+     "hits": 60,
+     "hits_per_shot": {
+      "n": 529,
+      "k": 60,
+      "p": 0.11342155009451796,
+      "sparse": false
+     },
+     "head_share_of_hits": {
+      "n": 60,
+      "k": 8,
+      "p": 0.13333333333333333,
+      "sparse": false
+     },
+     "no_shot_pauses": {
+      "n": 299,
+      "k": 113,
+      "p": 0.3779264214046823,
+      "sparse": false
+     }
+    },
+    "stayed": {
+     "n_pauses": 368,
+     "gap_seconds": 154.4375,
+     "shots_at_player": 678,
+     "shots_per_s": 4.390125455281263,
+     "hits": 156,
+     "hits_per_shot": {
+      "n": 678,
+      "k": 156,
+      "p": 0.23008849557522124,
+      "sparse": false
+     },
+     "head_share_of_hits": {
+      "n": 156,
+      "k": 21,
+      "p": 0.1346153846153846,
+      "sparse": false
+     },
+     "no_shot_pauses": {
+      "n": 368,
+      "k": 88,
+      "p": 0.2391304347826087,
+      "sparse": false
+     }
+    }
+   },
+   "k5_hit_sources": {
+    "moved": {
+     "k5_hits": 139,
+     "target_is_player": 135,
+     "no_target": 0,
+     "other_target": 4,
+     "unmatched": 0
+    },
+    "stayed": {
+     "k5_hits": 189,
+     "target_is_player": 186,
+     "no_target": 0,
+     "other_target": 3,
+     "unmatched": 0
+    }
+   }
+  },
+  "M3_kills": {
+   "rifle_shots": 109060,
+   "kill_shots": 5381,
+   "kill_with_target_is_victim": 5242,
+   "kill_with_other_target": 119,
+   "kill_with_no_target": 20,
+   "kill_shots_last_of_burst": 303,
+   "last_of_burst_kill_no_target": 1,
+   "old_M3_classes_of_last_kill_shots_with_target": {
+    "target_died": 293,
+    "shooter_died": 5,
+    "sight_broken": 0,
+    "left_cone_sight_kept": 0,
+    "reloading_or_clip_empty": 0,
+    "kept_cone_and_sight_stopped": 4
+   }
+  },
+  "M3_fixed": {
+   "1-2": {
+    "n": 4009,
+    "sparse": false,
+    "counts": {
+     "target_died": 361,
+     "shooter_died": 1122,
+     "sight_broken": 486,
+     "left_cone_sight_kept": 350,
+     "reloading_or_clip_empty": 104,
+     "kept_cone_and_sight_stopped": 1586
+    },
+    "shares": {
+     "target_died": 0.09004739336492891,
+     "shooter_died": 0.27987029184335244,
+     "sight_broken": 0.12122723871289598,
+     "left_cone_sight_kept": 0.08730356697430781,
+     "reloading_or_clip_empty": 0.025941631329508604,
+     "kept_cone_and_sight_stopped": 0.3956098777750062
+    }
+   },
+   "3-5": {
+    "n": 3124,
+    "sparse": false,
+    "counts": {
+     "target_died": 258,
+     "shooter_died": 1026,
+     "sight_broken": 380,
+     "left_cone_sight_kept": 368,
+     "reloading_or_clip_empty": 81,
+     "kept_cone_and_sight_stopped": 1011
+    },
+    "shares": {
+     "target_died": 0.08258642765685019,
+     "shooter_died": 0.32842509603072984,
+     "sight_broken": 0.12163892445582586,
+     "left_cone_sight_kept": 0.117797695262484,
+     "reloading_or_clip_empty": 0.025928297055057618,
+     "kept_cone_and_sight_stopped": 0.3236235595390525
+    }
+   },
+   "6+": {
+    "n": 2856,
+    "sparse": false,
+    "counts": {
+     "target_died": 203,
+     "shooter_died": 682,
+     "sight_broken": 479,
+     "left_cone_sight_kept": 517,
+     "reloading_or_clip_empty": 206,
+     "kept_cone_and_sight_stopped": 769
+    },
+    "shares": {
+     "target_died": 0.07107843137254902,
+     "shooter_died": 0.23879551820728293,
+     "sight_broken": 0.16771708683473388,
+     "left_cone_sight_kept": 0.18102240896358543,
+     "reloading_or_clip_empty": 0.07212885154061624,
+     "kept_cone_and_sight_stopped": 0.2692577030812325
+    }
+   },
+   "all": {
+    "n": 9989,
+    "sparse": false,
+    "counts": {
+     "target_died": 822,
+     "shooter_died": 2830,
+     "sight_broken": 1345,
+     "left_cone_sight_kept": 1235,
+     "reloading_or_clip_empty": 391,
+     "kept_cone_and_sight_stopped": 3366
+    },
+    "shares": {
+     "target_died": 0.08229051957152868,
+     "shooter_died": 0.2833116428070878,
+     "sight_broken": 0.13464811292421663,
+     "left_cone_sight_kept": 0.12363599959955951,
+     "reloading_or_clip_empty": 0.03914305736309941,
+     "kept_cone_and_sight_stopped": 0.33697066773450796
     }
    }
   },
@@ -11937,7 +13255,7 @@
   "halves": "even/odd match order (as fit_shooting.py) for effects; T5 fits matches 0-31 and tests on 32-63",
   "sparse": "n < 30",
   "v3_all_pass": true,
-  "run_seconds": 201,
+  "run_seconds": 179,
   "confounds": [
    "Target = enemy within 10 deg of yaw (2D bearing, pitch ignored) with grid LOS; hit chance is conditional on aim already near an enemy in sight, so wild misses sit in no-target (T10).",
    "Grid is built from where players stood: thin or unvisited cells read as no-LOS unless learned as see-through (crossed by hit segments); endpoints must be walkable. V3 measures this.",

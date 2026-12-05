@@ -89,6 +89,7 @@ def crossings(xy, m=WALK):  # per null cell: number of segments that cross it (a
         cnt += np.bincount(ci[keep], minlength=GW * GH).astype(np.int32)
     return cnt.reshape(GH, GW)
 
+M3C = ["target_died", "shooter_died", "sight_broken", "left_cone_sight_kept", "reloading_or_clip_empty", "kept_cone_and_sight_stopped"]
 def proc(d, mi):
     con, R, tmin, T, Gv = load(d)
     def pairlos(tt, a, b):
@@ -143,6 +144,20 @@ def proc(d, mi):
     S["losdur"] = np.nan; v = np.nonzero(S.has.values)[0]
     if len(v):
         k = np.arange(25)[None, :]; L = pairlos(t[v][:, None] - 1 - 8 * k, s[v][:, None], S.tgt.values[v][:, None]); S.loc[v, "losdur"] = np.minimum(3.0, 0.125 * np.cumprod(L, 1).sum(1))
+    # M3: why a rifle burst ends, 0.5 s (32 ticks) after its last shot that had a target; first applicable in the listed order
+    dth = con.sql(f"select tick,player_id v,attacker_id a from '{d}/events.parquet' where event='player_death' and attacker_id is not null").df().astype({"v": "int64", "a": "int64"}); dth = dth[dth.v != dth.a].sort_values("tick")
+    dm = pd.merge_asof(dth, S[["t", "sh"]].assign(si=S.index).rename(columns={"t": "ft", "sh": "a"}).sort_values("ft"), left_on="tick", right_on="ft", by="a", direction="backward", tolerance=2).dropna(subset=["si"]).drop_duplicates("si")
+    S["kvic"] = -1; S.loc[dm.si.astype(int).values, "kvic"] = dm.v.values  # victim killed by this shot (player_death within 2 ticks after the shot)
+    S["m3"] = None; S["m3mv"] = None; S["m3f"] = None; w3 = np.nonzero(((S.cls == "rifle") & (S.has | (S.kvic >= 0)) & (S.bend == S.t)).values)[0]
+    if len(w3):
+        q3 = t[w3][:, None] + np.arange(1, 33)[None, :]; sh3 = s[w3][:, None]; tg3 = np.where(S.tgt.values[w3] >= 0, S.tgt.values[w3], 0)[:, None]
+        d_t = (Gv("al", q3, tg3) == 0).any(1); d_s = (Gv("al", q3, sh3) == 0).any(1); b3 = (~pairlos(q3, sh3, tg3)).any(1)
+        with np.errstate(invalid="ignore"):
+            a3 = np.degrees(np.arctan2(Gv("y", q3, tg3) - Gv("y", q3, sh3), Gv("x", q3, tg3) - Gv("x", q3, sh3))); o3 = (np.abs((a3 - Gv("yaw", q3, sh3) + 180) % 360 - 180) > 10).any(1)
+        r3 = ((Gv("rl", q3, sh3) == 1) | (Gv("am", q3, sh3) == 0)).any(1)
+        mvd = lambda p_: np.nan_to_num(np.hypot(Gv("x", t[w3] + 32, p_) - Gv("x", t[w3], p_), Gv("y", t[w3] + 32, p_) - Gv("y", t[w3], p_)))
+        c3 = np.select([d_t, d_s, b3, o3, r3], M3C[:5], M3C[5]); hs3 = S.has.values[w3]; S.loc[w3, "m3"] = np.where(hs3, c3, None); S.loc[w3, "m3f"] = np.where(S.kvic.values[w3] >= 0, M3C[0], np.where(hs3, c3, None))
+        S.loc[w3, "m3mv"] = np.where(mvd(tg3[:, 0]) > mvd(s[w3]), "target", "shooter")
     # hits
     hq = hq.merge(S[["fid", "tgt", "tgt_s"]], on="fid"); S["anyhit"] = S.fid.isin(hq.fid)
     for sfx in ("", "_s"):
@@ -161,8 +176,15 @@ def proc(d, mi):
         t2 = e[:, None] + 2 * np.arange(129)[None, :]; in2 = t2 <= s1[:, None]
         spd = np.where(in2, np.hypot(Gv("vx", t2, sh_), Gv("vy", t2, sh_)), np.nan); crd = np.where(in2, Gv("du", t2, sh_) > 0.5, True).all(1)
         G = pd.DataFrame(dict(mi=mi, gid=np.arange(len(a)), sh=a.sh.values, tg=a.tgt.values, e=e, s1=s1, dur=(s1 - e) / 64, peak=np.nanmax(spd, 1), crouched=crd, blen=a.blen.values, nxt_hit=b.hit.values))[good]
+        e_, s_ = e[good][:, None], s1[good][:, None]; tk = e_ + np.arange(257)[None, :]; ink = tk <= s_; G["brk"] = ((~pairlos(np.where(ink, tk, e_), sh_[good], tg_[good])) & ink).any(1)  # every tick of the pause
         x = h.merge(G[["gid", "sh", "tg", "e", "s1"]], left_on=["p", "a"], right_on=["sh", "tg"]); x = x[(x.tick >= x.e) & (x.tick < x.s1)]
-        G["taken"] = G.gid.map(x.groupby("gid").size()).fillna(0); return G
+        G["taken"] = G.gid.map(x.groupby("gid").size()).fillna(0)
+        # M2b: enemy shots whose assigned target (main rule) is the pausing player, during the pause and in the 0.5 s before it
+        Sx = S[S.has][["t", "tgt", "hit", "head"]]; Mq = G[["gid", "sh", "e", "s1"]].merge(Sx, left_on="sh", right_on="tgt"); inw = (Mq.t >= Mq.e) & (Mq.t < Mq.s1); pre = (Mq.t >= Mq.e - 32) & (Mq.t < Mq.e); hd1 = Mq["head"].fillna(False).astype(bool)
+        G["sh_n"] = G.gid.map(Mq[inw].groupby("gid").size()).fillna(0); G["sh_hits"] = G.gid.map(Mq[inw & Mq.hit].groupby("gid").size()).fillna(0); G["sh_heads"] = G.gid.map(Mq[inw & Mq.hit & hd1].groupby("gid").size()).fillna(0); G["pre_n"] = G.gid.map(Mq[pre].groupby("gid").size()).fillna(0)
+        y = x.merge(hq[["tick", "p", "a", "tgt"]].drop_duplicates(["tick", "p", "a"]), on=["tick", "p", "a"], how="left"); y["cat"] = np.where(y.tgt.isna(), "unmatched", np.where(y.tgt == y.p, "target_is_player", np.where(y.tgt < 0, "no_target", "other_target")))
+        for c_ in ("target_is_player", "no_target", "other_target", "unmatched"): G["tk_" + c_] = G.gid.map(y[y.cat == c_].groupby("gid").size()).fillna(0)
+        return G
     G5 = gaps5()
     # hits table for T6 (all matched gun hurts)
     T6 = hq[hq.fid.notna()].assign(cls=hq.w.map(WCLS), bin=[DBN[np.searchsorted(DB, x, side="right") - 1] if x == x else "na" for x in hq.get("du", pd.Series(np.nan, index=hq.index))]) if False else None
@@ -311,12 +333,74 @@ def ktables(S, per, T5):
         if f.sum() >= 100 and (~f).sum() >= 30 and 0 < y[f].mean() < 1:
             b_, se = logit(X[f], y[f]); b0, _ = logit(X0[f], y[f]); o.update(coef=b_.tolist(), se=se.tolist(), test_logloss=ll(y[~f], 1 / (1 + np.exp(-X[~f] @ b_))), t5_features_same_rows_test_logloss=ll(y[~f], 1 / (1 + np.exp(-X0[~f] @ b0))), base_logloss=ll(y[~f], np.full((~f).sum(), y[f].mean())))
         K["T5b"][c] = o
+    # T5c: burst index as one-hot bins (1-2 reference), same split as T5
+    b4 = lambda b: np.digitize(b, [3, 6, 11]); K["T5c"] = {}; trc = D_[D_.half.notna()].assign(first=lambda z: z.mi < 32)
+    for c in CLASSES:
+        Dc = trc[trc.cls == c]; bb_ = b4(Dc.bidx.values)
+        X = np.column_stack([np.ones(len(Dc)), np.log(Dc.dist.values), Dc.sspd.values / 250, Dc.tcross.values / 250, Dc.scr.values, Dc.tcr.values, bb_ == 1, bb_ == 2, bb_ == 3, Dc.ssc.values]).astype(float); y = Dc.hit.values.astype(float); f = Dc["first"].values
+        o = dict(names=nm[:6] + ["burst_3-5", "burst_6-10", "burst_11+", "scoped"], n_train=int(f.sum()), n_test=int((~f).sum()), t5_test_logloss=T5[c].get("test_logloss"))
+        if f.sum() >= 100 and (~f).sum() >= 30 and 0 < y[f].mean() < 1:
+            b_, se = logit(X[f], y[f]); o.update(coef=b_.tolist(), se=se.tolist(), test_logloss=ll(y[~f], 1 / (1 + np.exp(-X[~f] @ b_))), base_logloss=ll(y[~f], np.full((~f).sum(), y[f].mean())))
+        else: o["note"] = "too few shots to fit"
+        K["T5c"][c] = o
+    # K1c: head share of hits by class x distance pool x burst bin; n < 200 hits falls back to the class x bin pool
+    B4 = ["1-2", "3-5", "6-10", "11+"]; hh = D_.hit.values; bq = b4(D_.bidx.values)
+    def hs(m): m = m & hh; return dict(n=int(m.sum()), sparse=bool(m.sum() < 30), p=float(D_.hd.values[m].sum() / m.sum()) if m.sum() else None)
+    K["K1c"] = {}
+    for c in CLASSES:
+        mc = (D_.cls == c).values; pool_ = {B4[i]: hs(mc & (bq == i)) for i in range(4)}; K["K1c"][c] = dict(pooled=pool_, cells={})
+        for q in range(3):
+            K["K1c"][c]["cells"][DP[q]] = {}
+            for i in range(4):
+                r = hs(mc & (D_.dp == q).values & (bq == i)); r["used"] = r["p"] if r["n"] >= 200 else pool_[B4[i]]["p"]; r["fallback"] = r["n"] < 200; K["K1c"][c]["cells"][DP[q]][B4[i]] = r
     G = pd.concat([p["G5"] for p in per if len(p["G5"])], ignore_index=True); mv = G.peak.values >= 130
     def k5(m):
         z = G[m]; return dict(n=int(len(z)), next_first_shot_hit=cell(z.nxt_hit.sum(), len(z)), hits_taken_per_s=dict(n_gaps=int(len(z)), gap_seconds=float(z.dur.sum()), hits=int(z.taken.sum()), rate=float(z.taken.sum() / z.dur.sum()) if len(z) else None))
     K["K5"] = dict(note="OBSERVATIONAL: players choose to move or stay knowing the fight, so moved-vs-stayed is not the effect of moving. Gaps need unbroken sight (sampled 1/8 s), a live target and no reload; a gap is the time from the last shot of one burst to the first shot of the next (>= 0.25 s by the burst rule).",
         a=dict(n_gaps=int(len(G)), median_burst_len_shots=float(G.blen.median()), median_gap_s=float(G.dur.median()), median_peak_speed=float(G.peak.median()), share_moved=cell(mv.sum(), len(G)), share_crouched_throughout=cell(G.crouched.sum(), len(G))),
         b=dict(moved=k5(mv), stayed=k5(~mv)), c={nm_: dict(moved=k5(mv & m), stayed=k5(~mv & m)) for nm_, m in (("0.25-0.5", (G.dur.values >= .25) & (G.dur.values < .5)), ("0.5-1", (G.dur.values >= .5) & (G.dur.values < 1)), ("1+", G.dur.values >= 1))})
+    # M1: head share by target motion, rifle, shooter speed < 40
+    M1 = {}; hd_ = D_.hd.values; M1C = [("cross_0-40", D_.cb.values == 0), ("cross_40-130", D_.cb.values == 1), ("cross_130+", D_.cb.values == 2), ("target_crouched_no", ~D_.tcr.values), ("target_crouched_yes", D_.tcr.values)]
+    for pn, pm in (("all_distances", np.ones(len(D_), bool)), ("500-1500", D_.dp.values == 1)):
+        m0 = (D_.cls == "rifle").values & (D_.sspd.values < 40) & pm; M1[pn] = {}
+        for nm_, gm in M1C: m = m0 & gm; M1[pn][nm_] = dict(head_of_hits=cell(hd_[m & hh].sum(), (m & hh).sum()), head_hit_per_shot=cell(hd_[m & hh].sum(), m.sum()))
+    K["M1"] = M1
+    # K1d: head given hit, same construction and split as T5c, hits only; K1c lookup scored on the same test rows (K1c cells were built on all 64 matches, so that lookup has seen the test rows)
+    K["K1d"] = {}; nd = ["intercept", "log_dist", "target_cross/250", "target_crouched", "shooter_crouched", "burst_3-5", "burst_6-10", "burst_11+"]
+    for c in CLASSES:
+        Dc = trc[(trc.cls == c) & trc.hit]; bb_ = b4(Dc.bidx.values); y = Dc.hd.values.astype(float); f = Dc["first"].values
+        X = np.column_stack([np.ones(len(Dc)), np.log(Dc.dist.values), Dc.tcross.values / 250, Dc.tcr.values, Dc.scr.values, bb_ == 1, bb_ == 2, bb_ == 3]).astype(float)
+        o = dict(names=nd, n_train=int(f.sum()), n_test=int((~f).sum()))
+        if f.sum() >= 100 and (~f).sum() >= 30 and 0 < y[f].mean() < 1:
+            b_, se = logit(X[f], y[f]); lk = np.array([K["K1c"][c]["cells"][DP[q_]][B4[i_]]["used"] for q_, i_ in zip(Dc.dp.values[~f], bb_[~f])], dtype=float); lk = np.where(np.isfinite(lk), lk, y[f].mean())
+            o.update(coef=b_.tolist(), se=se.tolist(), test_logloss=ll(y[~f], 1 / (1 + np.exp(-X[~f] @ b_))), k1c_lookup_test_logloss=ll(y[~f], lk), base_logloss=ll(y[~f], np.full((~f).sum(), y[f].mean())))
+        else: o["note"] = "too few hits to fit"
+        K["K1d"][c] = o
+    # M2: K5 rifle 500-1500 pauses split by whether grid sight to the last target broke at any state row in the pause
+    K["M2"] = {f"{a_}_sight_{b_}": k5(m & (G.brk.values == (b_ == "broken"))) for a_, m in (("moved", mv), ("stayed", ~mv)) for b_ in ("broken", "kept")}
+    for a_, m in (("moved", mv), ("stayed", ~mv)):
+        assert sum(K["M2"][f"{a_}_sight_{b_}"]["n"] for b_ in ("broken", "kept")) == K["K5"]["b"][a_]["n"], "M2 margin"
+    # M3
+    Z = S[S.m3.notna()]; bn = np.digitize(Z.bidx.values, [3, 6]); K["M3"] = {}
+    for nm_, m in (("1-2", bn == 0), ("3-5", bn == 1), ("6+", bn == 2), ("all", bn >= 0)):
+        z = Z[m]; n_ = len(z); cn = {c_: int((z.m3 == c_).sum()) for c_ in M3C}
+        K["M3"][nm_] = dict(n=n_, sparse=n_ < 30, counts=cn, shares={c_: cn[c_] / max(n_, 1) for c_ in M3C}, sight_broken_who_moved_more={w_: int(((z.m3 == "sight_broken") & (z.m3mv == w_)).sum()) for w_ in ("shooter", "target")})
+    gm = lambda m: G[m]
+    def m2b(m):
+        z = G[m]; sec = float(z.dur.sum()); sn = int(z.sh_n.sum()); ht = int(z.sh_hits.sum())
+        return dict(n_pauses=int(len(z)), gap_seconds=sec, shots_at_player=sn, shots_per_s=sn / sec if sec else None, hits=ht, hits_per_shot=cell(ht, sn), head_share_of_hits=cell(z.sh_heads.sum(), ht), no_shot_pauses=cell((z.sh_n == 0).sum(), len(z)))
+    pf = G.pre_n.values > 0
+    K["M2b"] = dict(note="shots = enemy gun shots whose main-rule target is the pausing player; hits = those shots that hit that player (S.hit); OBSERVATIONAL",
+        all_pauses={g_: m2b(m) for g_, m in (("moved", mv), ("stayed", ~mv))}, pre_fight_pauses={g_: m2b(m & pf) for g_, m in (("moved", mv), ("stayed", ~mv))},
+        k5_hit_sources={g_: dict(k5_hits=int(G[m].taken.sum()), **{c_: int(G[m]["tk_" + c_].sum()) for c_ in ("target_is_player", "no_target", "other_target", "unmatched")}) for g_, m in (("moved", mv), ("stayed", ~mv))})
+    for v_ in K["M2b"]["k5_hit_sources"].values(): assert v_["k5_hits"] == v_["target_is_player"] + v_["no_target"] + v_["other_target"] + v_["unmatched"], "M2b hit sources"
+    R_ = S[S.cls == "rifle"]; kz = R_[R_.kvic >= 0]; lastk = kz[kz.bend == kz.t]
+    K["M3_kills"] = dict(rifle_shots=int(len(R_)), kill_shots=int(len(kz)), kill_with_target_is_victim=int((kz.has & (kz.tgt == kz.kvic)).sum()), kill_with_other_target=int((kz.has & (kz.tgt != kz.kvic)).sum()), kill_with_no_target=int((~kz.has).sum()),
+        kill_shots_last_of_burst=int(len(lastk)), last_of_burst_kill_no_target=int((~lastk.has).sum()), old_M3_classes_of_last_kill_shots_with_target={c_: int((lastk[lastk.has].m3 == c_).sum()) for c_ in M3C})
+    Z = S[S.m3f.notna()]; bn = np.digitize(Z.bidx.values, [3, 6]); K["M3_fixed"] = {}
+    for nm_, m in (("1-2", bn == 0), ("3-5", bn == 1), ("6+", bn == 2), ("all", bn >= 0)):
+        z = Z[m]; n_ = len(z); cn = {c_: int((z.m3f == c_).sum()) for c_ in M3C}
+        K["M3_fixed"][nm_] = dict(n=n_, sparse=n_ < 30, counts=cn, shares={c_: cn[c_] / max(n_, 1) for c_ in M3C})
     return K
 def fcell(G, f): n = len(G); return cell(sum(bool(f(r_)) for r_ in G.itertuples()), n)
 def main():
@@ -421,6 +505,14 @@ def krender(T):
     for c, r in T["T5b"].items():
         L.append(f"{c} n_train={r['n_train']} n_test={r['n_test']} reversed={r['n_reversed']}" + (f" logloss T5b {r['test_logloss']:.4f} | T5 features same rows {r['t5_features_same_rows_test_logloss']:.4f} | T5 as stored {f3(r['t5_test_logloss_all_rows'])} | base {r['base_logloss']:.4f}" if "coef" in r else " too few"))
         if "coef" in r: L.append("   " + " ".join(f"{n_}={b:.3f}(se {s_:.3f})" for n_, b, s_ in zip(r["names"], r["coef"], r["se"])))
+    L.append("T5c: T5 with burst index as bins (1-2 reference); held-out log loss beside T5")
+    for c, r in T["T5c"].items():
+        L.append(f"{c:7s}n_train={r['n_train']} n_test={r['n_test']} " + (f"logloss T5c {r['test_logloss']:.4f} | T5 {r['t5_test_logloss']:.4f} | base {r['base_logloss']:.4f}" if "coef" in r else "too few"))
+        if "coef" in r: L.append("   " + " ".join(f"{n_}={b:.3f}(se {s_:.3f})" for n_, b, s_ in zip(r["names"], r["coef"], r["se"])))
+    L.append("K1c head share of hits by class x distance x burst bin (hits n; * n < 200 uses the class x bin pool, shown as ->)")
+    for c, r in T["K1c"].items():
+        L.append(f"{c:7s}pooled " + " ".join(f"{b}:{f3(x['p'])} n={x['n']}" for b, x in r["pooled"].items()))
+        for d_, z in r["cells"].items(): L.append(f"{c:7s}{d_:10s}" + " ".join(f"{b}:{f3(x['p'])} n={x['n']}{'*->' + f3(x['used']) if x['fallback'] else ''}" for b, x in z.items()))
     k5 = T["K5"]; a = k5["a"]; L += ["K5 rifle 500-1500, repeated bursts on one target in one sighting. " + k5["note"], f"a) gaps n={a['n_gaps']} median burst {a['median_burst_len_shots']:.1f} shots, gap {a['median_gap_s']:.3f} s, peak speed {a['median_peak_speed']:.0f}; moved {cs(a['share_moved'])} crouched throughout {cs(a['share_crouched_throughout'])}"]
     f5 = lambda z: f"n={z['n']}{'*' if z['n'] < 200 else ''} next first shot hit {cs(z['next_first_shot_hit'])} hits taken/s {f3(z['hits_taken_per_s']['rate'])} ({z['hits_taken_per_s']['hits']} hits in {z['hits_taken_per_s']['gap_seconds']:.0f} s)"
     for nm_, z in k5["b"].items(): L.append(f"b) {nm_:7s}{f5(z)}")
@@ -470,6 +562,6 @@ def render(O, V3ok):
     t9 = T["T9"]; L += ["", f"T9 why nobody died (n={t9['n_nobody_dies']}). " + t9["note"]]
     for k, z in t9["by_end"].items(): L.append(f"{k:32s}{cl(z['share'])} median victim hp left {f3(z['median_victim_hp_left'])} median s to sight break {f3(z['median_secs_to_sight_break'])}")
     if not V3ok: tabs(O["tables_simple_rule"], "SIMPLE RULE (within 10 deg of yaw, no sight check) - T1-T5, T10 only")
-    L += krender(O["tables"]) + ["", "CONFOUNDS"] + ["- " + c for c in O["meta"]["confounds"]] + [f"run seconds {O['meta']['run_seconds']}"]
+    L += krender(O["tables"]) + ["", "M1/K1d/M2/M3 (full numbers in shots.json tables)"] + [f"M3 {k}: n={v['n']} " + " ".join(f"{c}={x:.3f}" for c, x in v["shares"].items()) for k, v in O["tables"]["M3"].items()] + ["", "CONFOUNDS"] + ["- " + c for c in O["meta"]["confounds"]] + [f"run seconds {O['meta']['run_seconds']}"]
     return "\n".join(L) + "\n"
 main()

@@ -17,6 +17,8 @@ The clip is a local replay of the game's built-in bots, filmed and cut by the sc
 | Per-player bots | Route and aim generators fit to each player | Identifiable above chance; second-by-second movement is not individual |
 | League | Self-play with exploiters over economy scenarios | One generation run |
 | Game bridge | Server plugin and UDP link in `cs2bridge/` | Written, never run against a server |
+| Duel solver | A 1v1 gunfight as a zero-sum game over weapon, distance, health, movement and burst, solved by value iteration in `sim/src/duel.rs` | Solved; a best-responding opponent gains at most 0.00001 of a duel (see Results) |
+| Browser game | `counterslap/`: the duel policy and a small game core compiled to WebAssembly, with a 2D page | Runs from a local server; not deployed |
 
 ## Quickstart
 
@@ -25,7 +27,7 @@ The simulator needs stable Rust. Reading the weights needs Python 3 with numpy.
 ```sh
 git clone https://github.com/A-G0D/cs2-agents
 cd cs2-agents/sim
-cargo test --release                                                  # 56 tests
+cargo test --release                                                  # 66 tests
 cargo run --release --bin probench -- --threads 2 --halves 20         # about a minute
 cargo run --release --bin scorecard -- 40 2                           # rounds, threads
 cargo run --release --bin oracle -- --minutes 1 --total 2 --threads 2
@@ -97,6 +99,8 @@ Every number below was measured inside the simulator or on held-out matches, and
 | Player picked out of 10 from generated routes (`idtransfer_result.txt`) | 0.183 | 0.100 chance, 0.213 from real routes | Above chance: met |
 | Position error 5 s ahead, motion matching (`motionmatch_result.txt`) | 201.8 units | 286.2 standing still | Own-player library better than a teammate's: not met (0.3 units apart) |
 | Model-driven bots against Nash plans (same two files) | Round win from a pistol start: 0.390 grid, 0.328 map geometry. Full buy: 0.345 grid, 0.285 map geometry | 0.5 = even | Not met |
+| Duel solver, most a best-responding opponent gains in any matchup (`duelbench_result.txt`) | 0.00001 of a duel | 0.02 pass line | Met; every best-response check converged |
+| Browser game core, WebAssembly build against the native build (`counterslap/core/tests/core.rs`, 3 seeds of 2,000 ticks) | 0 differing ticks | 0 | Met |
 | League, generation 1 (`league3_result.txt`) | Exploitability 0.525, benchmark 0.471 | none | none set |
 
 `scorecard` plays in two worlds. The grid world is built from where pro players stood and ships in `data/derived/`. The map-geometry world reads navigation and collision files from a Counter-Strike install; those are not in the repo, so a clean clone reproduces the grid numbers only.
@@ -120,6 +124,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 - The simulator is 2D with one height per cell. It has no economy carried between rounds, no half-time and no grenade line-ups.
 - Rounds in `oracle`, `probench` and `exploit` start from a new match: each player has $800, which buys a pistol and armour. `scorecard` does the same unless run with `--econ full`. The pro statistics they are compared with cover every round, and pros hold a rifle or sniper in 0.73 of T and 0.72 of CT player-rounds (`data/derived/loadouts.json`). The Nash mix was solved on pistol starts. `league3` has full-buy scenarios.
 - Fights in the simulator kill more than pro fights do. T players get 4.05 to 4.24 kills a round against 3.14 for the pros. A round ends with both sides alive in 0.007 to 0.025 of grid rounds, against 0.21 for the pros. Between 0.15 and 0.27 of kills come from 1,500 to 2,500 units away, against 0.07. The duel table has no Glock data at that range, so a Glock duel there uses the fallback kill time, a median of 0.6 s. The `fights` block of each scorecard file has the full comparison.
+- The solved duel policy does not shoot like the pros. In a rifle mirror at 900 units it fires 0.967 of its shots standing still, against 0.650 for the pros, and its median burst is 5 shots against 2 (`duelbench_result.txt`, section 4).
 - The agents have not played in the real game. The demo clip shows the game's own bots.
 - `cs2bridge/` has never been run against a server.
 - Bots driven by the intent model lose to the Nash plans (0.390 round win on the grid from a pistol start), and their mix of intents is 0.231 total variation away from the pros' from a pistol start and 0.131 from a full buy.
@@ -132,7 +137,7 @@ Every number below was measured inside the simulator or on held-out matches, and
 
 Code is MIT (see `LICENSE`).
 
-The weights and the files under `sim/stubs/` and `data/derived/` are derived from [CounterStrike-Dataset](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) by ArnieRamesh, licensed CC BY-NC 4.0, and carry that licence: non-commercial use, with attribution. Players appear only as index numbers. Counter-Strike, its maps and its assets are Valve's property; none are included.
+The weights and the files under `sim/stubs/` and `data/derived/`, and `counterslap/web/policy.bin.gz`, are derived from [CounterStrike-Dataset](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) by ArnieRamesh, licensed CC BY-NC 4.0, and carry that licence: non-commercial use, with attribution. Players appear only as index numbers. Counter-Strike, its maps and its assets are Valve's property; none are included.
 
 The music in the clip is "Determined Pursuit (epic orchestra loop)" by Emma_MA, released under CC0. A 25-second cut of it is in `clips/assets/music/`.
 

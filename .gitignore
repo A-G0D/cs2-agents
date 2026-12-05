@@ -28,3 +28,11 @@ viewer/
 clips/out/
 clips/game.plist
 clips/game.log
+
+# Counterslap: build output and the uncompressed fight table (27 MB; the page ships the gzip)
+counterslap/core/target/
+counterslap/web/policy.bin
+results/duelbench_partial.txt
+counterslap/view3d/out/
+counterslap/view3d/fixtures/
+counterslap/view3d/*.log
