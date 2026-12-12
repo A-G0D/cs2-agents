@@ -1,10 +1,12 @@
-# cs2-agents
+# CS2 Agents
 
-Team-strategy bots for Counter-Strike on Dust2: a Rust round simulator fit to 64 pro matches, round plans solved to a Nash mix on top of it, and a model of what each player intends to do next.
+I used 64 pro matches to build a Rust simulator for team strategy on Dust2. The spectator shows the plan each side picked and what each agent does as the round unfolds.
 
-![Wireframe view of a round turning into game footage](media/demo.gif)
+[![CS2 Agents · Recorded simulation](demo/preview.gif)](demo/index.html)
 
-The clip is the game's built-in bots, replayed and filmed by the scripts in `clips/`. The agents in this repo run in the simulator only and have not played in the real game.
+**[Download the demo](https://github.com/A-G0D/cs2-agents/raw/refs/heads/main/demo/index.html)** and open it in a browser. No installation or API key required.
+
+Scrub through a recorded round from the simulator (seed 1), switch team perspectives or follow a player. For new matches and different plans, [run the live spectator](#watch-a-match). The agents run entirely in simulation.
 
 ## Results
 
@@ -32,6 +34,14 @@ cargo run --release --bin oracle -- --minutes 1 --total 2 --threads 2
 ```
 
 `probench` prints the table in `results/probench_result.txt`; that file used `--halves 200`. `scorecard` compares simulator rounds with the pro statistics and rewrites `results/scorecard_result.txt`; with `--econ full` added, every player starts with a rifle and armour and the report goes to `results/scorecard_full_result.txt`. `oracle` searches for round plans and writes the Nash mix to `oracle_policy.txt` in the current folder; the other programs read the shipped `weights/oracle_policy.txt`. The remaining programs are in `sim/src/bin/`.
+
+### Watch a match
+
+```sh
+cargo run --release --bin spectate -- --open      # http://127.0.0.1:8765/, Ctrl-C stops
+```
+
+`spectate` plays full matches on the simulator in real time and draws them in a local browser page: both teams' round plans, what each agent is trying to do, trails, kills, the bomb and the score, with pause, step, speed and a choice of plans per side. It listens on this machine only and loads nothing from the network. `--help` lists the options; [IMPLEMENTATION.md](IMPLEMENTATION.md) has the details.
 
 To load the intent model:
 

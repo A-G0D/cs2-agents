@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Round spectator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<header id="top">
+  <div id="sb">
+    <div class="sb-side left">
+      <span class="tag t">T</span>
+      <span class="sq" id="sb-l-name">-</span>
+      <span class="pips" id="pips-t" aria-label="Terrorists alive"></span>
+      <span class="score" id="sb-l-score">0</span>
+    </div>
+    <div id="sb-mid">
+      <div id="clock-label">Connecting</div>
+      <div id="clock">0:00</div>
+      <div id="round-info"><span id="rnd">Round 1/24</span><span class="dot">&middot;</span><span id="half">1st half</span></div>
+    </div>
+    <div class="sb-side right">
+      <span class="score" id="sb-r-score">0</span>
+      <span class="pips" id="pips-ct" aria-label="Counter-Terrorists alive"></span>
+      <span class="sq" id="sb-r-name">-</span>
+      <span class="tag ct">CT</span>
+    </div>
+  </div>
+  <div id="hist" role="list" aria-label="Round history"></div>
+</header>
+
+<main id="main">
+  <div class="col" id="col-l">
+    <section class="panel" id="pan-t" aria-label="Terrorists"></section>
+    <details class="panel" id="rec">
+      <summary>Plan record</summary>
+      <div id="rec-body"></div>
+    </details>
+    <details class="panel" id="about">
+      <summary>About</summary>
+      <p>Every position, plan and kill comes from the Rust simulator in this repo. Map drawn from the walkable grid. Not connected to the game.</p>
+      <p>"Model reads" is what the trained intent model expects that agent to do; it drives the agent only when the plan source is Intent model.</p>
+      <p>Grid, duel model and intent model are derived from CounterStrike-Dataset by ArnieRamesh, CC BY-NC 4.0.</p>
+      <p class="meta" id="about-meta"></p>
+    </details>
+  </div>
+
+  <section id="stage" aria-label="Map">
+    <div id="mapwrap"><canvas id="map"></canvas></div>
+    <div id="ov">
+      <div id="banner" hidden></div>
+      <div id="fatal" class="card" hidden></div>
+      <div id="brief" class="card" hidden>
+        <div class="kick" id="br-kick"></div>
+        <div class="vs">
+          <div class="vs-side t"><span class="vs-sq" id="br-t-sq"></span><b id="br-t-name"></b><small id="br-t-src"></small></div>
+          <span class="vs-x">vs</span>
+          <div class="vs-side ct"><span class="vs-sq" id="br-ct-sq"></span><b id="br-ct-name"></b><small id="br-ct-src"></small></div>
+        </div>
+        <div class="cnt" id="br-cnt"></div>
+      </div>
+      <div id="result" class="card" hidden>
+        <div class="kick" id="rs-kick"></div>
+        <b id="rs-title"></b>
+        <div id="rs-why"></div>
+        <div id="rs-plan" class="muted"></div>
+        <div id="rs-next" class="muted"></div>
+      </div>
+      <div id="final" class="card" hidden>
+        <div class="kick">Final</div>
+        <b id="fn-title"></b>
+        <div id="fn-score"></div>
+        <div id="fn-note" class="muted"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="col" id="col-r">
+    <section class="panel" id="pan-ct" aria-label="Counter-Terrorists"></section>
+    <section class="panel" id="feedbox" aria-label="Event feed">
+      <h2>Event feed</h2>
+      <ol id="feed"></ol>
+    </section>
+  </div>
+</main>
+
+<footer id="ctl">
+  <div class="grp">
+    <button id="b-toggle" type="button" aria-label="Pause">
+      <svg id="ic-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2h3.2v12H3.5zM9.3 2h3.2v12H9.3z"/></svg>
+      <svg id="ic-play" viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M4 2.5v11l9-5.5z"/></svg>
+      <span id="l-toggle">Pause</span><kbd>Space</kbd>
+    </button>
+    <button id="b-step" type="button" aria-label="Step half a second" title="Advance 0.5 s while paused" disabled>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5v11l7-5.5zM11 2h2.8v12H11z"/></svg>
+      <span>Step</span><kbd>.</kbd>
+    </button>
+    <button id="b-skip" type="button" aria-label="Skip to end of round or break" title="Finish the round now, or cut the break">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 2.5v11l6.5-5.5zM8 2.5v11l6.5-5.5z"/></svg>
+      <span>Skip</span><kbd>N</kbd>
+    </button>
+  </div>
+
+  <div class="grp seg" id="speeds" role="group" aria-label="Speed"></div>
+
+  <div class="grp seg" id="vision" role="group" aria-label="Vision" title="What that team has actually seen">
+    <button type="button" data-v="all" aria-pressed="true" title="Everything">All</button>
+    <button type="button" data-v="t" aria-pressed="false" title="What the T team has actually seen">T view</button>
+    <button type="button" data-v="ct" aria-pressed="false" title="What the CT team has actually seen">CT view</button>
+  </div>
+
+  <div class="grp seg" id="toggles" role="group" aria-label="Map layers">
+    <button type="button" id="t-trails" aria-pressed="true">Trails</button>
+    <button type="button" id="t-paths" aria-pressed="true">Routes</button>
+    <button type="button" id="t-labels" aria-pressed="true">Names</button>
+  </div>
+
+  <div class="grp">
+    <label class="fld"><span class="lab t">T plan</span><select id="sel-t"></select></label>
+    <label class="fld"><span class="lab ct">CT plan</span><select id="sel-ct"></select></label>
+    <small class="note">applies next round</small>
+  </div>
+
+  <div class="grp">
+    <label class="fld"><span class="lab">Seed</span><input id="seed" type="number" min="0" max="4294967295" step="1" inputmode="numeric" placeholder="next"></label>
+    <button id="b-new" type="button" aria-label="Start a new match">New match</button>
+  </div>
+
+  <span id="toast"></span>
+</footer>
+</body>
+</html>

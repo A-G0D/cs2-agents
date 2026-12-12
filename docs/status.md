@@ -8,4 +8,5 @@
 | Intent model | 13 intents and 26 map places from 150 features, one 12-number vector per player | Trained; weights in `weights/` |
 | Per-player bots | Route and aim generators fit to each player | Identifiable above chance; second-by-second movement is not individual |
 | League | Self-play with exploiters over economy scenarios | One generation run |
+| Spectator | `spectate`: live matches from the simulator in a local browser page | Written, not yet compiled or run |
 | Game bridge | Server plugin and UDP link in `cs2bridge/` | Written, never run against a server |
