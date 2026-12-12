@@ -372,7 +372,7 @@ export class TacMap {
       this.fx = []; this.seen = new Set(); this.deaths = new Map(); this.smokeT = new Map();
       this.pose = null; this.dur = 50;
     } else {
-      this.dur = clamp(now - this.tPush, 30, 120);
+      this.dur = clamp(now - this.tPush, 16, 420);
     }
     const pose = reset ? null : this.pose;
     this.from = P.map((q, i) => { const a = pose?.[i]; return a && Math.hypot(a.x - q.x, a.y - q.y) <= 200 ? a : q; });

@@ -103,9 +103,8 @@ pub fn act_t(s: &Sim, tp: &TP, i: usize) -> Action {
     let stage = m.waypoint[k % 2];
     if s.tick < tp.start { return if at(stage) { face(m.ct_center) } else { go(s, stage, true) }; }
     if s.tick < tp.start + 320 {
-        let near = (0..5).filter(|&j| s.p[j].alive && { let q = m.center(m.waypoint[j % 2]); (q.0 - s.p[j].x).abs() < 120.0 && (q.1 - s.p[j].y).abs() < 120.0 }).count();
         let (qx, qy) = m.center(stage); let left = s.real.is_some() && ((qx - s.p[i].x).abs() > 120.0 || (qy - s.p[i].y).abs() > 120.0) && !at(stage); // real only: grid test pins the wait
-        if !left && near < tp.wait.min(s.alive_count(T)) { return if at(stage) { face(m.ct_center) } else { go(s, stage, true) }; }
+        if !left && !s.grouped_since(tp.start, tp.wait.min(s.alive_count(T))) { return if at(stage) { face(m.ct_center) } else { go(s, stage, true) }; }
     }
     let t = s.tick - tp.start;
     let carrier = s.bomb == Bomb::Carried(i);

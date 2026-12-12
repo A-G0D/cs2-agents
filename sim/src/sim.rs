@@ -52,6 +52,8 @@ impl Default for Tune { fn default() -> Tune { Tune { react_sig: 1.8725199, hold
 pub struct Sim {
     pub tune: Tune,
     pub map: Rc<Map>, pub cb: Rc<Combat>, pub pather: Pather, pub rng: Rng,
+    // Last decision tick at which each group size was present at the split.
+    grouped_at: [Option<u32>; 5],
     pub p: Vec<Player>, pub tick: u32, pub smokes: Vec<Smoke>, nades: Vec<Nade>, pub bomb: Bomb,
     pub done: bool, pub winner: Option<usize>,
     /// team-shared last-seen enemies: mem[side][enemy local idx] = (x, y, tick seen); tick 0 = never
@@ -75,7 +77,7 @@ impl Sim {
     pub fn new(map: Rc<Map>, cb: Rc<Combat>, seed: u64) -> Sim {
         let blank = Player { alive: true, x: 0., y: 0., hp: 100, armor: false, kit: false, weapon: 0, money: 800, smokes: 0, flashes: 0, face: 0., path: Vec::new(), goal: u32::MAX, walk: false, act: Act::Idle, prog: 0, blind_until: 0 };
         let pather = Pather::new(&map);
-        let mut s = Sim { tune: Tune::default(), map, cb, pather, rng: Rng::new(seed), p: vec![blank; 10], tick: 0, smokes: vec![], nades: vec![], bomb: Bomb::Carried(0),
+        let mut s = Sim { grouped_at: [None; 5], tune: Tune::default(), map, cb, pather, rng: Rng::new(seed), p: vec![blank; 10], tick: 0, smokes: vec![], nades: vec![], bomb: Bomb::Carried(0),
             done: false, winner: None, mem: [[(0., 0., 0); 5]; 2], holder: [[0; 5]; 5], duel: [[[0.; 2]; 5]; 5], t_site: 0, ct_agg: false, fs: [0; 2], terr: vec![(u32::MAX, 0, false); 25],
             real: None, rpath: vec![Vec::new(); 10], round: 0, squad_t: 0, score: [0; 2], streak: [0; 2], last_income: [0; 2], kills: [0; 2], kev: vec![], kinfo: vec![], dst: vec![], dix: [[0; 5]; 5], survived: [false; 10], fresh: true, match_over: false, full_buy: false };
         s.start_round();
@@ -102,6 +104,19 @@ impl Sim {
     }
     pub fn side(i: usize) -> usize { i / 5 }
     pub fn cell_xy(&self, i: usize) -> Option<usize> { self.map.idx_of(self.p[i].x, self.p[i].y) }
+    pub fn at_split(&self) -> usize {
+        (0..5).filter(|&i| {
+            let p = &self.p[i];
+            let (x, y) = self.map.center(self.map.waypoint[i % 2]);
+            p.alive && (x - p.x).abs() < 120.0 && (y - p.y).abs() < 120.0
+        }).count()
+    }
+
+    pub fn grouped_since(&self, start: u32, need: usize) -> bool {
+        need == 0 || self.grouped_at[need - 1].is_some_and(|t| t >= start)
+            || (self.tick >= start && self.at_split() >= need)
+    }
+
     pub fn alive_count(&self, side: usize) -> usize { self.p[side * 5..side * 5 + 5].iter().filter(|p| p.alive).count() }
 
     fn start_round(&mut self) {
@@ -120,6 +135,7 @@ impl Sim {
             self.buy_rule(i);
         }
         self.fresh = false;
+        self.grouped_at = [None; 5];
         self.tick = 0; self.done = false; self.winner = None; self.smokes.clear(); self.nades.clear();
         self.bomb = Bomb::Carried(0); self.mem = [[(0., 0., 0); 5]; 2]; self.holder = [[0; 5]; 5]; self.t_site = (self.rng.next() % 2) as u8; self.ct_agg = self.rng.f() < self.tune.agg_p;
         for t in self.terr.iter_mut() { *t = (u32::MAX, 0, false); }
@@ -253,6 +269,10 @@ impl Sim {
 
     pub fn tick1(&mut self) {
         if self.done { return; }
+        if self.tick % 8 == 0 {
+            let count = self.at_split();
+            self.grouped_at[..count].fill(Some(self.tick));
+        }
         self.tick += 1;
         let m = self.map.clone();
         for i in 0..10 {

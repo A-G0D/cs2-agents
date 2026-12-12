@@ -268,8 +268,10 @@ impl Show {
             if let Bomb::Dropped(..) = s.bomb { return tac("Recover bomb", "Nearest agent goes back for it".into(), 0, None); }
             if s.tick < p.start { return tac("Stage", format!("Walking to the split points, then {a} at {}", clk(p.start)), 0, Some(p.start)); }
             if s.tick < p.start + 320 {
-                let near = (0..5).filter(|&j| s.p[j].alive && { let q = s.map.center(s.map.waypoint[j % 2]); (q.0 - s.p[j].x).abs() < 120.0 && (q.1 - s.p[j].y).abs() < 120.0 }).count(); let need = p.wait.min(nt);
-                if near < need { return tac("Group up", format!("{near} of {need} in position"), 0, Some(p.start + 320)); }
+                let need = p.wait.min(nt);
+                if !s.grouped_since(p.start, need) {
+                    return tac("Group up", format!("{} of {need} in position", s.at_split()), 0, Some(p.start + 320));
+                }
             }
             if p.n_main < 5 && s.tick - p.start < p.fake { return tac(&format!("Fake {b}"), format!("{} and the bomb to {a}, the rest show {b}", p.n_main), m + 1, Some(p.start + p.fake)); }
             return tac(&format!("Execute {a}"), format!("Everyone onto {a}, bomb to the site"), m + 1, None);
