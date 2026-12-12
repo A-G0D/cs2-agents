@@ -1,12 +1,10 @@
 # CS2 Agents
 
-I used 64 pro matches to build a Rust simulator for team strategy on Dust2. The spectator shows the plan each side picked and what each agent does as the round unfolds.
+A Rust simulator for CS2 team strategies, fitted to 64 pro matches.
 
-[![CS2 Agents · Recorded simulation](demo/preview.gif)](demo/index.html)
+[![CS2 Agents · Recorded simulation](demo/preview.gif)](https://github.com/A-G0D/cs2-agents/raw/refs/heads/main/demo/index.html)
 
-**[Download the demo](https://github.com/A-G0D/cs2-agents/raw/refs/heads/main/demo/index.html)** and open it in a browser. No installation or API key required.
-
-Scrub through a recorded round from the simulator (seed 1), switch team perspectives or follow a player. For new matches and different plans, [run the live spectator](#watch-a-match). The agents run entirely in simulation.
+[Download round replay](https://github.com/A-G0D/cs2-agents/raw/refs/heads/main/demo/index.html) · [Run a match](#watch-a-match)
 
 ## Results
 
@@ -64,6 +62,6 @@ Code is MIT (see `LICENSE`).
 
 The weights and the files under `sim/stubs/` and `data/derived/` are derived from [CounterStrike-Dataset](https://huggingface.co/datasets/ArnieRamesh/CounterStrike-Dataset) by ArnieRamesh, licensed CC BY-NC 4.0, and carry that licence: non-commercial use, with attribution. Players appear only as index numbers. Counter-Strike, its maps and its assets are Valve's property; none are included.
 
-The music in the clip is "Determined Pursuit (epic orchestra loop)" by Emma_MA, released under CC0. A 25-second cut of it is in `clips/assets/music/`.
+The older video in `clips/` uses "Determined Pursuit (epic orchestra loop)" by Emma_MA, released under CC0. A 25-second cut of it is in `clips/assets/music/`.
 
 The agents are for offline and local use. Do not run them on matchmaking or any anti-cheat protected server.
