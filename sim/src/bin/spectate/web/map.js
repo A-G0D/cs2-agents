@@ -248,12 +248,6 @@ export class TacMap {
     this.stat = cv;
     const { cw, ch, s, dpr } = this, { cell, ox, oy, w, h } = this.g;
     c.fillStyle = C.bg; c.fillRect(0, 0, cw, ch);
-    // fine grid
-    const gs = Math.max(cell * 4 * s, 12);
-    c.strokeStyle = 'rgba(233,230,218,.04)'; c.lineWidth = 1; c.beginPath();
-    for (let x = ((this.X(ox) % gs) + gs) % gs; x < cw; x += gs) { c.moveTo(Math.round(x) + 0.5, 0); c.lineTo(Math.round(x) + 0.5, ch); }
-    for (let y = ((this.Y(oy) % gs) + gs) % gs; y < ch; y += gs) { c.moveTo(0, Math.round(y) + 0.5); c.lineTo(cw, Math.round(y) + 0.5); }
-    c.stroke();
     if (this.empty) return;
 
     const floor = this.pathOf(this.walkLoops).p;

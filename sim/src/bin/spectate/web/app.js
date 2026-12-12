@@ -41,7 +41,7 @@ try {
   throw e;
 }
 
-const S = { match: null, frame: null, sel: null, view: { vision: "all", trails: true, paths: true, labels: true }, tacMax: [{ k: "", m: 1 }, { k: "", m: 1 }], g: null, r: null, ann: "", seen: new Set() };
+const S = { match: null, frame: null, sel: null, view: { vision: "all", trails: true, paths: false, labels: false }, tacMax: [{ k: "", m: 1 }, { k: "", m: 1 }], g: null, r: null, ann: "", seen: new Set() };
 const TPS = map.tps || 16;
 const ROUNDS = 24;
 
@@ -83,7 +83,9 @@ function buildPanel(s, si) {
   const rowsEl = el("ol", "rows");
   const rows = [];
   for (let i = 0; i < 5; i++) rows.push(buildRow(si * 5 + i, i, s, rowsEl));
-  root.append(head, plan, facts, tac, rowsEl);
+  const info = el("details", "strategy");
+  info.append(el("summary", null, "Plan"), plan, facts, tac);
+  root.append(rowsEl, info);
   return { s, squad, pname, psrc, facts, tph, tleft, tdet, fill, bar, rows };
 }
 const panels = SIDES.map(buildPanel);
